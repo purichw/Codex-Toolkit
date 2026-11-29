@@ -1,6 +1,6 @@
 ---
 name: deepx-new-chat
-description: "Onboard or refresh DeepX Works, Product Studio, Explore Ideas and its Content, Coach, LUMA, F&B and Salon CMS. Use for DeepX handoffs, project documentation updates, or context pickup before UI, CMS/playground, performance, Supabase, domain or release work."
+description: "Resume DeepXWorks, Product Studio and Portfolio, Explore Ideas, Visitor Website Builders and their CMS workspaces. Use for project handoffs, documentation maintenance, or context pickup before implementation and authorized releases."
 ---
 
 # DeepX New Chat
@@ -21,7 +21,15 @@ authorize creating or inspecting another chat.
    latest summary plus task-relevant section of `docs/RELEASE.md` in the selected
    checkout. Use `docs/README.md` to locate task-specific contracts. For Content
    Studio start with `docs/CMS.md#content-studio` and the editor ownership section
-   in `docs/FRONTEND_ARCHITECTURE.md`. For trainer
+   in `docs/FRONTEND_ARCHITECTURE.md`. Use `docs/ANALYTICS.md` for GA4 reporting
+   and cookie consent. Use `docs/CATALOGUE.md` and `docs/DEMO_NAVIGATION.md` for
+   Explore Ideas templates, navigation, palettes and footer credit.
+   For client Portfolio case studies, read
+   `docs/STUDIO.md#project-case-studies` and `docs/CMS.md#project-case-study-editor`.
+   The repository's `deepx-portfolio-export` skill owns the source-project ZIP.
+   For brand work use `docs/BRAND_POSITIONING.md#shared-x-symbol`; for demo
+   recoloring and guest sites use the palette and Builder entries in `docs/README.md`.
+   For trainer
    or clinic work read `docs/COACH_CMS.md` or `docs/CLINIC_CMS.md`; do not infer
    their data/auth behavior from the legacy per-demo design notes.
    For F&B read `docs/FNB_CMS.md`; for salon work read `docs/HAIR_SALON_CMS.md`
@@ -33,7 +41,10 @@ authorize creating or inspecting another chat.
 5. Reconcile conflicts using current source, the latest explicit user decision,
    and dated evidence. Earlier entries in the chronological release log describe
    superseded layouts; they must not silently undo later corrections. Historical
-   release notes are not proof that production is currently healthy.
+   release notes are not proof that production is currently healthy. When
+   reconciling status, check remote `main`, the canonical Vercel deployment and
+   the recorded CMS publication separately. A public content read verifies
+   the projection and does not expose the draft revision.
 6. Briefly summarize relevant status and proceed with the requested work. If no
    work was specified, report readiness without inventing changes or a release.
 
@@ -47,6 +58,11 @@ authorize creating or inspecting another chat.
   React must hand off without a fallback flash.
   Load `/Users/point/.codex/skills/ui-ux-expert/SKILL.md` for UI work; follow the
   repo's mockup guidance while giving newer explicit decisions priority.
+- Keep the closing-frame X in `neural-x-art.ts` and `NeuralX`. Studio Footer
+  Dark uses the Home header's wordmark palette with the Product Studio label.
+  Only dark Loading has a center glint. Keep the favicon variants and
+  versioned shell links in sync. The LINE OA export uses the dark mark in a
+  separate centered 640 × 640 asset.
 - Preserve the approved Home desktop and keep mobile-only fixes scoped. This is
   not a ban on an explicitly requested Studio/Ideas redesign. Home's mobile hero
   video stays behind banner copy/actions, with the central logo and DeepX
@@ -86,6 +102,10 @@ authorize creating or inspecting another chat.
   Ideas. Reuse `ContentStudioFrame`, `EditorCard`, `EditorFields` and the preview
   and revision panels. Use the Home opening mock as a reference for the shared
   composition and actual public field consumers for each tab.
+- The first Content Studio tab is the read-only GA4 Dashboard. Share the card,
+  field and search controls and center the period and website labels and
+  values. Public measurement starts after optional cookies are allowed.
+  Use the Analytics guide to verify Realtime by path and filtered CMS reports.
 - For a reference repair, compare the same working state and locale at desktop,
   tablet portrait, tablet landscape and mobile sizes. Keep the edited-site picker
   available from the responsive menu with a centered selection. Treat differences
@@ -95,6 +115,26 @@ authorize creating or inspecting another chat.
 - The inline preview gets the editor's in-memory draft through the exact
   same-origin `/admin/content-preview` frame. Preserve the standalone return
   state, per-device CSS viewport, and lazy public renderer imports.
+- Portfolio uses `/studio/portfolio` and `/studio/portfolio/:id`. Preserve
+  project IDs, approved claims/credits and optional section/row visibility.
+  Confirm an update's ID in the saved draft before import. Keep approved
+  fields and per-placement/mobile framing in the incoming record. Use neutral
+  identity and flattened redaction for cleared anonymized cases. Review both
+  languages, and verify the published detail URLs and sitemap after an
+  authorized publication. Review both the saved revision diff and the public
+  projection if the publish screen lists unrelated draft-only Ideas.
+- Explore Ideas palettes apply only within the selected demo and persist by
+  demo ID for the browser session. Read `docs/DEMO_NAVIGATION.md` for the Kit,
+  paired surface/text roles, light and dark sections, field states and the
+  separate rendered-image contrast check. Test every offered palette for a
+  changed template and verify that Original restores its authored colours.
+- The Restaurant and Hair Salon category links open Visitor Studio V3.
+  Read `docs/VISITOR_STUDIO_V3.md` for the current editor, shared hosted
+  function and versioned guest data. The per-vertical Builder guides cover
+  earlier share links and retention. On releases that change persistence, verify the
+  Supabase Cron jobs and the `deepx-builder-retention` Edge Function using the
+  existing server-only credentials. Guest and Content Studio publishing have
+  separate routes, stores and permissions.
 - Preserve fresh CMS reads and lazy route/demo boundaries when optimizing.
   Read `docs/PERFORMANCE.md` for the current request handoff and bundle gates.
   Current backend is Singapore `yeyhyyuannxhurltvexm` (`ap-southeast-1`) with
@@ -112,8 +152,8 @@ authorize creating or inspecting another chat.
 Use the dated `docs/RELEASE.md` entry for status, not a fresh health claim.
 Coach/LUMA were released 2026-11-04; F&B and the original seven Salon concepts/CMS
 were released 2026-11-08. The combined Ideas directory, Concept detail and all
-seven Salon reworks are recorded on 2026-11-13. Use the top applicable entry for
-the current application revision and deployment.
+seven Salon reworks are recorded on 2026-11-13. The latest checkpoints and
+route-specific follow-up guides are in the [project context](references/new-chat-context.md#current-checkpoint).
 Earlier login, Chrome, disk-space and release questions are resolved; do not reopen them
 unless a current operation actually fails. Real Coach booking remains off; the
 recorded real LUMA, F&B and Salon workspaces are unpublished/intake off. Visitor
@@ -142,7 +182,9 @@ limits; it is neither a fresh health check nor authority for another release.
   release work needs the relevant stricter checks from the repo runbook.
 - For authorized release work, load `release-gate` and follow `docs/RELEASE.md`.
   Track push, intended source revision, deployment readiness and canonical-host
-  verification separately. Report limitations without claiming unperformed QA.
+  verification separately. When Content Studio lists unexpected Ideas changes,
+  compare the saved and published revisions and apply the same public projection
+  before deciding the publish scope. Report limitations using the checks run.
 - Never copy credentials, private admin identities, session tokens or secrets
   into a skill, handoff, repository or log. Do not assume tool login persists.
 

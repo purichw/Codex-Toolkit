@@ -1,6 +1,6 @@
 ---
 name: glenonchy-website-design
-description: "Implement or repair Glenonchy's public storybook website using its approved references, shared components, paper safe areas and desktop-relative responsive proportions. Use for Glenonchy website layouts, artwork, typography, sizing, stamps/seals, navigation or visual QA; not the Flutter game app or GM Console."
+description: "Implement or repair Glenonchy's public storybook website using its approved references, shared components, paper safe areas and desktop-relative responsive proportions. Use for Glenonchy website layouts, artwork, typography, sizing, stamps/seals, navigation, book motion or visual QA; not the Flutter game app or GM Console."
 ---
 
 # Glenonchy Website Design
@@ -62,6 +62,23 @@ turning keep distinct physical motion; texture-off and paused-frame inspection
 are required when changing volume/hinges. Performance work must retain artwork,
 content and composition, without broken fallback layouts or flattened motion.
 Opening the book or sound panel is not an audio-listening gesture by itself.
+
+For book-motion or response-time work:
+
+- Separate click-to-animation preparation from the animation's own duration.
+  Faster decoding/caching must preserve the approved opening, closing and turn
+  cadence in the design contract and `bookMotion.ts`; do not shorten the gesture
+  to make preparation appear faster.
+- Keep the cover, binding and stationary page in one coordinate system. Turning
+  material follows the complete native top-sheet silhouette, including intended
+  ink overhangs, without carrying leather or a rectangular content-only overlay.
+  Keep simulated interior stack balance separate from closed-book thickness.
+- Preserve immediate input acknowledgement, bounded prewarming and adoption of
+  pending prints, latest-destination queuing, and the complete previous page on
+  failure. Preparation changes do not authorize content/artwork/background edits.
+- When these mechanics change, inspect intermediate poses and native handoff,
+  forward/backward numbered pages, and queued navigation at affected breakpoints.
+  Report cold/prepared timing separately from turn duration and frame-rate claims.
 
 For mockup/artwork changes, apply `mockup-to-product`; for breakpoint changes,
 apply `responsive-design`; for component boundary changes, apply

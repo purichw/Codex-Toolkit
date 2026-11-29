@@ -32,6 +32,13 @@ private preload metadata. The historical leak included
 changing build roots, static copies, include rules or rewrites. Preserve the
 existing route-bundle and protected-output gates in `npm run build`.
 
+The Restaurant and Hair Salon Builder share links have separate generated HTML
+shells and server-scoped snapshot media. Retain their `private, no-store`
+responses and keep raw uploads behind the documented guest/media access path.
+The built favicon variants are intentional public assets. See
+`docs/RESTAURANT_BUILDER.md`, `docs/HAIR_SALON_BUILDER.md` and the current
+protected-build evidence in `docs/RELEASE.md`.
+
 The recorded edge policy combines a bot challenge, managed AI-bot rules,
 and a scoped limit on public reads including the catalogue API. The browser's
 published Supabase RPC and public media URLs are separate read surfaces.

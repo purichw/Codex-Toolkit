@@ -33,6 +33,25 @@ that intentionally remain project-specific or specialized.
 
 ## General Workflow
 
+### brd-frd-test-cases
+
+- Skill file: [SKILL.md](../skills/brd-frd-test-cases/SKILL.md)
+- Description: Creates and maintains linked BRDs, FRDs, Test Cases, traceability,
+  coordinated change records and execution evidence.
+- Use when: Authoring or reviewing requirements, deriving acceptance cases,
+  revising a linked document/workbook pack, or recording scoped UAT results.
+- Files: `SKILL.md` owns routing and the workflow; the five references cover
+  requirements, case design, traceability/change control, execution/evidence
+  and a fictional worked example. `agents/openai.yaml` supplies picker metadata.
+- Google authoring: Google Docs, Sheets, Slides and other Google-native
+  deliverables require Google Sans only, actual saved-font verification and
+  explicit limitations rather than silent substitution. Preserve editable scope,
+  formulas, links and original evidence images. Other authoring formats retain
+  their own typography conventions.
+- Boundaries: Designed coverage, observed implementation, execution, publication
+  and acceptance are separate facts. Partial evidence cannot become a full pass.
+  Use the repo-only `global-brd-frd-test-cases` alias for explicit global routing.
+
 ### project-onboarding
 
 - Skill file: [../skills/project-onboarding/SKILL.md](../skills/project-onboarding/SKILL.md)
@@ -1091,8 +1110,8 @@ Skill/source-documentation changes alone do not require an unrelated app capture
 ### deepx-new-chat
 
 - Skill file: [SKILL.md](../skills/deepx-new-chat/SKILL.md)
-- Description: Onboards DeepX Works, Product Studio, Explore Ideas, Content
-  Studio and separate Coach, LUMA, F&B and Salon managers from current contracts.
+- Description: Onboards DeepXWorks, Portfolio, Explore Ideas, Visitor Builders,
+  Content Studio and separate Coach, LUMA, F&B and Salon managers.
 - Use when: Preparing a handoff or picking up UI, performance, CMS/playgrounds,
   Supabase, domain, regional infrastructure or staged release
   work. The [reading map](../skills/deepx-new-chat/references/new-chat-context.md)
@@ -1112,6 +1131,25 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   preview. Review affected tabs, TH/EN, desktop/tablet/mobile and save-versus-publish
   behavior with fixtures. Read the latest applicable release record for the
   current revision instead of treating the older combined release as latest.
+- Newer surfaces: Read the current Portfolio, GA4/consent, palette and Visitor
+  Studio V3 contracts. Guest publishing and Content Studio use separate stores,
+  routes and permissions; preserved legacy playground rules do not describe every
+  newer Builder. Verify source, deployment and CMS publication independently.
+
+### deepx-portfolio-export
+
+- Skill file: [SKILL.md](../skills/deepx-portfolio-export/SKILL.md)
+- Description: Packages bilingual case studies and approved media for the
+  DeepXWorks Product Studio Portfolio importer.
+- Use when: Preparing a new client case or updating an existing saved draft
+  record, with stable identity, cleared claims/assets and independent framing.
+- Files: `references/format.md` defines copy, sections, media and placement;
+  `case-study.schema.json` defines the manifest; `scripts/make_bundle.py` packs
+  the ZIP and checks core fields, media paths/signatures and size limits.
+- Boundaries: Validate the full schema and row IDs separately; the packer is not
+  a complete schema validator or an image-quality check. Preserve approved fields
+  on replacement imports and flatten anonymization into delivered pixels.
+  Preparing a ZIP does not authorize Content Studio import or publication.
 
 ## Glenonchy
 
@@ -1312,15 +1350,16 @@ release evidence is not a new production check.
 ### numchok-fitness-new-chat
 
 - Skill file: [SKILL.md](../skills/numchok-fitness-new-chat/SKILL.md)
-- Description: Onboards the static storefront and browser-local CMS, including
-  shared content, product data, routing and startup owners.
+- Description: Onboards the storefront, Neon-backed CMS and release runbook,
+  including shared content, product data, routing and startup owners.
 - Use when: Continuing public or CMS work, draft/preview/publication behavior,
   responsive design, loading/retry or separately authorized release work.
-- Boundaries: Device-local demo storage is not shared persistence or real
-  accounts. Preserve published-only storefront reads, stable IDs/slugs,
-  in-memory preview overrides and readiness handshakes. Local ignored review
-  helpers may be absent from a clean clone; follow actual routing and use
-  isolated fixture state. Verify push and production alias separately.
+- Boundaries: `/api/cms` now uses PostgreSQL on Neon and Admin uses signed
+  sessions. Preserve the server public projection, published-only reads, stable
+  IDs/slugs, in-memory preview overrides and readiness handshakes. Follow the
+  README for local environment setup and optional ignored review helpers.
+  Verify push, production runtime settings and the canonical alias separately;
+  a Ready build alone does not prove the CMS is healthy.
 - Files: `SKILL.md` holds the operating map; `agents/openai.yaml` supplies
   picker metadata. The skill does not include the app or its local test helpers.
 
@@ -1329,11 +1368,11 @@ release evidence is not a new production check.
 ### thai-palliative-nurse-new-chat
 
 - Skill file: [SKILL.md](../skills/thai-palliative-nurse-new-chat/SKILL.md)
-- Description: Routes TPNA association-site and TPNA 2569 conference work to
-  their distinct source owners, contracts and release runbooks.
+- Description: Onboards the Thai Palliative Nurse association website in
+  `DeepXSolution/Thai-Palliative-Nurse`, separate from the conference repository.
 - Use when: Preparing a starter prompt or continuing editorial content/providers,
-  search, Blue branding, readiness, tracking/date controls, access, conference
-  activities, Game Zone, Demo Control Center, conference Admin or release work.
+  search, Blue branding, readiness, tracking/date controls, membership, access,
+  CMS read API, Learning Hub or authorized association release work.
 - Typical context: The selected TPNA checkout, `AGENTS.md`, `docs/HANDOFF.md`,
   `README.md`, `PROJECT_MAP.md`, shared UI/testing/deployment docs and its
   [task map](../skills/thai-palliative-nurse-new-chat/references/new-chat-context.md).
@@ -1351,15 +1390,23 @@ release evidence is not a new production check.
   `docs/LEARNING_PROJECT_BOUNDARIES.md` for stable UI and media behavior rather
   than relying on duplicated thresholds. Verify both apps independently only
   when the request explicitly covers both products.
-- Checkout safety: Preserve dirty older checkouts and confirm conference source
-  exists before editing. Read newer docs from verified Git revisions or an
-  existing up-to-date worktree; use the selected app's handoff checkpoint.
-- Conference: Select `apps/tpna2569/` and `docs/TPNA2569.md` for registration,
-  Game Zone/quiz prerequisites, comment receipts, rewards, Demo Control Center
-  and Admin. Member-format preview points do not establish reward credentials.
-  Keep same-tab demo fixtures distinct from local API writes/recovery; candidate
-  or canonical checks use fictional UI state and read-only live API probes.
-  Association and conference retain separate auth, Vercel targets and runbooks.
+- Checkout safety: Preserve dirty older checkouts, verify the association remote,
+  and use current source or verified newer documentation. Conference work routes
+  to the separate skill below rather than the association's historical app copy.
+
+### tpna2569-new-chat
+
+- Skill file: [SKILL.md](../skills/tpna2569-new-chat/SKILL.md)
+- Description: Onboards the standalone `purichw/TPNA2569` conference portal.
+- Use when: Continuing participant activities, Admin, prize wheels, coupons,
+  closing-stage behavior, continuity rehearsals, UAT or project documentation.
+- Files: `SKILL.md` verifies repository/app ownership and reading order;
+  `references/task-routing.md` maps the task to contracts and focused checks;
+  `agents/openai.yaml` supplies picker metadata.
+- Boundaries: Run app commands from `apps/tpna2569/` in the verified standalone
+  checkout. Link BRD/FRD changes to Test Cases and scoped evidence. Keep local
+  fixtures, hosted UAT and production separate; follow the current manual UAT
+  runbook and verify the served revision before an authorized production action.
 
 ## Shane Thai
 

@@ -1,22 +1,19 @@
 ---
 name: thai-palliative-nurse-new-chat
-description: Onboard or refresh work on the Thai Palliative Nurse association site or TPNA 2569 conference portal. Use for TPNA handoffs, setup, documentation sync, or a new-chat prompt, including the conference activities and Demo Control Center.
+description: Onboard or refresh work on the Thai Palliative Nurse association website. Use for a new chat, handoff, setup, or documentation work about its public pages, membership, tracking, CMS read API, or Learning Hub.
 ---
 
 # Thai Palliative Nurse New Chat
 
-Make the next TPNA task usable from current files, without depending on the old
-conversation. This skill onboards the current chat; it does not create, read,
-monitor or delegate to another chat.
+Resume work on the association website from the current project files.
 
 ## Bounded intake
 
-1. Prefer the user's selected checkout/worktree. Otherwise start at
-   `/Users/point/Website Projects/thaipalliativenurse` and verify the repo and
-   revision against the task. For conference work, confirm the checkout contains
-   `apps/tpna2569/`. Use verified Git revisions or an existing up-to-date
-   worktree to read newer docs when the primary checkout is behind. Preserve
-   pending work in each checkout.
+1. Use the selected checkout or worktree when its Git remote identifies
+   `DeepXSolution/Thai-Palliative-Nurse`. Otherwise start at
+   `/Users/point/Website Projects/thaipalliativenurse` and verify its remote and
+   revision. Use verified Git revisions or an up-to-date worktree to read newer
+   docs when the primary checkout is behind.
 2. Read its `AGENTS.md` and run `git status --short --branch`. Preserve unrelated
    changes. Read `docs/HANDOFF.md`, `README.md` and the relevant sections of
    `PROJECT_MAP.md`.
@@ -29,22 +26,11 @@ monitor or delegate to another chat.
 5. Briefly state the current scope and relevant constraints, then perform the
    supplied task. If only orientation was requested, summarize and wait.
 
-## Choose the application
-
-- For TPNA 2569, the conference URL, Game Zone, Demo Control Center or its Admin
-  workspace, work in `apps/tpna2569/`. Start with its section in
-  `docs/HANDOFF.md` and the relevant `docs/TPNA2569.md` contract. Choose the
-  Demo Control Center for tab-local UI review or the local API fixture for
-  verified event-code behavior.
-- The association site's CMS, tracking, content pages, Learning Hub and access
-  gate use the repository-root app and the contracts below. Its Vercel project,
-  production checkpoint and auth boundary are separate from the conference portal.
-
 ## Association site
 
-- Use TPNA Blue from `public/theme.css` and `docs/BLUE_SCHEME.md`; do not install
-  generic fallback tokens or restore the old red palette. Transparent vector
-  logos share one owner, with a white footer treatment for contrast.
+- Use the association site's Blue palette from `public/theme.css` and
+  `docs/BLUE_SCHEME.md`. Transparent vector logos share one owner, with a white
+  footer treatment for contrast.
 - Read `docs/SHARED_COMPONENTS.md` before changing reused UI. Navigation,
   banners, fields, cards, actions, date picker and detail layout must remain
   consistent. Scope genuine page differences through variants, not copies.
@@ -75,16 +61,16 @@ monitor or delegate to another chat.
 ## Learning Hub and related-project boundary
 
 For seminar-7 learning work, read `docs/LEARNING_HUB.md` and
-`docs/LEARNING_PROJECT_BOUNDARIES.md`. Overview/classroom share TPNA's own
-`learning-progress.ts` / `useLearningProgress` state. Preserve course Pre-test →
+`docs/LEARNING_PROJECT_BOUNDARIES.md`. The overview and classroom share state
+through `learning-progress.ts` and `useLearningProgress`. Preserve course Pre-test →
 ordered lessons → Post-test → learning-experience feedback; do not replace the
 feedback with Hospital's scored Final Assessment. Seek notices are advisory,
 not watched-time completion or real CNEU issuance.
 
-Hospital E-Learning is a reference project, not TPNA's layout/design-system
-owner. Preserve TPNA's 1200px container, Blue theme, header/footer and shared
-components. The owner-approved narrow exception is video-player framing,
-controls and illustrated seek popup, adapted to TPNA colors. The two repositories
+Hospital E-Learning supplies a reference for the approved video-player framing,
+controls and illustrated seek popup. Preserve the association site's 1200px
+container, Blue theme, header/footer and shared components. Adapt the player
+reference to the association site's colors. The two repositories
 have no runtime dependency or automatic synchronization. The shared YouTube key
 is server-only with separate env names/auth/allowlists; no learner/session data
 is shared. Related-project context does not authorize edits, releases or access
@@ -102,9 +88,7 @@ every specialist to a tiny edit.
 Follow `docs/TESTING.md` at the smallest appropriate risk tier. Docs-only work
 needs path/link/metadata checks, not a build or screenshots. Shared controls need
 affected-consumer and interaction checks. Release work uses `release-gate` and
-the selected app's runbook with current target and source evidence. Use
-`docs/DEPLOYMENT.md` for the association site or the release section of
-`docs/TPNA2569.md` for the conference portal.
+`docs/DEPLOYMENT.md` with current target and source evidence.
 
 Never treat onboarding, a handoff, a historical approval or passing checks as
 permission to commit, push, deploy, change firewall policy, roll back, delete
@@ -128,6 +112,6 @@ The versioned source is `skills/thai-palliative-nurse-new-chat/` in the project;
 the installed copy is `/Users/point/.codex/skills/thai-palliative-nurse-new-chat/`.
 When updating this skill, keep both copies identical and validate with the
 skill-creator validator. Keep deployment SHAs, test results and coverage limits
-in the selected app's checkpoint in `docs/HANDOFF.md`. Put stable behavior in
+in the association checkpoint in `docs/HANDOFF.md`. Put stable behavior in
 its contract docs. Check link targets and command names after a documentation
 sync.

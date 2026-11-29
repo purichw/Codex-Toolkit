@@ -100,6 +100,8 @@ def verify_markdown_links(root: Path, reporter: Reporter) -> None:
         text = strip_fenced_code(md_file.read_text(encoding="utf-8"))
         for raw_target in MARKDOWN_LINK.findall(text):
             target = raw_target.strip()
+            if target.startswith("<") and target.endswith(">"):
+                target = target[1:-1]
             if (
                 "://" in target
                 or target.startswith("#")

@@ -1,13 +1,39 @@
 # DeepX project context
 
-Updated 2026-11-22 (Asia/Bangkok) for the shared Content Studio editor. Use this
-map to find current source and contracts. The repository's release log records
+Updated 2026-11-29 (Asia/Bangkok) for Explore Ideas, GA4 and Visitor Studio V3.
+Use this map to find current source and contracts. The repository's release log records
 exact source, deployment, and verification evidence.
+
+## Current checkpoint
+
+At the November 29 checkpoint, GitHub `main` and Vercel Production matched at
+`40ab3d8` (`dpl_4N8WnH3rpsUHoPjveXD335U9Vu4u`). Content Studio publication 74
+added LINEVOLT HOME. A public read confirmed 62 enabled demos across eight
+categories. The prior release includes the shared cookie controls, GA4
+Dashboard design, and Visitor Studio V3. Commit `0b301c3` records the
+Realtime and signed-in reports in `docs/ANALYTICS.md`.
+
+The five follow-up CMS coverage fixes are local in
+`artifacts/linevolt-home-20261128/source`, including the
+`20261129130000_cms_editorial_coverage.sql` migration. Use the latest applicable
+entry of `docs/RELEASE.md` and compare `origin/main`, the canonical deployment
+source and publication evidence before reporting a newer state.
+
+| Work | Start in the selected repository |
+| --- | --- |
+| Closing-frame X, Studio Footer Dark and LINE OA export | `docs/BRAND_POSITIONING.md#shared-x-symbol`, `docs/LOADING.md`, `docs/ERRORS.md` |
+| Portfolio case ZIP, approved images, independent framing and saved revision | `docs/STUDIO.md#project-case-studies`, `docs/CMS.md#import-a-portfolio-zip`, `skills/deepx-portfolio-export/` |
+| Palette Kit across live demos | `docs/DEMO_NAVIGATION.md#colour-preview-on-explore-ideas-demos` |
+| LINEVOLT HOME, Studio navigation and shared footer credit | `docs/CATALOGUE.md`, `docs/CMS.md#home--local-services`, `docs/DEMO_NAVIGATION.md#shared-footer-credit` |
+| GA4 cookie choice, Realtime and signed-in reports | `docs/ANALYTICS.md` |
+| Current guest editor, shared hosted API and earlier share links | `docs/VISITOR_STUDIO_V3.md`, `docs/RESTAURANT_BUILDER.md`, `docs/HAIR_SALON_BUILDER.md` |
 
 ## Recorded combined release — 2026-11-13
 
-Ideas category directory, shared detail pages for 50 Concepts and all seven Salon
-reworks are deployed in runtime `46aa58f15135b97c4055c83af9b4bccc8facca22`.
+The first November 13 release deployed the Ideas category directory, shared
+detail pages for 50 Concepts and seven Salon reworks in runtime
+`46aa58f15135b97c4055c83af9b4bccc8facca22`. Later v54 hid the three unfinished
+categories and their items.
 Content Studio revision 52 publishes the guarded catalogue changes. The exact
 deployment, canonical smoke, recovery and evidence limits belong in
 `docs/RELEASE.md`; shared-file decisions belong in `docs/COMBINED_RELEASE_20261113.md`.
@@ -90,13 +116,17 @@ Do not invent client claims, partnerships or performance metrics.
 
 | Surface | Current route / contract |
 | --- | --- |
-| DeepX Works / AI | `/`, established dark corporate site |
+| DeepXWorks | `/`, dark corporate site, Architect of Digital Experiences |
 | Product Studio | `/studio`, white software-house wing |
+| Client Portfolio | `/studio/portfolio` and `/studio/portfolio/:id`, published content and per-case visibility |
 | สำรวจไอเดีย / Explore Ideas | `/studio/ideas`, shared white Studio shell |
 | Category listing | `/studio/ideas/:categorySlug` |
 | Shared Concept detail | `/studio/ideas/:categorySlug/:ideaSlug` |
 | Interactive website Concept | The valid item's `/demo` suffix, when enabled |
+| Visitor Studio V3 | `/studio/ideas/food-and-beverage/builder` and `/studio/ideas/hair-salons/builder`, guest drafts with version-specific storage |
+| V3 published preview | `/studio/website-builder/preview?public=…`, read-only temporary snapshot. Earlier links use their existing handlers. |
 | Content Studio | `/admin`, one guarded Home/Studio/Ideas draft/publication workspace |
+| GA4 Dashboard | First tab under `/admin`, read-only reports through guarded `/api/analytics` |
 | Coach CMS | `/admin/coach`, nine pages and separate content/operations |
 | LUMA CMS | `/admin/clinic`, fourteen pages and separate role-scoped content/operations |
 | Visitor Coach manager | `/studio/ideas/fitness-trainer/cms`, local IndexedDB |
@@ -109,9 +139,10 @@ Do not invent client claims, partnerships or performance metrics.
 
 The canonical clinic category is plural `beauty-clinics`, defined in
 `src/catalogue/routes.ts`. Match manager/preview/site routes before generic Ideas
-item routes; preserve their noindex/no-store rules. Both categories link to their
-own public playground, not private admin login. F&B/Salon manager routes must
-likewise resolve before generic idea routes. Salon catalogue `/demo` routes read
+item routes; preserve their noindex/no-store rules. The old manager CTA in
+category heroes is paused. Restaurant and Hair Salon have separate Visitor
+Builder entries. F&B/Salon manager routes also resolve before generic Ideas
+routes. Salon catalogue `/demo` routes read
 their individual Content Studio concepts; dedicated `/published/<design>` routes
 read the Salon workspace publication. Keep those ownership boundaries separate.
 
@@ -121,6 +152,13 @@ names remain valid. Preserve search/filter query state and category membership.
 Invalid, private, disabled or mismatched public item routes return real HTTP 404.
 Parent idea pages are discoverable; demos are `noindex,follow` and excluded from
 the sitemap. SEO setup never guarantees immediate Google indexing or ranking.
+
+Portfolio cards use the project's actual status. Use
+`skills/deepx-portfolio-export` in the repository and
+`docs/CMS.md#import-a-portfolio-zip` for the stable-ID import and preview.
+The owner can frame the cover separately in each card and hero location, and
+configure thumbnails independently. Review the whole shared draft before
+publishing. Enabled Portfolio pages use request-time metadata and sitemap URLs.
 
 The 2026-11-02 publication includes four Fitness demos (Private, Active, Everyday,
 Rhythm) and seven Beauty demos (Editorial, International, Personal, Private,
@@ -355,6 +393,7 @@ Use `npm ci` only when dependency installation is needed. Node requires at least
 | Content and CMS helper regression | `npm test` |
 | Targeted manager regression | `npm run test:coach`, `npm run test:clinic`; inspect `package.json` for F&B/Salon suites |
 | Salon concept / CMS regression | `npm run test:hair`, `npm run test:salon` |
+| Guest Builder persistence and cleanup | `npm run test:restaurant-builder`, `npm run test:salon-builder`, `npm run test:builder-retention` |
 | Content-only regression | `npm run test:content` |
 | Schema alignment | `npm run check:schema` |
 | Final local diff | `git diff --check`, `git status --short --branch` |

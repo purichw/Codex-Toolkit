@@ -1,0 +1,4 @@
+interface:
+  display_name: "TPNA2569 New Chat"
+  short_description: "Resume the standalone TPNA 2569 conference portal"
+  default_prompt: "ใช้ $tpna2569-new-chat อ่านสถานะล่าสุดจาก repo TPNA2569 แล้วเปิดบริบทให้พร้อมทำงานต่อ"

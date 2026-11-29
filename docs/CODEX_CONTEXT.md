@@ -13,13 +13,13 @@ user's intent.
   the reviewed skills and project context to the public repository. This archive
   pass did not change visibility. Continue reviewing future diffs for sensitive data.
 - Purpose: archive and document the user's personal Codex skills
-- Current skill count: 159 `SKILL.md` files under `skills/`
-- Breakdown: 95 personal skill folders (including compatibility routers),
-  62 `global-*` alias skills for reusable non-project-specific workflows, and
+- Current skill count: 163 `SKILL.md` files under `skills/`
+- Breakdown: 98 personal skill folders (including compatibility routers),
+  63 `global-*` alias skills for reusable non-project-specific workflows, and
   2 standalone global design-spec skills.
 - Separate repo-scoped installation: one skill,
-  `ui-ux-expert-mobile-native`, under `.agents/skills/` (160 skill entrypoints
-  across both maintained roots). It is not part of the 159-folder archive count.
+  `ui-ux-expert-mobile-native`, under `.agents/skills/` (164 skill entrypoints
+  across both maintained roots). It is not part of the 163-folder archive count.
 
 The first import copied personal skills from:
 
@@ -113,6 +113,7 @@ Expected current skill folders:
 - `admin-prototype-reconciliation`
 - `ai-video-creator`
 - `art-direction-imagery`
+- `brd-frd-test-cases`
 - `claude-design-md-request`
 - `claude-design-reference-bundle`
 - `claude-to-a-tee`
@@ -127,6 +128,7 @@ Expected current skill folders:
 - `covermate-new-chat`
 - `data-dense-ux`
 - `deepx-new-chat`
+- `deepx-portfolio-export`
 - `design-direction`
 - `design-quality-review`
 - `design-system-architect`
@@ -193,6 +195,7 @@ Expected current skill folders:
 - `snapshot`
 - `taste-calibration`
 - `thai-palliative-nurse-new-chat`
+- `tpna2569-new-chat`
 - `tts-audio-assets`
 - `typography-refinement`
 - `uat-environment`
@@ -294,7 +297,7 @@ updates, enough verification is usually:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 159
+python3 scripts/verify_skills.py --expected-count 163
 ```
 
 For skill script changes, run the script's smoke-test or help path when one
@@ -469,6 +472,17 @@ As of this document, the repository has:
   fallbacks remain intact. Counts stay 159 plus the separate native skill.
   This instruction update is not a rendered UI benchmark or proof of future
   agent compliance. Unrelated live skill updates were not included in this task.
+
+- On 2026-11-29, archived `brd-frd-test-cases`, `deepx-portfolio-export` and
+  `tpna2569-new-chat`, plus the repo-only `global-brd-frd-test-cases` alias.
+  Google-native BRD/FRD and Test Cases deliverables require Google Sans only,
+  saved-font verification and explicit disclosure when the tool cannot apply it.
+  TPNA association and standalone conference work now have separate entrypoints.
+  Refreshed DeepX Portfolio/GA4/Visitor Builders, frontend protection references,
+  Glenonchy motion/release guidance and Numchok's Neon-backed CMS context.
+  Counts are 163 archive skills plus one separate native entrypoint. This backup
+  leaves live sources, native installation and local exports unchanged. Helper
+  and structural checks do not establish app UI quality or live CMS behavior.
 
 The main thing future Codex should preserve is the distinction between live local
 skills and the GitHub archive. That distinction prevents accidental overwrites

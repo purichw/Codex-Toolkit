@@ -1,0 +1,4 @@
+interface:
+  display_name: "Global BRD, FRD & Test Cases"
+  short_description: "Reusable requirements, traceability and test evidence"
+  default_prompt: "Use $global-brd-frd-test-cases to prepare or update linked requirements and Test Cases with evidence."

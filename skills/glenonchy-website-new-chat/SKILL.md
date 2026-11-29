@@ -59,7 +59,22 @@ affected-surface evidence. Never call a browser viewport a physical-device test.
 
 For documentation-only work, validate links, source ownership and skill metadata;
 do not build or repeat visual/runtime tests. Reconcile current entry docs and
-contracts while leaving dated evidence and imported handoffs historical.
+contracts while leaving dated evidence and imported handoffs historical. After a
+release, distinguish the deployed runtime revision from any later docs-only
+commit. Add a dated release link to earlier local reviews instead of rewriting
+their original test/publication scope.
+
+For authorized releases, follow the repository runbook and latest release's
+diagnostic notes. Confirm the production target, authoritative alias mapping and
+hosted artifact bytes; an empty deployment-detail alias array alone is not proof
+of a failed promotion. Inspect remote state before repeating a push or deploy.
+
+After browser input times out, inspect the actual route, phase, busy/error state
+and assets before sending the action again. Use only documented alternatives in
+the same selected browser when needed. An input timeout does not establish
+whether the action happened. A visible readiness error is a separate failed
+attempt: diagnose it and verify recovery; later success does not prove that the
+tool alone caused the interruption. Record the limitation without an FPS claim.
 
 Read `docs/ARTIFACT_RETENTION.md` for cleanup. Preserve source art, current QA,
 credentials and device backups. Follow the owner's exact authorization and

@@ -1,4 +1,4 @@
 interface:
   display_name: "DeepX New Chat"
-  short_description: "Resume DeepX, Coach/LUMA CMS and release work"
-  default_prompt: "ใช้ $deepx-new-chat อ่านสถานะและขอบเขตข้อมูลล่าสุดของ DeepX, Coach และ LUMA CMS จากเอกสารโปรเจกต์ แล้วทำงานต่อในแชตนี้"
+  short_description: "Resume DeepXWorks, Portfolio, Builders and CMS"
+  default_prompt: "ใช้ $deepx-new-chat อ่านสถานะล่าสุดของ DeepXWorks, Portfolio, Explore Ideas, Visitor Builders และ CMS จากเอกสารโปรเจกต์ แล้วทำงานต่อในแชตนี้"

@@ -30,6 +30,7 @@ version should run.
 
 | Global alias | Canonical skill | Context |
 | --- | --- | --- |
+| [`global-brd-frd-test-cases`](../skills/global-brd-frd-test-cases/SKILL.md) | [`brd-frd-test-cases`](../skills/brd-frd-test-cases/SKILL.md) | Linked requirements, Test Cases, traceability, change control and execution evidence; Google-native artifacts use Google Sans only. |
 | [`global-frontend-copy-deterrence`](../skills/global-frontend-copy-deterrence/SKILL.md) | [`frontend-copy-deterrence`](../skills/frontend-copy-deterrence/SKILL.md) | Scoped public copy/media deterrents with editing, navigation, accessibility and sharing exceptions. |
 | [`global-frontend-source-protection`](../skills/global-frontend-source-protection/SKILL.md) | [`frontend-source-protection`](../skills/frontend-source-protection/SKILL.md) | Production obfuscation, private artifacts/maps, published data boundaries and authorized bulk-read controls; browser-delivered code remains observable. |
 | [`global-mockup-fidelity-repair`](../skills/global-mockup-fidelity-repair/SKILL.md) | [`mockup-fidelity-repair`](../skills/mockup-fidelity-repair/SKILL.md) | Cross-project repair of reference mismatches, repeated visual corrections and viewport/language/state gaps with matched evidence and per-view verdicts. |
@@ -100,7 +101,7 @@ These skills stay under their project or specialized names:
 - Coin Quest: `coin-quest-admin-ops`, `coin-quest-ledger-logic`,
   `coin-quest-native-parity`, `coin-quest-new-chat`
 - CoverMate: `covermate-design-spec`, `covermate-new-chat`
-- DeepX: `deepx-new-chat`
+- DeepX: `deepx-new-chat`, `deepx-portfolio-export`
 - DOOTAA: `dootaa-new-chat`
 - Glenonchy: `glenonchy-new-chat`, `glenonchy-website-new-chat`, `glenonchy-website-design`
 - Hospital E-learning: `hospital-elearning-new-chat`
@@ -110,7 +111,7 @@ These skills stay under their project or specialized names:
 - Notenwert: `notenwert-design-direction`, `notenwert-maintainer`
 - Numchok Fitness: `numchok-fitness-new-chat`
 - Mongkol Wela: `mongkol-new-chat`
-- Thai Palliative Nurse / TPNA: `thai-palliative-nurse-new-chat`
+- Thai Palliative Nurse / TPNA: `thai-palliative-nurse-new-chat`, `tpna2569-new-chat`
 - Shane Thai: `shane-thai-audio-generator`,
   `shane-thai-export-chatgpt`, `shane-thai-image-assets`,
   `shane-thai-new-chat`, `shane-thai-prod-smoke`

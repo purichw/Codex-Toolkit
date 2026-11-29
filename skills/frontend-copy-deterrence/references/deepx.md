@@ -26,6 +26,13 @@ expanding an exception, particularly for nested images or custom widgets.
 The existing implementation cancels events without inspecting or replacing
 clipboard data and uses silence as the feedback behavior.
 
+Visitor Builder editors enter the standard app. Their temporary published
+restaurant and salon pages use separate public entrypoints, so verify the
+actual route before describing inherited guard behavior. Keep explicit copy
+actions such as copying a share link usable. Builder access and expiry are
+owned by their server handlers. See `docs/RESTAURANT_BUILDER.md` and
+`docs/HAIR_SALON_BUILDER.md`.
+
 Use a published DeepX page and representative demo for the interaction check,
 and a Content Studio or category CMS route for the exception. Verify a form,
 a deliberate copy action, a normal navigation menu and the route transition.

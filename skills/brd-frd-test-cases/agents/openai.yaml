@@ -1,0 +1,4 @@
+interface:
+  display_name: "BRD, FRD & Test Cases"
+  short_description: "Write linked requirements and test evidence"
+  default_prompt: "Use $brd-frd-test-cases to write or update the BRD, FRD, and linked Test Cases for this project."

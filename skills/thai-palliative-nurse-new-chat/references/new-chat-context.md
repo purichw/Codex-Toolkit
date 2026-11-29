@@ -1,4 +1,4 @@
-# TPNA context routing
+# Association site context routing
 
 This guide locates current facts. It is not a release report. Resolve all
 project-relative paths against the selected checkout/worktree; the default is
@@ -13,33 +13,12 @@ project-relative paths against the selected checkout/worktree; the default is
 4. `PROJECT_MAP.md` — current routes, interactions and source owners; read the
    relevant sections rather than historical evidence by default.
 
-| App | Work directory | Vercel target | Runbook |
-| --- | --- | --- | --- |
-| Association | Repo root | `purich-w/thaipalliativenurse` at `https://thaipalliativenurse.vercel.app` | `docs/DEPLOYMENT.md` |
-| Conference | `apps/tpna2569/` | `purich-w/tpna2569` at `https://tpna2569.vercel.app` | Verification and release in `docs/TPNA2569.md` |
+The association app runs from the repository root. Its Vercel project is
+`purich-w/thaipalliativenurse` at `https://thaipalliativenurse.vercel.app`.
+Use `docs/DEPLOYMENT.md` for release instructions.
 
 Check the intended Git revision independently of the canonical Vercel domain.
-Use the selected app's checkpoint in `docs/HANDOFF.md` for dated evidence.
-
-## TPNA 2569 conference portal
-
-Start with `docs/TPNA2569.md` for the route map and app contracts. The source
-paths below are relative to `apps/tpna2569/`.
-
-| Area | Owners and checks |
-| --- | --- |
-| Editorial content, fonts and routing | `public/content/conference.json`, `src/content-schema.mjs`, `src/startup.ts`, `src/page-loaders.ts` and `src/navigation.ts`. Keep the validated content and font readiness contract. |
-| Shared controls and navigation | `src/components/ConferenceShell.tsx` and `conference-shell.css` own the shared DeepXWorks credit and sizing. `ActivityHeader.tsx` supplies the compact quiz and tree shortcuts. Keep game action heights in `Action` and its stylesheet. |
-| Registration and account | `src/pages/ActivityEntry.tsx`, `shared/member-number.mjs`, `src/activity-entry.ts` and `src/membership-fixtures.ts`. Check the searchable prefix, custom category and member/guest field rules with `test:activity-entry`. The format check grants preview points. The event code is the server credential for rewards. |
-| Game Zone and quiz | `src/pages/GameDashboard.tsx`, `KnowledgeGame.tsx`, `QuizResult.tsx` and `src/quiz/`. Check container width with the demo dock open. Use `test:activity-sequence` for prerequisites and `test:quiz-motion` for card transitions. |
-| Comment tree | `src/comment-tree/`, `shared/comment-tree-rules.mjs` and `server/comment-tree.mjs` own 50–500 character validation, comment receipts, owner-first sorting and text-only edits. Use the service tests and `test:comment-tree`. |
-| Rewards | `src/prize-wheel/` and `server/prize-wheel.mjs` own the blue draw, automatic raffle entry and gold invitation. Keep the booth coupon reference distinct from the raffle confirmation. Use `test:prize-wheel` or `test:gold-wheel`. |
-| Demo and Admin | `src/demo/` owns same-tab controls and isolated fixtures. `src/admin/` owns the workspace with public-read and sample sources. The app README and `DEMO_QA.md` link the current contracts and dated checks. |
-
-Use the portal README for setup. Use `?demo=0` on a full load to exercise the
-regular flow in a demo-enabled build. On a release candidate or canonical domain,
-exercise the UI with fictional demo state and use read-only live API probes.
-Use the local API preview for service writes and receipt recovery.
+Use the association site's checkpoint in `docs/HANDOFF.md` for dated evidence.
 
 ## Association site owners
 
@@ -52,7 +31,7 @@ Use the local API preview for service writes and receipt recovery.
 | Page banners / library cards / fields | `src/components/PageBanner.tsx`, `ResourceCard.tsx`, `SearchField.tsx`, `SelectField.tsx`, `CardHeading.tsx`, `SectionHeading.tsx` | Shared UI owner/consumer table |
 | Seminars | `src/SeminarsPage.tsx`, `src/seminars-data.ts`, `src/seminars.css` | Project map seminar contract |
 | Seminar-7 Learning Hub / classroom | `LearningHubPage.tsx`, `LearningClassroom.tsx`, `learning-classroom.css`, `learning-routes.tsx`, `learning-progress.ts` and `useLearningProgress.ts` under `src/` | `docs/LEARNING_HUB.md`; course-level Pre/Post then feedback, browser-local progress and responsive classroom outline |
-| YouTube player / seek prompt | `src/components/LearningVideo.tsx`, `LearningVideoDialog.tsx`, `src/learning-video.css`, `src/media/`, `server/youtube.mjs`, `api/youtube/status.js` | `docs/LEARNING_PROJECT_BOUNDARIES.md`; player-only Hospital parity in TPNA Blue, server-only status key, no auto-completion |
+| YouTube player / seek prompt | `src/components/LearningVideo.tsx`, `LearningVideoDialog.tsx`, `src/learning-video.css`, `src/media/`, `server/youtube.mjs`, `api/youtube/status.js` | `docs/LEARNING_PROJECT_BOUNDARIES.md`; player-only Hospital parity in the association palette, server-only status key, no auto-completion |
 | Knowledge / news | `src/KnowledgePage.tsx`, `src/NewsPage.tsx`, corresponding data/CSS, `src/components/FeaturedCarousel.tsx` | Project map library contracts |
 | Article / seminar details / sticky rail / TOC | `src/content-routes.ts`, `src/ContentDetailPage.tsx`, `src/components/DetailSection.tsx`, `src/content-detail.css`, pathname scroll guard in `src/App.tsx` | Shared details contract; native fragment/history behavior, contextual wording and seminar-only blocks |
 | About / contact | `src/AboutPage.tsx`, `src/about-data.ts`, `src/ContactPage.tsx`, associated CSS | Complete history and asset provenance in `docs/assets/` |
@@ -99,7 +78,7 @@ Use the local API preview for service writes and receipt recovery.
   This approval is not backend authorization or official factual verification.
 - Do not transplant the reference site's brand or domain logic. CoverMate and
   Mongkol Wela informed proportions/controls; Korat shared-component guidance
-  informed reuse. TPNA owns its own UI and content contracts.
+  informed reuse. The association site owns its UI and content contracts.
 
 ## Setup, checks and evidence
 

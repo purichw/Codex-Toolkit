@@ -53,7 +53,7 @@ The owner also approved a live user-level installation at
 backup, compare both copies and sync reviewed live updates into the repo; do not
 overwrite live work or reinstall it. Do not copy the external evaluation kit/tests,
 duplicate this skill under `skills/`, or replace the web skill. The archive
-verifier count is 159; check this additional installation with its own validator:
+verifier count is 163; check this additional installation with its own validator:
 
 ```sh
 python3 .agents/skills/ui-ux-expert-mobile-native/scripts/validate_package.py
@@ -88,7 +88,7 @@ False positives are normal. Read the matches before deciding.
 For most changes, run the toolkit verifier:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 159
+python3 scripts/verify_skills.py --expected-count 163
 ```
 
 It checks skill frontmatter, folder/name consistency, local Markdown links,
@@ -109,6 +109,18 @@ find skills -name SKILL.md | sort | wc -l
 ```
 
 If you add scripts, run their basic help or smoke-test path before committing.
+
+For `deepx-portfolio-export` helper changes, run the CLI and synthetic packer tests:
+
+```sh
+python3 skills/deepx-portfolio-export/scripts/make_bundle.py --help
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
+```
+
+The packer tests cover ZIP contents, overwrite protection, core identity/copy,
+media paths/signatures/size and source notes. They do not validate every schema
+constraint, render images or import/publish anything in Content Studio. Keep the
+source helper's non-executable mode and invoke it through `python3`.
 
 For `ai-video-creator` helper changes, check its CLI and a disposable local
 video fixture using Python 3 plus FFmpeg/FFprobe:
