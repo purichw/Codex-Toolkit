@@ -62,6 +62,23 @@ implementation or deployment proof.
   orbit, reduced motion, local warm refresh and immediate ready/error release.
   `docs/LOADING_SCREEN.md` owns the full contract.
 
+## DeepX Resource Import History
+
+Before selecting or importing reusable resources, read
+`docs/DEEPX_RESOURCE_IMPORTS.md` in the current authorized worktree. On
+2026-12-05 (Asia/Bangkok), all three version 1.0.0 Reference guides were imported
+and read back under the alias **Agricultural Forecast Platform**:
+
+- `agri-platform-milestone-loading-v1`
+- `agri-platform-repairable-import-v1`
+- `agri-platform-resumable-checkpoints-v1`
+
+Skip unchanged copies. The ledger owns hashes, evidence and successor rules;
+check current library records before a further write. A missing local export
+folder or old packet marked pending is not evidence that import never happened.
+Use `$deepx-resource-export` for the intake contract, and keep the approved alias
+and Reference evidence limits. Do not treat this history as fresh remote proof.
+
 ## Native Continuation
 
 The app in `apps/mobile` implements real Supabase Auth, forecasts, maps,

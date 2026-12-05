@@ -19,6 +19,7 @@ separates live contracts, dated verification, research and parked designs.
 | CMS / import / recovery | `docs/ADMIN_CMS.md`, `CMS_FORECAST_LIFECYCLE.md`, `API.md`; `src/admin`, `server/admin-data`, `shared/dataFields.mjs` |
 | Reference data / maps | `shared/cmsResources.mjs`, `src/data/cmsReferences.ts`, `src/data/localMapGeometry.ts`, `NakhonRatchasimaLocalMap.tsx`, `mapInteraction.ts`, `mapLabels.ts` |
 | Search / exports | `docs/SEARCH_BEHAVIOR.md`, `FORECAST_MAP_TOOLS.md`, `FORECAST_EXCEL_EXPORT.md` |
+| DeepX resource export / reuse | `docs/DEEPX_RESOURCE_IMPORTS.md` before shortlisting; three v1 Reference guides already imported on 2026-12-05 under Agricultural Forecast Platform. Use `$deepx-resource-export`; skip unchanged copies and verify the current destination before another write |
 | Auth / access | `docs/AUTH_SETUP.md`, `WORKSPACE_ACCESS.md`; `authScope.ts`, `useAuth.ts`, `supabase.ts` |
 | Native | `apps/mobile/README.md`, `NATIVE_PARITY.md`, its package/lockfile/`.nvmrc`/`app.json`; `src/theme.ts`, `src/ui.tsx` |
 | Release / CI | `docs/RELEASE_RUNBOOK.md`, `ACTIONS_USAGE.md`, `PRODUCTION_SMOKE.md`; current workflow and exact source SHA |

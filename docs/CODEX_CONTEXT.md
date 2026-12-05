@@ -13,13 +13,13 @@ user's intent.
   the reviewed skills and project context to the public repository. This archive
   pass did not change visibility. Continue reviewing future diffs for sensitive data.
 - Purpose: archive and document the user's personal Codex skills
-- Current skill count: 163 `SKILL.md` files under `skills/`
-- Breakdown: 98 personal skill folders (including compatibility routers),
+- Current skill count: 165 `SKILL.md` files under `skills/`
+- Breakdown: 100 personal skill folders (including compatibility routers),
   63 `global-*` alias skills for reusable non-project-specific workflows, and
   2 standalone global design-spec skills.
 - Separate repo-scoped installation: one skill,
-  `ui-ux-expert-mobile-native`, under `.agents/skills/` (164 skill entrypoints
-  across both maintained roots). It is not part of the 163-folder archive count.
+  `ui-ux-expert-mobile-native`, under `.agents/skills/` (166 skill entrypoints
+  across both maintained roots). It is not part of the 165-folder archive count.
 
 The first import copied personal skills from:
 
@@ -129,6 +129,7 @@ Expected current skill folders:
 - `data-dense-ux`
 - `deepx-new-chat`
 - `deepx-portfolio-export`
+- `deepx-resource-export`
 - `design-direction`
 - `design-quality-review`
 - `design-system-architect`
@@ -164,6 +165,7 @@ Expected current skill folders:
 - `kk-fitness-new-chat`
 - `korat-tan-phai-new-chat`
 - `korat-tan-phai-shared-components`
+- `kuti-cheewa-new-chat`
 - `ledger-logic`
 - `mobile-native-feel`
 - `mobile-web-qa`
@@ -297,7 +299,7 @@ updates, enough verification is usually:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 163
+python3 scripts/verify_skills.py --expected-count 165
 ```
 
 For skill script changes, run the script's smoke-test or help path when one
@@ -483,6 +485,17 @@ As of this document, the repository has:
   Counts are 163 archive skills plus one separate native entrypoint. This backup
   leaves live sources, native installation and local exports unchanged. Helper
   and structural checks do not establish app UI quality or live CMS behavior.
+
+- In the December 2026 refresh, archived `deepx-resource-export` and
+  `kuti-cheewa-new-chat`, both project-specific, and refreshed Coin Quest,
+  DeepX, DOOTAA, Hospital, Korat, TPNA2569 and UI/UX Expert. New guidance covers
+  resource receipts, server-confirmed finance state, offline provider comparison,
+  cleared Portfolio media, hosted evidence and shared control/preview behavior.
+  Counts are 165 archive skills plus the separate native skill. Six private
+  Google document URLs are omitted only from the public copies of Coin Quest,
+  TPNA2569 and Kuti Cheewa; follow the maintenance guide to preserve that
+  intentional difference without overwriting the live skills. No application
+  deployment, private-library import or visual-quality certification is implied.
 
 The main thing future Codex should preserve is the distinction between live local
 skills and the GitHub archive. That distinction prevents accidental overwrites

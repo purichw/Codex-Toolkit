@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kuti Cheewa New Chat"
+  short_description: "Resume the Kuti Cheewa project in a new chat"
+  default_prompt: "ใช้ $kuti-cheewa-new-chat เพื่ออ่านบริบทปัจจุบันของโปรเจกต์กุฏิชีวาภิบาล"

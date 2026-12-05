@@ -36,6 +36,7 @@ Choose additional reading by task:
 | iOS/Android setup, native dependency or device failure | `docs/PLAYBOOK.md`, root/app `package.json`, `.nvmrc`, `scripts/dev-env.sh`, app config/plugins and `apps/mobile/modules/dootaa-live-camera/` |
 | Continuous camera or capture interaction | `docs/CAPTURE-QC.md`, `docs/ACCOUNT-CAMERA-FLOW.md`, then `docs/spec/v3/START_HERE.md` and its prescribed reading order |
 | Eye recognition, gaze criteria or Benchmark | Final eye handoff and evidence sequence below; `src/capture/live-policy.ts`, `live-machine.ts`, `eye-local.ts`, `eye-corner-diagnostics.ts`, `guided-benchmark.ts`, `src/components/live-capture-session.tsx`, `scripts/benchmark/` |
+| Compare LightIrisNet, Pupil 2D and DOOTAA from an iPhone clip | [Offline provider comparison](#offline-provider-comparison) below |
 | Native detector/model acquisition | Camera docs plus `docs/licenses/eye-local-models.md`, `apps/mobile/modules/dootaa-live-camera/models/manifest.json`, `scripts/prepare-eye-local-deps.py`; code, model and dataset rights are distinct |
 | Dataset acquisition / data tooling | `data/README.md`, `data/PUBLIC_DATASET_REGISTRY.md`, `data/dataset_registry.json`, `data/DATA_LICENSE_POLICY.md`, `docs/DATA_ACQUISITION.md`, `docs/DATA-TOOLS.md`; follow their mandatory source reading before changes |
 | Product/data/AI lifecycle or research | `docs/spec/v2/PACKAGE_INDEX.md` and its three top-level companions below, plus relevant schemas, safety/readiness/consent docs and `packages/research/README.md` |
@@ -63,6 +64,25 @@ The older `DOOTAA_EYE_RECOGNITION_RESEARCH_AND_CODEX_SPEC.md` supplies technical
 context where not superseded; `deep-research-report.md` is research reference,
 not implementation authority. Never rewrite supplied packages or their integrity
 manifests to make a planned capability look implemented.
+
+## Offline provider comparison
+
+- Use `research/BENCHMARK_PROTOCOL.md` → **Record a close-eye test clip** for
+  the 30–40-second iPhone Camera recording and **Prepare and compare clip frames**
+  for the Mac workflow. The in-app guided diagnostic has its own protocol.
+- The 2026-11-04 evidence covers a software smoke run of the current DOOTAA
+  localization adapter, LightIrisNet and Pupil 2D. Check for newer real-frame
+  reports before repeating its status. Active mobile capture was V6 at that
+  checkpoint. Verify current source and device evidence independently.
+- When the owner supplies an authorized clip, extract the same frames for all
+  three providers, record source timestamps, and prepare the private manifest
+  using `scripts/benchmark/provider-manifest.example.json`. Prefer the direct
+  Python command in the protocol. It uses the isolated environment under
+  `.vercel/eye-providers/` without triggering pnpm workspace restoration.
+- Keep originals, stills, manifests and overlays local outside Git. Start with
+  localization together with the missing or misplaced points in each overlay.
+  Preserve unknown direction labels until independently reviewed, and reserve
+  claims about automatic capture for real device evidence.
 
 ## Durable product rules
 

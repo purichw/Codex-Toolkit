@@ -18,7 +18,9 @@ router, not permission to create a chat or perform every phase in a handoff.
    and unresolved gates, not as proof of completed work.
 3. Read [references/new-chat-context.md](references/new-chat-context.md), then
    only the task-specific docs it routes to. Inspect owner source and current
-   diff when documentation conflicts.
+   diff when documentation conflicts. For a user-supplied eye clip or a request
+   to compare LightIrisNet, Pupil 2D and DOOTAA, use the
+   [offline provider workflow](references/new-chat-context.md#offline-provider-comparison).
 4. For a requested starter prompt, use the reference's copy-ready template and
    the shared shape at
    `/Users/point/.codex/skills/project-onboarding/references/new-chat-template.md`.

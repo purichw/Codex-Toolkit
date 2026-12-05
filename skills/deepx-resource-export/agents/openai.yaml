@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepX Resource Export"
+  short_description: "คัดทรัพยากรโปรเจกต์เข้าคลัง DeepX"
+  default_prompt: "ใช้ $deepx-resource-export คัดเฉพาะทรัพยากรที่อยู่ในโค้ดและถูกใช้งานจริง ตัดรายการซ้ำ แล้วเตรียมชุดส่งเข้าคลัง DeepX"

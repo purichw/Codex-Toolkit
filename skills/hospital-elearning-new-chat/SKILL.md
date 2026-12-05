@@ -86,6 +86,17 @@ owners within the authorized scope, and verify each integration separately.
 Keep product-specific UI and assessments independent; never infer permission to
 publish either project or access another chat from this relationship.
 
+## Portfolio handoff
+
+For DeepX Portfolio work, read the project's `docs/portfolio-export-2026-11-26.md`
+and use `deepx-portfolio-export` for the current package format. Keep the case
+under the owner's approved public identity, **Hospital Learning Portal**, with
+prototype status and sample data. Review the full exported images for hospital
+names, logos, and contact details. Keep the protected portal URL out of the
+public case. Confirm the draft record ID before updating an existing case and
+check the current card limits before repackaging. Record new export and
+publication evidence in the project doc.
+
 ## Verification and handoff
 
 Choose the smallest safe scope for the current request. State depth, evidence, stop rule, and skipped checks before expensive or broad verification. Historical QA is evidence of the recorded revision only.

@@ -70,6 +70,11 @@ authorize creating or inspecting another chat.
 - Use shared Studio header, language, card/grid, action and dialog owners.
   Keep type readable, incomplete card rows centered, and verify real TH/EN copy
   at the touched breakpoints; English banners must reflow without shrinking type.
+- Home and the Product Studio overview use Noto Sans Thai for Thai and Manrope
+  for Latin through the shared website font stack. Keep the DeepX v0.2 specimen
+  in its opt-in preview. For typography changes, check which font renders the
+  actual glyphs in TH and EN, including 13–16 px Thai copy and controls at 390 px.
+  Read `docs/FRONTEND_ARCHITECTURE.md#home-and-product-studio-typography`.
 - Public naming is **สำรวจไอเดีย / Explore Ideas**, rooted at `/studio/ideas`.
   Old catalogue URLs remain reserved, without redirects. Demo navigation shows
   only its active category; its return link goes to the Ideas root and logo to Studio.

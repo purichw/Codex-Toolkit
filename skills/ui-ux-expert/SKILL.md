@@ -19,6 +19,15 @@ proof of visual quality.
   same axis on desktop and mobile. Long headings or reading-heavy copy may use
   leading alignment; ordinary wrapping is not an excuse to abandon centering.
   Do not blanket-center long prose, form contents, tables or independent actions.
+- **Field value alignment.** Use leading alignment for editable names, titles,
+  addresses, search terms, notes, phone numbers, email addresses, and URLs.
+  Place the placeholder and entered value on the same edge. Center short,
+  predictable values in compact fields read individually, such as counts,
+  fixed-format dates, and short codes. Use trailing alignment for amounts or
+  numeric columns intended for magnitude comparisons, with the heading and
+  values on the same edge. Choose field label alignment separately based on the
+  form grid. Apply alignment through shared control variants and verify it with
+  loaded fonts, real content, and narrow fields.
 - **Plan reuse before pages.** Identify shared dropdowns, cards, banners and
   their necessary variants before implementing repeated screens; do not wait
   for inconsistent page copies to accumulate. See [Shared Components](#shared-components).
@@ -27,7 +36,34 @@ proof of visual quality.
   Center standalone upload/media action groups within their image, card or
   panel, including choose/replace/remove actions beneath a preview.
   Single-line inputs, selects and date triggers should share coherent heights.
+  Check the full label and icon inside the painted control with real neighboring
+  content at the narrowest affected width, including hover and focus.
   See [component contracts](references/components.md) for checks and exceptions.
+- **Center labels beside an edge icon.** In a closed dropdown or horizontal
+  button with one edge icon, default to centering the label between the opposite
+  inner border and the icon's nearest edge. A wide variant may center the label
+  between both inner borders if its widest supported label still has the
+  component's usual gap to the icon or its reserved area and enough padding on
+  both sides. Keep the axis stable as the selection changes. Mirror for leading
+  and trailing icons and for RTL, and preserve the icon's inset and vertical
+  centering. Use the [fit test and example](references/components.md#centering-between-both-borders).
+  Apply any project-defined cutoff to the rendered field width, including its
+  borders. CheewaKuti uses the space beside the icon at widths up to and
+  including 128 CSS px and the full field above that width for closed dropdowns
+  and steppers.
+- **Shared baseline for numbers and units.** In a numeric field or stepper,
+  center the value and unit as one group on the control's intended horizontal
+  axis. Keep the number vertically centered in the field and place the unit
+  on the same typographic baseline. Thai consonants, vowels, and marks use
+  their natural positions in that font. Inspect rendered glyphs after fonts
+  load at the target zoom, since a native input and a label can paint at
+  different heights within their line boxes. CheewaKuti uses this rule for
+  `เตียง` and `รูป` in the bed and patient fields. Check resting and focused
+  states, different digit counts, and clearance beside narrow stepper buttons.
+- **Table details align with their column headings.** Center compact values and
+  secondary lines on the same axis as their heading. When a column needs leading
+  or trailing alignment, apply that alignment and inset to both the heading and
+  its rows. Verify actual text positions in a populated table after fonts load.
 - **Consistent spacing.** Give related content a clear grouping rhythm: page
   gutters, panel insets, section gaps and label-to-field gaps each have a shared
   role. Diagnose both cramped joins and oversized empty areas; repair their
@@ -206,11 +242,21 @@ Repair common defects at the owner and check affected consumers; active old copi
 mean consolidation is unfinished. Verify that in-scope pages actually use the
 shared component; a similar appearance or an unused new file is not reuse.
 For a whole-site request include affected public/Admin and responsive variants.
+For a shared field centering change, check its consumers in pages, admin tabs,
+dialogs, and UI Kit examples. Include rendered widths on both sides of any
+configured cutoff.
 Do not build a speculative component library.
 
 For dropdown work, read the [chevron geometry contract](references/components.md#dropdown-chevron-geometry).
 The arrow must stay inside the painted trigger with consistent end padding and
 vertical centering, including narrow fields and date-picker subcontrols.
+For the closed trigger's selected label, use the default beside the icon or the
+wide variant above. Choose the axis using the trigger's actual available width
+and the [fit test](references/components.md#centering-between-both-borders).
+For searchable collections, follow the
+[filter and result-list checks](references/components.md#filters-and-result-lists).
+For document, archive, image or audio viewers, use the
+[file and media preview checks](references/components.md#file-and-media-previews).
 
 ## Snapshot And Verdict
 

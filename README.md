@@ -49,6 +49,8 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 
 | Skill | Short description | Use when |
 | --- | --- | --- |
+| [`deepx-resource-export`](skills/deepx-resource-export/SKILL.md) | Curates actively used code/assets into reviewed packets for the private DeepX Resource Library. | Shortlisting, local exports, explicitly authorized intake or reuse, with rights, deduplication, hashes and durable import receipts. |
+| [`kuti-cheewa-new-chat`](skills/kuti-cheewa-new-chat/SKILL.md) | Onboards Kuti Cheewa's preview website, shared UI and owner-scoped release workflow. | Maps, inventory, directory, organization charts, Admin, BRD/FRD review and UI Kit work; sample data is not production authorization or persistence. |
 | [`brd-frd-test-cases`](skills/brd-frd-test-cases/SKILL.md) | Creates linked BRDs, FRDs, Test Cases, traceability and evidence records. | Requirements, coordinated changes or UAT evidence; Google-native deliverables require Google Sans only. |
 | [`deepx-portfolio-export`](skills/deepx-portfolio-export/SKILL.md) | Packages bilingual client case studies and approved media for DeepX Portfolio. | Preparing a new or updated Content Studio import ZIP with stable IDs, publication clearance and image framing. |
 | [`tpna2569-new-chat`](skills/tpna2569-new-chat/SKILL.md) | Onboards the standalone TPNA 2569 conference repository. | Participant activities, Admin, prize wheels, closing stage, UAT and linked requirements/test evidence. |
@@ -171,5 +173,5 @@ selectively and preserve the archive's global layer.
 Verify the archive with:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 163
+python3 scripts/verify_skills.py --expected-count 165
 ```

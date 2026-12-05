@@ -53,7 +53,7 @@ The owner also approved a live user-level installation at
 backup, compare both copies and sync reviewed live updates into the repo; do not
 overwrite live work or reinstall it. Do not copy the external evaluation kit/tests,
 duplicate this skill under `skills/`, or replace the web skill. The archive
-verifier count is 163; check this additional installation with its own validator:
+verifier count is 165; check this additional installation with its own validator:
 
 ```sh
 python3 .agents/skills/ui-ux-expert-mobile-native/scripts/validate_package.py
@@ -64,6 +64,13 @@ These check structure/tool presence, not native UI quality. Discovery is a
 separate check through Codex's skill resolver for the intended repository.
 
 ## Privacy Review
+
+The public archive deliberately omits private Google document URLs from
+`coin-quest-new-chat/references/new-chat-context.md`,
+`tpna2569-new-chat/references/task-routing.md` and `kuti-cheewa-new-chat/SKILL.md`.
+Keep these archive-only substitutions on future syncs; the live skills retain
+the owner-access links. Do not copy public omissions back over live content.
+Review any newly added private document IDs or share links before publication.
 
 This repository is public, with publication of the reviewed skill update
 confirmed by the user on 2026-10-13. Do not change visibility implicitly, and do
@@ -88,7 +95,7 @@ False positives are normal. Read the matches before deciding.
 For most changes, run the toolkit verifier:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 163
+python3 scripts/verify_skills.py --expected-count 165
 ```
 
 It checks skill frontmatter, folder/name consistency, local Markdown links,
@@ -121,6 +128,18 @@ The packer tests cover ZIP contents, overwrite protection, core identity/copy,
 media paths/signatures/size and source notes. They do not validate every schema
 constraint, render images or import/publish anything in Content Studio. Keep the
 source helper's non-executable mode and invoke it through `python3`.
+
+For `deepx-resource-export` helper changes, run:
+
+```sh
+python3 skills/deepx-resource-export/scripts/prepare_selection.py --help
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
+```
+
+These synthetic tests cover preparation/check mode, hashes, duplicate IDs/files,
+path/symlink boundaries, size/JSON/text limits and no-overwrite behavior. They do
+not prove rights, semantic deduplication or compatibility with the current remote
+library; use the authorized DeepX importer dry run for actual intake work.
 
 For `ai-video-creator` helper changes, check its CLI and a disposable local
 video fixture using Python 3 plus FFmpeg/FFprobe:

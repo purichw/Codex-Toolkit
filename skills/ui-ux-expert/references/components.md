@@ -47,6 +47,11 @@ An intentional row-navigation pattern may use edge-aligned indicators.
 Use a separate gap between neighboring buttons; let the action group wrap or
 stack before controls collide. Verify the label/icon group, painted hit box, peer
 row and whole group, including loading and icon-only variants when affected.
+For compact card actions, check the full label and arrow within the button's own
+painted edges with badges or metadata filling the same row. Keep both side insets
+and enough space for the label and icon. Let neighboring content reflow or grow
+the action when its supported label needs another line. Inspect default, hover
+and keyboard focus with real copy after fonts load.
 
 ## Text Fields And Validation
 
@@ -84,6 +89,13 @@ Keep checkbox/radio/switch captions leading-aligned. Use a switch when the on/of
 meaning and commit behavior are clear; do not replace a mutually exclusive radio
 group just because switches look cleaner.
 
+Keep the full selected value available at narrow widths through a wider trigger,
+wrapping, or a readable value beside the field. Align the search field and its
+peer triggers through the same control size and visual treatment. When a long
+option set becomes hard to scan, use grouping or search with a tested primitive.
+Keep the panel within the visible viewport, make its last option reachable, and
+exercise selection, dismissal and focus return.
+
 ### Dropdown Chevron Geometry
 
 - The painted trigger owns the arrow, its slot and padding. Position it against
@@ -91,10 +103,11 @@ group just because switches look cleaner.
   vertically and keep a consistent inset from the trailing inner edge, using
   the shared control spacing token. No part of the glyph may escape the field
   or appear pushed against its border.
-- Reserve enough text space for the icon slot and clearance. For centered values,
-  balance leading/trailing reservations so the chevron does not shift the text
-  off the field's center. Long values must not push or overlap the arrow; narrow
-  controls must shrink within their layout rather than overflow it.
+- By default, center the selected value in the space from the opposite inner
+  border to the chevron's text-facing edge. Give the text equal clearance at
+  both ends of that space. Use the fit test below when the value should align
+  with the center of a wide control. Keep the arrow in its slot as values
+  change, and keep narrow controls within their layout.
 - Render one indicator: use the native arrow, or suppress its visual appearance
   when supplying a custom chevron. Preserve native semantics and keyboard/touch
   behavior. Reuse the shared select/trigger rather than drawing a new arrow per
@@ -103,11 +116,42 @@ group just because switches look cleaner.
   bounds, icon bounds and computed insets before changing offsets. Fix the sizing
   or positioning owner; do not hide the defect with clipping or page-specific
   nudges. Centering an icon inside the wrong wrapper is still a failure.
-- Verify the affected closed/open, populated/long-value and disabled states at
-  desktop and narrow mobile widths, including the narrowest date-picker/filter
-  variant in scope. Check the relevant browser engine for native-control claims.
-  Pass only when arrows remain inside the field, vertically centered, consistently
+- Verify the chosen label axis and the affected closed/open, populated/long-value
+  and disabled states at desktop and narrow mobile widths, including the narrowest
+  date-picker/filter variant in scope. Check the relevant engine for native
+  controls. Arrows must remain inside the field, vertically centered, consistently
   inset across peer controls and clear of the text.
+
+#### Centering Between Both Borders
+
+Use this check for a closed dropdown or horizontal button with one edge icon
+when the design calls for the label to share the control's center. Measure the
+actual control at the width it receives in its layout.
+
+- `W` is the distance between the inner borders. `L` is the unwrapped width
+  of the widest supported label after fonts load. Check the supported languages
+  and text sizes, including placeholders or alternate button labels where applicable.
+- `P` is the minimum text inset, using the larger inset if the two sides
+  differ. `R` is the distance from the icon-side inner border to the
+  text-facing edge of the icon, its slot, or its hit area, whichever is
+  closest to the text. `G` is the component's usual gap on the text side of
+  that edge.
+- Centering between both borders is available when
+  `W >= L + 2 * max(P, R + G)`. This reserves the same space on each side of the
+  label. Anchor the icon to its own inset. At smaller widths, center in the
+  space beside the icon and preserve access to the full label.
+
+For a 120 CSS px label with a 16 px chevron, a 12 px end inset, and an 8 px
+gap, the inner width needs to reach 192 px if the normal text inset is at most
+36 px. At 184 px, a fully centered label would leave 4 px next to the chevron.
+
+Choose this variant for the available control width and keep the same center as
+values change. Check the longest label, narrow containers and enlarged text.
+Use equal inline reservations when implementing full centering and check
+leading/trailing placement in RTL. This fit test is the user's alignment
+preference. Carbon sizes dropdowns to their context, and WCAG covers text
+resizing through 200%. [Carbon dropdown guidance](https://www.carbondesignsystem.com/building-blocks/core/components/dropdown/guidelines#width) ·
+[WCAG Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)
 
 ## Cards
 
@@ -122,6 +166,26 @@ leading-aligned variant. Keep long prose, lists and data readable rather than
 centering the entire card. KPI cards retain full group centering. See
 [card preferences](user-preferences.md#card-icon-and-heading) for exceptions;
 implement them at the shared owner.
+
+Give a card one primary title. Make useful alternate names secondary and put
+format, version or variant in concise metadata. Distinguish passive badges from
+interactive filters. Consolidate repeated visible labels while preserving useful
+search terms and source metadata.
+
+## Filters And Result Lists
+
+- Check the category group at an intermediate width and the narrowest supported
+  width with real labels. If choices move out of view, provide a clear way to
+  reach them, such as a visible “Show all” control or a discoverable scrolling
+  rail. Keep the current selection identifiable when the group collapses.
+- Place reset near the filters or result heading. When active filters return
+  no matches, put a reset action with the empty-state message and check that a
+  user can resume from the search or filter controls.
+- Delay a representative filter or paging request. Keep the populated area
+  stable with a comparable placeholder or the last valid results marked as
+  updating. Retain data only within the same authorized context and keep actions
+  that depend on fresh results unavailable until the response arrives.
+  Distinguish first load, refresh, no matches, and failure.
 
 ## Banners And Carousels
 
@@ -153,6 +217,30 @@ The [WAI-ARIA dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-mo
 describes these contracts and context-sensitive initial/return focus.
 The gallery frame grows with content only to display the specimen; a production
 dialog needs bounded viewport height and a usable scrolling region.
+
+When a dialog contains a dismissible picker such as a slide selector, exercise
+Escape from the focused picker. Close that layer first, keep the dialog and its
+current selection, and return focus to the picker trigger. Check the dialog's
+own dismissal separately.
+
+## File And Media Previews
+
+- Choose thumbnail crop by content role. Fit reference sheets and diagrams so
+  required labels and rows remain visible. Keep intentional photo crops. If a
+  fitted preview is too small to read, provide a larger view with local
+  scrolling and a way back to fit. Check that zoom leaves the page width stable.
+- Render supported documents for reading. Preserve headings, lists and tables
+  in Markdown through a safe renderer, and surface useful labels and totals for
+  structured reports. Leave raw detail available where the task requires it.
+  Treat file contents as untrusted and preserve access to the original file.
+- For archives and other file collections, keep list access and download
+  reachable when a member opens. Keep list and preview together when space
+  permits. In a narrow view, give the detail a clear return to the list and
+  restore the prior item and focus. Verify this with a long list.
+- Give a standalone audio player a width suited to its controls and playback
+  task. Bound it in a wide panel when a full-width player overwhelms nearby
+  content. Verify that it loads and its essential controls remain visible and
+  operable beside any file actions.
 
 ## Navigation
 

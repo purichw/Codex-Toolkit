@@ -52,15 +52,16 @@ default merely because the old implementation differs.
 
 ## Forms And Tables
 
-- Dropdown/select alignment follows this user's explicit preference: center the
-  field label directly above the dropdown, the selected value, and option labels
-  on desktop and mobile unless explicitly overridden. Align each to the painted
-  field/menu, not to a wider label/helper wrapper. Reserve balanced space for
-  chevrons/checkmarks. Verify closed and open states in editors/dialogs as well
-  as filter bars; a centered native select does not prove its custom overlay is
-  centered. Preserve readable wrapping, keyboard behavior and native platform
-  limitations. Field-name alignment is shared with text inputs, not determined
-  by control type; keep entered freeform text and helper prose left-aligned.
+- Center the field name above the painted dropdown and center option labels in
+  the menu. For the closed value, use the space beside the chevron by default.
+  A wide variant may center the value on the whole field when it passes the
+  [fit test for insets and icon clearance](components.md#centering-between-both-borders).
+  Apply this preference on desktop and mobile unless explicitly overridden.
+  Reserve space for chevrons and checkmarks, and verify both closed and open
+  states in editors, dialogs and filter bars. Preserve readable wrapping,
+  keyboard behavior and native platform behavior. Use the same above-field
+  name alignment for text inputs, and keep entered freeform text and helper
+  prose left-aligned.
 - Center above-field names consistently across a form, including text inputs,
   textareas, selects and date/time fields. Center on the actual field width,
   not its adjacent action buttons. Keep required markers with the name; counters
@@ -75,8 +76,12 @@ default merely because the old implementation differs.
   viewport does not establish Safari/iOS picker behavior. State untested limits.
 - Table/grid column headings are centered by default as the user's stated
   preference, including headings with sorting or filtering controls. Balance
-  indicator space so the label remains visually centered. Keep body cells
-  aligned for their content; this does not center every cell or form label.
+  indicator space so the label remains visually centered. Center compact row
+  values, badges and secondary lines on the same column axis as the heading.
+  For long prose or comparable amounts, give the heading and every value the
+  same leading or trailing edge and inset. Verify a populated row after fonts
+  load. Compare the rendered text or control to its heading, including wrapped
+  details and horizontally scrolled columns on narrow screens.
   When the user requests this across the site, update the relevant shared
   owners and in-scope consumers, including Admin and public variants, rather
   than applying an Articles-only override or a blanket centering selector.

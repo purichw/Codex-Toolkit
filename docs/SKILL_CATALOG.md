@@ -525,6 +525,12 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   role-based spacing. Notice padding and notice-to-toolbar gaps are separate;
   diagnose shared owners and inspect the current rendered state rather than
   applying a universal pixel value or assuming a reported image is stale.
+- Current component checks: Use leading alignment for editable text, center
+  compact predictable values, and use trailing alignment for comparable amounts.
+  Choose edge-icon label axes with a measured fit test, align units by baseline and keep
+  table headings/rows on the same axis. Verify filtered-list reachability,
+  loading/reset states, nested Escape handling and readable file/media previews.
+  Project-specific cutoffs remain local exceptions, not universal dimensions.
 - Use when: Working on visual design, interaction design, accessibility,
   responsive UI, design systems, frontend polish, component galleries, layout
   exemplars, UX flow/state coverage, cross-browser/platform responsive QA,
@@ -969,10 +975,15 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   than conversation memory or stale release claims.
 - Use when: Preparing a starter prompt, finding required reading/setup, or
   picking up web, native, Firebase, ledger, Admin, QA or release work.
-- Typical context: The selected Coin Quest checkout (primary `/Users/point/toolbox`),
+- Typical context: The selected Coin Quest checkout (verify the fallback path in
+  the live skill),
   `Memory.md`, `PLAYBOOK.md`, `PROJECT_STRUCTURE_GUIDE.md` and the bundled
   [task map](../skills/coin-quest-new-chat/references/new-chat-context.md).
-  Preserve identity, finance, cloud conflicts and player/Admin boundaries.
+  Preserve identity, server-confirmed web finance and player/Admin boundaries.
+- Current web contracts: Debt, Treasury and Price Arena use account data from
+  the server; old browser finance snapshots stay out of the live path. Web backup
+  covers preferences. Shared entry/loading and linked requirements/results have
+  distinct owners. Private document URLs remain in the live skill/project docs.
 - Current routing: Read the maintained player design system and current domain/
   Auth runbooks; historical captures must not restore retired aliases or layouts.
 - Boundary: A handoff does not authorize another chat or publishing. Source,
@@ -1104,6 +1115,9 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   PLAYBOOK, versioned specifications, acquisition policy, consent/account isolation,
   evidence provenance and separate native/website checkpoints. No clinical
   accuracy, dataset-use approval or cross-chat permission follows from onboarding.
+- Offline comparisons: Route authorized eye clips through the benchmark protocol
+  with common timestamped frames for LightIrisNet, Pupil 2D and DOOTAA. Keep source
+  clips/manifests local and distinguish software smoke from real-device capture.
 
 ## DeepX
 
@@ -1150,6 +1164,21 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   a complete schema validator or an image-quality check. Preserve approved fields
   on replacement imports and flatten anonymization into delivered pixels.
   Preparing a ZIP does not authorize Content Studio import or publication.
+
+### deepx-resource-export
+
+- Skill file: [SKILL.md](../skills/deepx-resource-export/SKILL.md)
+- Description: Curates proven, actively used resources for the private DeepXWorks
+  Resource Library, distinct from public Portfolio case studies.
+- Use when: Shortlisting reusable code/assets, preparing a local reviewed packet,
+  performing a separately authorized import, or adapting a reviewed resource.
+- Files: Selection, packet and intake/reuse references define rights, evidence,
+  format, deduplication and durable receipts. `scripts/prepare_selection.py`
+  prepares/checks SHA-256 manifests with Python only; metadata is in `agents/`.
+- Boundaries: Local checks prove format/integrity, not reuse rights, semantic
+  uniqueness, runtime behavior or remote intake. Consult source-project receipts
+  and current library records before new writes. No global alias: the destination
+  and import contract are DeepX-specific.
 
 ## Glenonchy
 
@@ -1235,6 +1264,9 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   published Supabase/CMS revisions without static fallback; Visitor/Admin sessions
   remain independent. Native Auth, forecasts, analysis and sharing are implemented,
   but later web changes do not update its binary or prove complete device parity.
+- Resource intake: Check `docs/DEEPX_RESOURCE_IMPORTS.md` and current library
+  records before exporting again. A missing local packet does not cancel a
+  completed receipt or justify duplicate imports.
 
 ### korat-tan-phai-shared-components
 
@@ -1327,6 +1359,26 @@ release evidence is not a new production check.
 - Files: `SKILL.md` holds the operating rules; `agents/openai.yaml` supplies
   picker metadata and a suggested invocation. This archive does not include
   the private application's source, credentials or learner records.
+- Portfolio: Use the approved Hospital Learning Portal identity, prototype status
+  and sanitized sample media. Keep protected URLs and client identifiers out of
+  public assets; confirm the saved draft identity before a replacement import.
+
+## Kuti Cheewa
+
+### kuti-cheewa-new-chat
+
+- Skill file: [SKILL.md](../skills/kuti-cheewa-new-chat/SKILL.md)
+- Description: Onboards the Kuti Cheewa preview website from its current checkout,
+  route owners, shared shell/UI Kit and owner-specific release runbook.
+- Use when: Working on maps, inventory, directory, organization charts, Admin,
+  requirements reconciliation, shared fields, startup or authorized releases.
+- Files: `SKILL.md` holds the Thai operating guide; `agents/openai.yaml` provides
+  picker metadata. Project source and private BRD/FRD documents are not bundled.
+- Boundaries: Preview edits are browser/domain-local sample data, not central
+  persistence or real access control. Respect the project's Noto Sans Thai,
+  field geometry and UI Kit owners. Verify service accounts and commit author
+  against the correct owner; onboarding does not authorize invitations or release.
+  The public archive omits the private working-document URL retained in the live skill.
 
 ## KK Fitness
 
@@ -1407,6 +1459,11 @@ release evidence is not a new production check.
   checkout. Link BRD/FRD changes to Test Cases and scoped evidence. Keep local
   fixtures, hosted UAT and production separate; follow the current manual UAT
   runbook and verify the served revision before an authorized production action.
+- Current evidence: CHG-024/025 route account/like rules, stage display and Admin
+  tables to their acceptance cases. Verify saved receipts, cross-screen updates,
+  exact served revisions and operational state separately. Browser work attaches
+  to the owner's regular Chrome session. Private document links stay in the live
+  skill/project handoff; Resource Library and Portfolio handoffs remain separate.
 
 ## Shane Thai
 

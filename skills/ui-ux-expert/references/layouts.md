@@ -20,8 +20,9 @@ Do not choose navigation based only on a destination-count rule.
 Start with the question an operator must answer, not a row of decorative KPIs.
 Place filters, units, freshness and actions near the records they affect.
 Use aligned columns for comparison; a 12-column grid is one option, not a law.
-Center stat groups per [user-preferences.md](user-preferences.md), without
-centering table body data or making each KPI a hero.
+Center stat groups according to the [user preferences](user-preferences.md).
+For each table column, align the heading and the details beneath it on the
+same axis or edge.
 
 At narrow widths, preserve key comparisons. Options include a prioritized table
 with local horizontal scroll, a summary/detail pattern, or cards when row-wise

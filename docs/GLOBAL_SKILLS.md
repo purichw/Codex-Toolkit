@@ -101,13 +101,14 @@ These skills stay under their project or specialized names:
 - Coin Quest: `coin-quest-admin-ops`, `coin-quest-ledger-logic`,
   `coin-quest-native-parity`, `coin-quest-new-chat`
 - CoverMate: `covermate-design-spec`, `covermate-new-chat`
-- DeepX: `deepx-new-chat`, `deepx-portfolio-export`
+- DeepX: `deepx-new-chat`, `deepx-portfolio-export`, `deepx-resource-export`
 - DOOTAA: `dootaa-new-chat`
 - Glenonchy: `glenonchy-new-chat`, `glenonchy-website-new-chat`, `glenonchy-website-design`
 - Hospital E-learning: `hospital-elearning-new-chat`
 - Kaset Tan Phai: `kaset-tan-phai-new-chat`
 - KK Fitness: `kk-fitness-new-chat`
 - Korat Tan Phai: `korat-tan-phai-new-chat`, `korat-tan-phai-shared-components`
+- Kuti Cheewa: `kuti-cheewa-new-chat`
 - Notenwert: `notenwert-design-direction`, `notenwert-maintainer`
 - Numchok Fitness: `numchok-fitness-new-chat`
 - Mongkol Wela: `mongkol-new-chat`
