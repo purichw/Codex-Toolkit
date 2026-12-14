@@ -13,13 +13,13 @@ user's intent.
   the reviewed skills and project context to the public repository. This archive
   pass did not change visibility. Continue reviewing future diffs for sensitive data.
 - Purpose: archive and document the user's personal Codex skills
-- Current skill count: 165 `SKILL.md` files under `skills/`
-- Breakdown: 100 personal skill folders (including compatibility routers),
-  63 `global-*` alias skills for reusable non-project-specific workflows, and
+- Current skill count: 168 `SKILL.md` files under `skills/`
+- Breakdown: 102 personal skill folders (including compatibility routers),
+  64 `global-*` alias skills for reusable non-project-specific workflows, and
   2 standalone global design-spec skills.
 - Separate repo-scoped installation: one skill,
-  `ui-ux-expert-mobile-native`, under `.agents/skills/` (166 skill entrypoints
-  across both maintained roots). It is not part of the 165-folder archive count.
+  `ui-ux-expert-mobile-native`, under `.agents/skills/` (169 skill entrypoints
+  across both maintained roots). It is not part of the 168-folder archive count.
 
 The first import copied personal skills from:
 
@@ -144,6 +144,7 @@ Expected current skill folders:
 - `form-flow-ux`
 - `frontend-copy-deterrence`
 - `frontend-source-protection`
+- `game-art-production`
 - `github-actions-repair`
 - `github-actions-usage`
 - `glenonchy-new-chat`
@@ -167,6 +168,7 @@ Expected current skill folders:
 - `korat-tan-phai-shared-components`
 - `kuti-cheewa-new-chat`
 - `ledger-logic`
+- `lopburi-art-and-soul-new-chat`
 - `mobile-native-feel`
 - `mobile-web-qa`
 - `mockup-fidelity-repair`
@@ -299,7 +301,7 @@ updates, enough verification is usually:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 165
+python3 scripts/verify_skills.py --expected-count 168
 ```
 
 For skill script changes, run the script's smoke-test or help path when one
@@ -496,6 +498,12 @@ As of this document, the repository has:
   TPNA2569 and Kuti Cheewa; follow the maintenance guide to preserve that
   intentional difference without overwriting the live skills. No application
   deployment, private-library import or visual-quality certification is implied.
+
+- On 2026-12-15, added `game-art-production` with its global alias and the
+  project-specific `lopburi-art-and-soul-new-chat`. Updated resource intake
+  and duplicate checks in DeepX and Coin Quest, and field alignment guidance
+  in UI/UX Expert and Kuti Cheewa. The private link exclusions in the
+  [maintenance guide](MAINTENANCE.md#privacy-review) still apply.
 
 The main thing future Codex should preserve is the distinction between live local
 skills and the GitHub archive. That distinction prevents accidental overwrites

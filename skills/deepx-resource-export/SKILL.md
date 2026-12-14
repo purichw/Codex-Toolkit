@@ -11,7 +11,7 @@ The destination is the internal Resource Library at `/admin/resources`. One reso
 
 - **Shortlist.** Inspect the current project and recommend candidates with a reason, evidence and reuse status. Keep this to a review when the user asks for advice first.
 - **Export.** Select eligible items and deliver a local packet with `selection.json`, the selected files and `handoff.md`. A source project can do this without library access or credentials.
-- **Import.** When the user authorizes adding a specific reviewed selection to the library, follow [intake and reuse](references/intake-and-reuse.md) with the existing DeepX importer.
+- **Import.** When the user authorizes a reviewed selection, follow [intake and reuse](references/intake-and-reuse.md) to verify ownership, check for equivalents, import the missing items and confirm they open.
 - **Reuse.** When a project asks to adapt an existing resource, use its reviewed version and apply the [reuse steps](references/intake-and-reuse.md#adapt-a-resource-in-another-project).
 
 Public project case studies use `deepx-portfolio-export`. This skill applies to internal reusable material.

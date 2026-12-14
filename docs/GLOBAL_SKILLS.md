@@ -30,6 +30,7 @@ version should run.
 
 | Global alias | Canonical skill | Context |
 | --- | --- | --- |
+| [`global-game-art-production`](../skills/global-game-art-production/SKILL.md) | [`game-art-production`](../skills/game-art-production/SKILL.md) | Character identity, movement sheets, rigs, level art and checks in the actual game. |
 | [`global-brd-frd-test-cases`](../skills/global-brd-frd-test-cases/SKILL.md) | [`brd-frd-test-cases`](../skills/brd-frd-test-cases/SKILL.md) | Linked requirements, Test Cases, traceability, change control and execution evidence; Google-native artifacts use Google Sans only. |
 | [`global-frontend-copy-deterrence`](../skills/global-frontend-copy-deterrence/SKILL.md) | [`frontend-copy-deterrence`](../skills/frontend-copy-deterrence/SKILL.md) | Scoped public copy/media deterrents with editing, navigation, accessibility and sharing exceptions. |
 | [`global-frontend-source-protection`](../skills/global-frontend-source-protection/SKILL.md) | [`frontend-source-protection`](../skills/frontend-source-protection/SKILL.md) | Production obfuscation, private artifacts/maps, published data boundaries and authorized bulk-read controls; browser-delivered code remains observable. |
@@ -109,6 +110,7 @@ These skills stay under their project or specialized names:
 - KK Fitness: `kk-fitness-new-chat`
 - Korat Tan Phai: `korat-tan-phai-new-chat`, `korat-tan-phai-shared-components`
 - Kuti Cheewa: `kuti-cheewa-new-chat`
+- Lopburi Art & Soul: `lopburi-art-and-soul-new-chat`
 - Notenwert: `notenwert-design-direction`, `notenwert-maintainer`
 - Numchok Fitness: `numchok-fitness-new-chat`
 - Mongkol Wela: `mongkol-new-chat`

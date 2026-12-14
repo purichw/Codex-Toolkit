@@ -110,6 +110,7 @@ updates do not require an app capture.
 | [`deepx-portfolio-export`](deepx-portfolio-export/SKILL.md) | Packages bilingual case studies and approved media as a Content Studio import ZIP. | Use for new or updated DeepX Portfolio records, publication clearance, stable IDs and per-placement image framing. |
 | [`deepx-resource-export`](deepx-resource-export/SKILL.md) | Curates reusable resources for the private DeepX Resource Library. | Use for active-source shortlists, rights review, deduplicated packets, authorized intake and recorded receipts; separate from public Portfolio. |
 | [`kuti-cheewa-new-chat`](kuti-cheewa-new-chat/SKILL.md) | Maps Kuti Cheewa preview pages, shared UI and owner-specific release targets. | Use for map, inventory, directory, Admin, BRD/FRD and UI Kit work while preserving sample-data and account boundaries. |
+| [`lopburi-art-and-soul-new-chat`](lopburi-art-and-soul-new-chat/SKILL.md) | Routes Lopburi Art & Soul work by game edition and source owner. | Use for the Art Toy map, traffic, pins, Realistic saves or First Light, keeping local QA and deployed evidence separate. |
 | [`glenonchy-new-chat`](glenonchy-new-chat/SKILL.md) | Routes website, GM, backend, mobile, minigame and Godot work to distinct owners. | Use for cross-surface handoffs, membership recovery or game economy; keep web, admin and device evidence separate. |
 | [`glenonchy-website-new-chat`](glenonchy-website-new-chat/SKILL.md) | Maps the public storybook website to its current guide, design contract and source. | Use for website-only context or handoffs without inheriting GM/mobile scope or release permission. |
 | [`glenonchy-website-design`](glenonchy-website-design/SKILL.md) | Preserves approved storybook composition, paper safe areas and responsive proportions. | Use for website artwork, type, sizing, navigation, motion or scoped visual review. |
@@ -146,6 +147,7 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`game-art-production`](game-art-production/SKILL.md) | Produces game characters, motion and level art for the target engine. | Use for sprite sheets, rigs, tilesets, reference matching or diagnosing a mismatch between source art and gameplay. |
 | [`ai-video-creator`](ai-video-creator/SKILL.md) | Creates or revises videos with AI narration, synchronized actions/captions and export QC. | Use for demos, explainers, walkthroughs or localized timing/pronunciation fixes; global alias is available. |
 | [`course-image-assets`](course-image-assets/SKILL.md) | Manages educational course image generation, reuse, mapping, crop fixes, and QA. | Use for vocabulary images, lesson card art, visual hints, badges, and semantic educational image mapping. |
 | [`placeholder-image`](placeholder-image/SKILL.md) | Sources, selects, replaces, crops, and audits placeholder images as real product content. | Use when populating missing images, replacing weak stock, finding hero/card/gallery photos, fixing crops, or making an image sourcing playbook. |

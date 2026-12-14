@@ -27,7 +27,8 @@ proof of visual quality.
   numeric columns intended for magnitude comparisons, with the heading and
   values on the same edge. Choose field label alignment separately based on the
   form grid. Apply alignment through shared control variants and verify it with
-  loaded fonts, real content, and narrow fields.
+  loaded fonts, real content, and narrow fields. Check the empty and populated
+  states using the [form and table preferences](references/user-preferences.md#forms-and-tables).
 - **Plan reuse before pages.** Identify shared dropdowns, cards, banners and
   their necessary variants before implementing repeated screens; do not wait
   for inconsistent page copies to accumulate. See [Shared Components](#shared-components).

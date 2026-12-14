@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lopburi Art & Soul New Chat"
+  short_description: "รับช่วงงานแผนที่ 14 จุด ตรวจภาพ แยกรุ่นในเครื่องกับเว็บจริง"
+  default_prompt: "ใช้ $lopburi-art-and-soul-new-chat เพื่อตรวจ checkout และรุ่นที่เผยแพร่ แยกสถานะ Art Toy, Realistic ผืนเดียว และ First Light รวมถึงเซฟแต่ละรุ่น แล้วสรุปงานค้างตามหลักฐาน"

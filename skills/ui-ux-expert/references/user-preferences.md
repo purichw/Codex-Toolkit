@@ -59,9 +59,10 @@ default merely because the old implementation differs.
   Apply this preference on desktop and mobile unless explicitly overridden.
   Reserve space for chevrons and checkmarks, and verify both closed and open
   states in editors, dialogs and filter bars. Preserve readable wrapping,
-  keyboard behavior and native platform behavior. Use the same above-field
-  name alignment for text inputs, and keep entered freeform text and helper
-  prose left-aligned.
+  keyboard behavior and native platform behavior. Text inputs follow the same
+  above-field label alignment. Left-align placeholders and entered values in
+  freeform fields such as names, titles, search and notes. Keep helper prose
+  left-aligned.
 - Center above-field names consistently across a form, including text inputs,
   textareas, selects and date/time fields. Center on the actual field width,
   not its adjacent action buttons. Keep required markers with the name; counters

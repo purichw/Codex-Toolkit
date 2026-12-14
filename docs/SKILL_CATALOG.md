@@ -984,6 +984,8 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   the server; old browser finance snapshots stay out of the live path. Web backup
   covers preferences. Shared entry/loading and linked requirements/results have
   distinct owners. Private document URLs remain in the live skill/project docs.
+- Resource reuse: Check the source project's import receipts and the current
+  DeepX library for equivalent resources before preparing another intake.
 - Current routing: Read the maintained player design system and current domain/
   Auth runbooks; historical captures must not restore retired aliases or layouts.
 - Boundary: A handoff does not authorize another chat or publishing. Source,
@@ -1179,6 +1181,9 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   uniqueness, runtime behavior or remote intake. Consult source-project receipts
   and current library records before new writes. No global alias: the destination
   and import contract are DeepX-specific.
+- For authorized imports, verify the account and destination independently.
+  Preserve the reviewed packet, import only missing items, then inspect the
+  requested previews and compare downloaded hashes against the manifest.
 
 ## Glenonchy
 
@@ -1380,6 +1385,20 @@ release evidence is not a new production check.
   against the correct owner; onboarding does not authorize invitations or release.
   The public archive omits the private working-document URL retained in the live skill.
 
+## Lopburi Art & Soul
+
+### lopburi-art-and-soul-new-chat
+
+- Skill file: [SKILL.md](../skills/lopburi-art-and-soul-new-chat/SKILL.md)
+- Use when: Resuming this web game's Art Toy map, 14 locations, camera,
+  traffic, Lavo activities, Realistic city or experimental First Light work.
+- Start with the selected checkout's project map and edition-specific owners.
+  The [Realistic guide](../skills/lopburi-art-and-soul-new-chat/references/realistic.md)
+  separates artwork, save migration and tests from the other editions.
+- Keep the approved map intact. Distinguish local files, simulated frames,
+  browser observations and the version served on the live domain. Onboarding
+  does not authorize changing another edition or publishing a release.
+
 ## KK Fitness
 
 ### kk-fitness-new-chat
@@ -1515,6 +1534,19 @@ event sync, unlocked Quiz/Fill/Listen, optional Typing order/checking, and the
 Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup.
 
 ## Image And Asset Work
+
+### game-art-production
+
+- Skill file: [SKILL.md](../skills/game-art-production/SKILL.md)
+- Use when: Creating or repairing character poses, sprite atlases, skeletal
+  animation, tilesets or playable scenes across projects.
+- [Art direction](../skills/game-art-production/references/prompts-and-art-direction.md)
+  covers identity, action sequences, contact and scenery. The
+  [integration guide](../skills/game-art-production/references/toolchain-and-integration.md)
+  separates source-art defects from packing, timing, camera and collision issues.
+- Inspect motion in the target game at play speed. For asset-only work, verify
+  the package and preview at game scale without claiming a playable test.
+  The archive alias is [global-game-art-production](../skills/global-game-art-production/SKILL.md).
 
 ### course-image-assets
 

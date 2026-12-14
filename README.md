@@ -49,6 +49,8 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 
 | Skill | Short description | Use when |
 | --- | --- | --- |
+| [`game-art-production`](skills/game-art-production/SKILL.md) | Creates and integrates character art, animation and playable environments. | Planning poses, building sprite sheets or rigs, or checking movement, contact and scenery in the game camera. |
+| [`lopburi-art-and-soul-new-chat`](skills/lopburi-art-and-soul-new-chat/SKILL.md) | Maps Lopburi Art & Soul's Art Toy, Realistic and First Light editions. | Resuming map, pin, traffic or save-state work and checking release evidence for the correct edition. |
 | [`deepx-resource-export`](skills/deepx-resource-export/SKILL.md) | Curates actively used code/assets into reviewed packets for the private DeepX Resource Library. | Shortlisting, local exports, explicitly authorized intake or reuse, with rights, deduplication, hashes and durable import receipts. |
 | [`kuti-cheewa-new-chat`](skills/kuti-cheewa-new-chat/SKILL.md) | Onboards Kuti Cheewa's preview website, shared UI and owner-scoped release workflow. | Maps, inventory, directory, organization charts, Admin, BRD/FRD review and UI Kit work; sample data is not production authorization or persistence. |
 | [`brd-frd-test-cases`](skills/brd-frd-test-cases/SKILL.md) | Creates linked BRDs, FRDs, Test Cases, traceability and evidence records. | Requirements, coordinated changes or UAT evidence; Google-native deliverables require Google Sans only. |
@@ -173,5 +175,5 @@ selectively and preserve the archive's global layer.
 Verify the archive with:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 165
+python3 scripts/verify_skills.py --expected-count 168
 ```
