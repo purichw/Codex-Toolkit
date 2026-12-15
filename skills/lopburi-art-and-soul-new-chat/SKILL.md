@@ -1,6 +1,6 @@
 ---
 name: lopburi-art-and-soul-new-chat
-description: Resume, review, or hand off the Lopburi Art & Soul web game in DeepXWorks/LopburiArtandSoul. Use for this project's Art Toy Home, Realistic, Lavo activities, map QA and release context. For unrelated maps and general Blender work use the relevant project instructions.
+description: Maintain the Lopburi Art & Soul web games in DeepXWorks/LopburiArtandSoul. Use for Art Toy, Realistic, First Light, gameplay and map work, shared refactors, save compatibility, growth proposals, QA and releases. Includes แก้ภาพ แก้รอยต่อ เพิ่มหมุด and ขยายแผนที่. For unrelated maps use their own project guidance.
 ---
 
 # Lopburi Art & Soul
@@ -15,24 +15,36 @@ description: Resume, review, or hand off the Lopburi Art & Soul web game in Deep
 
 | ขอบเขต | เจ้าของพฤติกรรมและหลักฐาน |
 | --- | --- |
-| หน้าแรก Art Toy `/` | `production/OLD-TOWN-ART-TOY.md`, `build.mjs`, `old-town/app.mjs` |
-| กล้อง หมุด ภาพวาบ | `old-town/map.mjs`, `old-town/regions.mjs`, `old-town/life/streets.mjs`, `old-town/styles.css` |
-| แสงตอนเปิดเกม | `old-town/index.html`, `old-town/atmosphere.mjs`, `old-town/life/illumination.mjs` |
-| การจราจรและการบัง | `old-town/life/scene.mjs`, `traffic.mjs`, `motion.mjs` และ `paint.mjs` ในโฟลเดอร์เดียวกัน |
+| หน้าแรก Art Toy `/` | `production/OLD-TOWN-ART-TOY.md`, `tools/build/art-toy.mjs`, `old-town/app.mjs`, `old-town/activities.mjs`, `old-town/sheet.mjs` |
+| กล้อง หมุด ภาพวาบ | `old-town/map.mjs`, `old-town/camera.mjs`, `old-town/gestures.mjs`, `old-town/regions.mjs`, `old-town/life/streets.mjs`, `old-town/styles.css` |
+| แสงตอนเปิดเกม | `old-town/index.html`, `old-town/atmosphere.mjs`, `old-town/life/illumination.mjs`, `old-town/life/light-density.mjs` |
+| การจราจรและการบัง | `old-town/life/scene.mjs`, `traffic.mjs`, `motion.mjs`, `track.mjs`, `crossing.mjs` และ `paint.mjs` ในโฟลเดอร์เดียวกัน |
 | งานภาพและพิกัด | `production/OLD-TOWN-PINS-AUDIT.md`, `production/ART-TOY-REVIEW.md`, `GAME_BENCHMARK.md` |
-| เมืองสมจริงและ First Light | `production/skills/lopburi-art-and-soul-new-chat/references/realistic.md`, `production/realistic/CONTINUOUS.md`, `realistic/main.mjs`, `realistic/save.mjs` |
+| เมืองสมจริงและ First Light | [วิธีตรวจเมืองสมจริง](references/realistic.md), `production/realistic/CONTINUOUS.md`, `realistic/main.mjs`, `realistic/game.mjs`, `realistic/persistence.mjs` |
+| บิลด์ร่วมและ refactor | `tools/build/plan.mjs`, `production/REFACTOR-PLAN.md`, `production/REFACTOR-RESULTS.md` และ `qa/refactor/README.md` |
+| ทะเบียนและเมืองถัดไป | `worlds/lopburi/places.mjs`, `worlds/lopburi/descriptor.mjs` และ `tools/worlds/review.mjs` |
 | นักเดินทาง เมืองมีชีวิต ซีซันและ QR | เลือกคู่มือรายระบบใน `production/PROJECT.md` |
 | ตรวจรับและส่งรุ่น | `production/QA.md`, `production/ACCEPTANCE.md`, `production/RELEASE.md` ตามขอบเขตที่ขอ |
 
+## เมื่อแก้โครงสร้างร่วมกัน
+
+- ล็อก SHA และบิลด์สะอาดแยกจากงานค้าง ระบุผู้ใช้แต่ละโมดูลและผลที่ต้องคงเดิมก่อนลงมือ สำหรับงานหลายขั้นเปิด `production/REFACTOR-MASTER-PROMPT.md` เป็นตัวอย่าง แสดงแผนที่ระบุไฟล์ ลำดับ ความเสี่ยง วิธีตรวจ และจุดย้อนกลับตามงานจริง
+- `npm start -- --no-browser --port 8181` เปิดจาก `qa/images/previews/port-8181/` ส่วน `npm run build -- --out qa/images/<new-folder>` เก็บหลักฐานใหม่ ใช้ `npm run qa:compare` ตามคู่มือ โหมดปกติตรวจทุกไบต์ ตัวเลือก `--refactor` อนุญาตเฉพาะ 26 พาธของงานเทียบ cc41da6 รอบนี้ ห้ามใช้เป็นข้อยกเว้นของการแก้ครั้งต่อไป
+- งานที่ต้องคงพฤติกรรมให้เทียบฐานเดิมทุกขั้น เก็บภาพเต็มกับคำสั่งวาดที่เวลา กล้อง เซฟและระดับภาพตรงกัน ตรวจผลจริงแยกจาก debug หากภาพต่างให้เก็บรอบแรกและตรวจซ้ำต้นฉบับ ห้ามแก้ค่าคลาดเคลื่อนหรือบันทึกภาพที่แก้เป็นฐานใหม่
+- หมุดบนภาพ รหัสบท จุดยืน พิกัดสำรวจและจุด QR เป็นคนละค่า คงสถานะกลุ่ม 10 และ 12 เมื่อรับข้อเสนอจาก Studio ตรวจเฉพาะไฟล์ที่อนุญาตในเครื่อง การผ่านตัวตรวจยังต้องตรวจสถานที่ ภาพ ทางเดิน เกมและผลต่อเซฟก่อนเพิ่มจริง
+
 ## รับช่วง Art Toy โดยไม่เปลี่ยนงานภาพ
 
+- **ทุกครั้งที่แก้หรือขยายแผนที่ Art Toy** อ่าน [วิธีแก้และขยายเมือง](references/art-toy-map.md) ก่อนลงมือ เลือกหัวข้อตามอาการและขอบเขต ใช้ไฟล์อ้างอิงข้างสกิลนี้ ถ้าข้อมูลต่างกันให้ยึดฉบับใน checkout ที่กำลังแก้ งานตรวจอย่างเดียวให้รายงานสิ่งที่พบ
+- ระบุต้นฉบับและรุ่นที่ผู้เล่นเห็น เก็บภาพก่อนแก้ที่ทำซ้ำได้ ตรวจพื้นที่ต่อเนื่องให้ไกลกว่ากรอบที่แจ้ง แล้วแก้เฉพาะสาเหตุในขอบเขตที่อนุญาต แยกพื้นภาพ การโหลด การเคลื่อนไหว การบัง และแสงก่อนตัดสินใจวาดใหม่
+- เมื่อเพิ่มถนน ร้าน หรือย่าน ให้ไล่จากทางเข้าพื้นที่เดิมผ่านรอยต่อไปถึงปลายทางแล้วกลับ ตรวจพื้นกับวัตถุเคลื่อนไหวในกล้องเดียวกัน รักษารหัสและเซฟเดิม ตรวจชุดภาพหลังบิลด์พร้อมหลักฐานมุมเดิมเทียบก่อนและหลัง
 - รักษาภาพเมืองที่ผู้เล่นใช้อยู่ งานเปลี่ยนสไตล์ถูกยกเลิกแล้ว พรอมป์ Native แผน Blender และชุด `ART_TOY_CITY` เป็นงานทดลอง เปิดต่อเมื่อเจ้าของขอเท่านั้น ตรวจขอบเขตเครื่องมือและสิทธิ์ก่อนขอไฟล์จากภายนอก
 - เทียบ HTML หลังบิลด์กับ `old-town/edition/manifest.json` ทั้ง `city-registration` และ `city-lots` ตรวจพื้นภาพตาม `old-town/edition/terrain/terrain.json` ก่อนสรุปว่าเป็นภาพเก่าหรือภาพใหม่ ดูวิธีเทียบ 52 ไฟล์ในคู่มือ Home ชุดรีวิวในเครื่องอาจต่างจากไฟล์ผู้เล่น
 - ใช้ `mountValley` บนระนาบเดียว เริ่มจากเมืองเก่า ย่อสุดต้องเต็มสี่ขอบทุกสัดส่วนจอ คงอัตราส่วนภาพและลากดูส่วนที่เกินกรอบได้ หมุดบอกทิศช่วยให้เข้าถึงครบ 14 จุดในภาพรวม เลือกหมุดหรือรายชื่อเพื่อเปิดการ์ด การซูมไม่เปิดฉากเอง
 - หากภาพวาบ ให้แยกช่วงเปิดเกมก่อนแสงพร้อมออกจากการสลับไทล์ระหว่างซูม อัดตั้งแต่เฟรมแรกทั้งกลางวันและกลางคืน ตรวจโหลดช้า โหลดพลาด ยกเลิกคำสั่ง และซูมกลับไปมา รอกล้องนิ่งก่อนนับหมุด ดูคลิปทีละเฟรมรวมขอบจอกับแถบควบคุม แยกผลคำนวณ ภาพที่แสดง และการสัมผัสจริง ดูสิ่งที่ยังทำซ้ำไม่ได้ใน `production/QA.md`
 - ตรวจคนเดิน รถและจักรยานกับพื้นหลังแยกกัน หยุดรอได้ตามเหตุการณ์ ตรวจจังหวะวน 32 วินาที รถชิดซ้าย คนอยู่บนทางเท้า เสาและแขนกั้นทั้งสองฝั่งอยู่ถูกชั้นตลอดขบวนผ่าน ตรวจปากสะพานทั้งสองแห่งด้วย
 - ใช้หมุด Google Maps ที่ตรงชื่อ เก็บพิกัดกลุ่ม 10 และ 12 จาก Gemini เป็นค่าประมาณ แยกจากสถานที่จัดงานเดิม ทางเข้า QR และตำแหน่งวาด ตรวจทิศและระยะสัมพันธ์ตามแหล่งที่เจ้าของอนุญาต ห้ามใช้ mock แรกที่ถูกปฏิเสธ
-- เมื่อมีคำสั่งแก้ภาพ ให้แยกปัญหากล้อง ไทล์ และการบังออกจากตำหนิในต้นฉบับ วาดบริเวณที่เชื่อมกันจากภาพที่อนุมัติ รักษาส่วนอื่น ตรวจรอยต่อที่ระดับซูมจริงทั้งมือถือ แท็บเล็ตและเดสก์ท็อป R01–R23 เป็นผลตรวจตามวันที่
+- ใช้ภาพต้นฉบับที่อนุมัติ วาดพื้นผิวที่สัมพันธ์กันให้จบในบริเวณเดียว ส่งออกทุกระดับที่ได้รับผลจากต้นทางเดียวกัน ให้บิลด์เลือกภาพเดียวต่อ URL และตรวจว่าไฟล์เก่าไม่ถูกนำมาวาดซ้ำ ตรวจรอยต่อที่ระดับซูมจริงทั้งมือถือ แท็บเล็ตและเดสก์ท็อป R01–R23 เป็นผลตรวจตามวันที่
 
 ## ตรวจให้ตรงกับงาน
 
@@ -41,6 +53,8 @@ description: Resume, review, or hand off the Lopburi Art & Soul web game in Deep
 node --test validation/art-toy.test.mjs qa/art-toy-lab/registration.test.mjs
 # รถไฟ ถนน และคนเดิน
 node --test validation/art-toy-traffic.test.mjs validation/art-toy-life.test.mjs validation/art-toy-benchmark.test.mjs
+# เทียบพื้นภาพกับผลบิลด์ของงานนี้จาก dist/ ใช้ ART_TOY_BUILD เมื่อผลบิลด์อยู่ที่อื่น
+node qa/art-toy-ground.mjs
 # ความตรงกันของรายงานเดิมกับทะเบียน 23 รายการ
 node qa/art-toy-review/verify.mjs
 ```
@@ -49,5 +63,5 @@ node qa/art-toy-review/verify.mjs
 
 ## ขอบเขตอื่นและการส่งรุ่น
 
-- `/realistic/` ใช้ภาพผืนเดียว `art/world/wide.webp` แผนที่และสมุดใช้เลข 01–14 แปลงรหัสบทเฉพาะตอนอ่านเซฟเดิม ห้ามคืนหน้าเดิมหรือประกอบภาพซ้อน แยก `lopburi.realistic.city.v1` จาก `lopburi.arttoy.*` และ First Light ที่ `/remaster/realistic/first-light/` ทดสอบทั้งสองรุ่นเมื่อปรับโค้ดร่วม
+- `/realistic/` ยึดผัง `art/world/wide.webp` และเปิดจากภาพเริ่มต้นตามจอ เกมบันทึก `lopburi-art-trails-v1` ตามรหัสบท อ่าน `lopburi.realistic.city.v1` เป็นสมุดภาพเสริมเท่านั้น แยกจาก `lopburi.arttoy.*` และ First Light ที่ `/remaster/realistic/first-light/` ตรวจทั้งสองรุ่นเมื่อปรับโค้ดร่วม
 - ยึดขอบเขตที่ผู้ใช้ขอสำหรับแต่ละหน้า ก่อนส่งรุ่นตรวจบัญชีผู้เขียน Git, GitHub และทีม Vercel แยกกัน ทดสอบชุดไฟล์ของ SHA ที่ส่ง ตรวจ remote, CI, deployment และ alias เป็นคนละขั้น คำสั่งเริ่มแชตไม่ให้สิทธิ์เผยแพร่

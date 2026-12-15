@@ -1,6 +1,6 @@
 ---
 name: ui-ux-expert
-description: Design, implement, refine, and visually verify user-facing screens, components, flows, decks, documents, and prototypes. Use for hierarchy, visual craft, responsive behavior, interaction states, design-system fit, or reference-led UI work. Not for purely backend, data, CLI, or non-visual tasks.
+description: Design, implement, refine, and visually verify user-facing screens, components, flows, decks, documents, and prototypes. Use for loading screens, hierarchy, visual craft, responsive behavior, interaction states, design-system fit, or reference-led UI work. Not for purely backend, data, CLI, or non-visual tasks.
 ---
 
 # UI/UX Expert
@@ -72,16 +72,17 @@ proof of visual quality.
   Admin/CMS headers, check the notice-to-toolbar/first-label transition as well
   as padding inside the notice; do not fix one by enlarging the other. See
   [spacing and grouping](references/user-preferences.md#spacing-and-grouping).
-- **Loading fits one viewport.** Full-screen startup/loading screens must show
-  their complete composition in one visible viewport across screen sizes and
-  orientations, including short mobile landscape. Account for dynamic viewport
-  height and safe areas; recompose groups and shrink decorative artwork before
-  reducing readable type. Keep status, progress and recovery/pause controls
-  visible without scrolling, overlap or clipping. Do not disguise overflow with
-  `overflow: hidden` or scale the whole screen down. Verify narrow/short views
-  and any delayed/error state that adds controls; preserve timing/readiness and
-  reduced-motion behavior. This is a loading-screen rule, not a restriction on
-  ordinary page length or an excuse to block accessible text enlargement.
+- **Loading Screen (หน้าจอโหลด).** Whenever asked to design, implement, change
+  or review a full-screen loader, read and apply the [Loading Screen standard](references/loading-screen.md)
+  without waiting for the user to repeat it. On first web entry through any URL
+  and on reload, show the branded loader from initial HTML. Load in parallel.
+  Use CoverMate-style simulated progress (Fake Progress) by default. Show 0–90%
+  over 3 seconds, then ease toward 99% while waiting. Show 100% and reveal only
+  after both the minimum and actual destination readiness. Freeze on failure
+  and offer retry. Keep internal navigation fast. Fit the complete loader,
+  progress and recovery controls in one viewport, even in short landscape.
+  Support reduced motion. For a scoped visual fix, preserve existing
+  behavior and check only the affected risks.
 
 These are explicit user preferences, not universal design laws. Read
 [user-preferences.md](references/user-preferences.md) for type starting sizes,

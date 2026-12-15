@@ -514,6 +514,10 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   reuse scope, API/state boundaries and migrations to `shared-component-architecture`,
   and focused token/primitive consistency to `design-system-guardian`, without
   forcing abstractions or multiple audits on tiny edits.
+- For full-screen startup loaders, follow the
+  [Loading Screen standard](../skills/ui-ux-expert/references/loading-screen.md).
+  Check first paint, simulated progress, actual page readiness and retry.
+  The startup minimum does not apply to internal navigation or inline feedback.
 - Artwork gate: Mockup artwork is required content, not optional polish. Track
   each in-scope slot and its actual consumer, reuse suitable art, create/repair
   eligible missing assets and inspect the rendered result. Do not pass missing,
@@ -1393,8 +1397,12 @@ release evidence is not a new production check.
 - Use when: Resuming this web game's Art Toy map, 14 locations, camera,
   traffic, Lavo activities, Realistic city or experimental First Light work.
 - Start with the selected checkout's project map and edition-specific owners.
+  For map repairs or expansion, use the
+  [Art Toy map guide](../skills/lopburi-art-and-soul-new-chat/references/art-toy-map.md)
+  to trace visual defects, check connecting routes and preserve existing saves.
   The [Realistic guide](../skills/lopburi-art-and-soul-new-chat/references/realistic.md)
-  separates artwork, save migration and tests from the other editions.
+  covers artwork, save compatibility and tests for concurrent tabs. Check
+  affected editions separately when changing shared code.
 - Keep the approved map intact. Distinguish local files, simulated frames,
   browser observations and the version served on the live domain. Onboarding
   does not authorize changing another edition or publishing a release.
