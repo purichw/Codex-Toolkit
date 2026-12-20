@@ -53,7 +53,7 @@ The owner also approved a live user-level installation at
 backup, compare both copies and sync reviewed live updates into the repo; do not
 overwrite live work or reinstall it. Do not copy the external evaluation kit/tests,
 duplicate this skill under `skills/`, or replace the web skill. The archive
-verifier count is 168; check this additional installation with its own validator:
+verifier count is 169; check this additional installation with its own validator:
 
 ```sh
 python3 .agents/skills/ui-ux-expert-mobile-native/scripts/validate_package.py
@@ -71,6 +71,12 @@ The public archive deliberately omits private Google document URLs from
 Keep these archive-only substitutions on future syncs; the live skills retain
 the owner-access links. Do not copy public omissions back over live content.
 Review any newly added private document IDs or share links before publication.
+
+For `elsewego-new-chat`, keep the private Codex visualization path and thread
+ID out of the public helper. Preserve the archive's explicit `--plans PATH`
+requirement and matching skill instructions when syncing. An extracted
+`Skill-backup` can still use its adjacent plan. Keep the script's source mode
+and check it with `python3 -B skills/elsewego-new-chat/scripts/check_context.py --help`.
 
 This repository is public, with publication of the reviewed skill update
 confirmed by the user on 2026-10-13. Do not change visibility implicitly, and do
@@ -95,7 +101,7 @@ False positives are normal. Read the matches before deciding.
 For most changes, run the toolkit verifier:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 168
+python3 scripts/verify_skills.py --expected-count 169
 ```
 
 It checks skill frontmatter, folder/name consistency, local Markdown links,

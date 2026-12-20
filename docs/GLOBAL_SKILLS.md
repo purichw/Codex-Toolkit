@@ -104,6 +104,7 @@ These skills stay under their project or specialized names:
 - CoverMate: `covermate-design-spec`, `covermate-new-chat`
 - DeepX: `deepx-new-chat`, `deepx-portfolio-export`, `deepx-resource-export`
 - DOOTAA: `dootaa-new-chat`
+- ELSEWEGO and ThirdShore: `elsewego-new-chat`
 - Glenonchy: `glenonchy-new-chat`, `glenonchy-website-new-chat`, `glenonchy-website-design`
 - Hospital E-learning: `hospital-elearning-new-chat`
 - Kaset Tan Phai: `kaset-tan-phai-new-chat`

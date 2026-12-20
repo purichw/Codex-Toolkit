@@ -1389,13 +1389,30 @@ release evidence is not a new production check.
   against the correct owner; onboarding does not authorize invitations or release.
   The public archive omits the private working-document URL retained in the live skill.
 
+## ELSEWEGO and ThirdShore
+
+### elsewego-new-chat
+
+- Skill file: [SKILL.md](../skills/elsewego-new-chat/SKILL.md)
+- Use when: Resuming ThirdShore, reviewing an earlier plan or checking the
+  ELSEWEGO collection, Sailom Island, Lucerne bridge or illustrated city.
+- The [local checker](../skills/elsewego-new-chat/scripts/check_context.py)
+  compares handoff records and saved artifacts or checks a route's exported
+  bytes against its local collection copy. A match does not establish owner
+  approval, visual quality or a live deployment.
+- Choose one scope. Use `--projects PATH` for relocated projects and supply
+  `--plans PATH` for historical planning files outside an extracted backup.
+
 ## Lopburi Art & Soul
 
 ### lopburi-art-and-soul-new-chat
 
 - Skill file: [SKILL.md](../skills/lopburi-art-and-soul-new-chat/SKILL.md)
 - Use when: Resuming this web game's Art Toy map, 14 locations, camera,
-  traffic, Lavo activities, Realistic city or experimental First Light work.
+  traffic, Lavo activities, Realistic city, First Light or Narai Palace.
+- For [Narai Palace](../skills/lopburi-art-and-soul-new-chat/references/narai-palace.md),
+  distinguish the local stamp demo from the public guide. Neither proves
+  that on-site check-in works.
 - Start with the selected checkout's project map and edition-specific owners.
   For map repairs or expansion, use the
   [Art Toy map guide](../skills/lopburi-art-and-soul-new-chat/references/art-toy-map.md)
