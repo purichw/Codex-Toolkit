@@ -67,7 +67,10 @@ local-only work without publishing and report what was not pushed/deployed.
    push, including relevant integration tests located in a broader CI suite.
    Prefer targeted commands for changed packages/files/tests before full suites. Run
    independent checks in parallel when possible.
-5. Collect terminal results for required operations. Summarize evidence,
+5. For public website production releases, run the Public website SEO checks
+   below before publishing and again on the live domain. Include pushes that
+   trigger production and promotions from staging, even for small changes.
+6. Collect terminal results for required operations. Summarize evidence,
    failures, and skipped checks. A queued command or pending CI is not a pass.
 
 ## Hard Stops
@@ -111,6 +114,45 @@ local-only work without publishing and report what was not pushed/deployed.
   available and verify the resulting URL or artifact, not only the local build.
   Use `$uat-environment` when production-like preview/UAT evidence is needed
   before promotion.
+
+## Public website SEO
+
+Identify the preferred production origin and the routes intended for search
+from the project and launch plan. Keep intentional exclusions for private
+sites, staging, Admin, previews, drafts and missing content. Never remove
+`noindex` site-wide or use it to deter copying on searchable pages.
+
+Before publication, test the production build and its routing and header
+configuration. Sample the homepage, a listing and a published detail URL
+where present, plus changed templates. Check an excluded route as a control.
+Separate preview-only host restrictions from directives shipped in the build.
+
+- Fetch each page with a guest GET. Check redirects, final status and content.
+  Expect a working 200 page at the intended destination. Inspect HTTP
+  `X-Robots-Tag`, raw HTML and rendered `robots` and `googlebot` tags for
+  unintended `noindex` or `none`. A later JS change cannot reliably undo an
+  initial block. Verify the rendered title, brand, meaningful content and links.
+- Check HTML and HTTP canonical links for conflicts. Expect the preferred
+  absolute production URL for each page, including the correct model or slug.
+  Respect intentional consolidation of aliases, filters and tracking parameters.
+  Catch stale staging hosts and canonical targets that redirect or exclude indexing.
+- Check `/robots.txt` rules for the pages and resources needed to render them.
+  Follow advertised sitemap URLs and check the expected sitemap or index,
+  including a child when applicable. Parse the XML and compare representative
+  entries with published canonical URLs. Exclude drafts and private routes.
+  Record an intentionally absent robots file or sitemap as such. A missing
+  file alone does not establish an indexing block.
+
+Block publication for unintended exclusions, lost restrictions, wrong
+canonicals or broken required discovery files. Fix and retest the candidate.
+After publication, repeat the checks on the public domain and verify aliases
+resolve or canonicalize as intended. Report the tested build, URLs and findings.
+Flag live failures immediately and verify the repair before closing.
+
+For search incidents, use Search Console when accessible. Distinguish the
+last recorded crawl, live eligibility, sitemap processing, indexing requests
+and actual search appearance. Report only observed states. Routine releases
+need no submission or wait for rankings.
 
 ## Check Packs
 

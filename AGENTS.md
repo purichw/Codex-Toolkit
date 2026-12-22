@@ -115,6 +115,16 @@ do not silently drop remaining work after the highest-risk item passes.
   When only local work is requested, finish it and report that no push/deploy
   occurred; do not publish merely to complete the workflow.
 
+## Public website releases
+
+Use `$release-gate` for every public website production release, including
+automatic deployments. Run its SEO checks on the production build before
+publishing and repeat them on the live domain. Check indexing directives,
+canonical URLs, `robots.txt` and sitemaps against the site's intended visibility.
+Block unintended search exclusions and preserve deliberate restrictions on
+private, Admin and preview routes. Report live verification separately from
+Google indexing.
+
 ## Verification
 
 For most changes, run:
