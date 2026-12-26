@@ -24,6 +24,10 @@ authorize creating or inspecting another chat.
    in `docs/FRONTEND_ARCHITECTURE.md`. Use `docs/ANALYTICS.md` for GA4 reporting
    and cookie consent. Use `docs/CATALOGUE.md` and `docs/DEMO_NAVIGATION.md` for
    Explore Ideas templates, navigation, palettes and footer credit.
+   For Universal Website Builder, read `docs/UNIVERSAL_STUDIO_V5.md` and the
+   Builder typography section of `docs/FRONTEND_ARCHITECTURE.md`. For the
+   shared opening, orbit motion or the two 5-second MP4 exports, use
+   `docs/LOADING.md`.
    For client Portfolio case studies, read
    `docs/STUDIO.md#project-case-studies` and `docs/CMS.md#project-case-study-editor`.
    The repository's `deepx-portfolio-export` skill owns the source-project ZIP.
@@ -56,6 +60,9 @@ authorize creating or inspecting another chat.
   including dark demos. Studio-family error pages are also light and recover to
   `/studio`; other error paths use the dark network treatment. Initial HTML and
   React must hand off without a fallback flash.
+  The full opening plays both ways between Home and the Product Studio overview,
+  including browser history. Check the destination theme, moving orbit and four
+  plates using the [loading entry in the project context](references/new-chat-context.md#current-checkpoint).
   Load `/Users/point/.codex/skills/ui-ux-expert/SKILL.md` for UI work; follow the
   repo's mockup guidance while giving newer explicit decisions priority.
 - Keep the closing-frame X in `neural-x-art.ts` and `NeuralX`. Studio Footer
@@ -78,6 +85,9 @@ authorize creating or inspecting another chat.
 - Public naming is **สำรวจไอเดีย / Explore Ideas**, rooted at `/studio/ideas`.
   Old catalogue URLs remain reserved, without redirects. Demo navigation shows
   only its active category; its return link goes to the Ideas root and logo to Studio.
+  The Ideas hero hides **สร้างเว็บไซต์ / Build a website** through
+  `CatalogueWebsite.tsx`. Open Universal directly at `/studio/website-builder`.
+  Category Builder links follow their own routes.
 - Keep Our Ecosystem, SUT before Chula, and the CMS-owned logo order/assets.
   The shared ticker moves left-to-right without Play/Pause controls at all widths,
   retaining desktop logo sizing. The hero video plays once and holds its last
@@ -159,8 +169,9 @@ Coach/LUMA were released 2026-11-04; F&B and the original seven Salon concepts/C
 were released 2026-11-08. The combined Ideas directory, Concept detail and all
 seven Salon reworks are recorded on 2026-11-13. The latest checkpoints and
 route-specific follow-up guides are in the [project context](references/new-chat-context.md#current-checkpoint).
-Earlier login, Chrome, disk-space and release questions are resolved; do not reopen them
-unless a current operation actually fails. Real Coach booking remains off; the
+Use the owner's regular browser for Content Studio and Admin. End an unexpected
+remote-debugging connection attempt and use an existing authorized browser
+session when available. Real Coach booking remains off; the
 recorded real LUMA, F&B and Salon workspaces are unpublished/intake off. Visitor
 practice is available and separate. Email/SMS/calendar integrations are unconnected. For real activation,
 read the input checklist in `docs/CMS.md`; optional business/integration inputs
@@ -187,7 +198,10 @@ limits; it is neither a fresh health check nor authority for another release.
   release work needs the relevant stricter checks from the repo runbook.
 - For authorized release work, load `release-gate` and follow `docs/RELEASE.md`.
   Track push, intended source revision, deployment readiness and canonical-host
-  verification separately. When Content Studio lists unexpected Ideas changes,
+  verification separately. Verify the active account and target owner for
+  each service. Check the Git author and signed-in account separately. Compare
+  the scope against the deployment base as well as the branch being pushed.
+  When Content Studio lists unexpected Ideas changes,
   compare the saved and published revisions and apply the same public projection
   before deciding the publish scope. Report limitations using the checks run.
 - Never copy credentials, private admin identities, session tokens or secrets

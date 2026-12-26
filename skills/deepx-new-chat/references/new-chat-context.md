@@ -1,27 +1,27 @@
 # DeepX project context
 
-Updated 2026-11-29 (Asia/Bangkok) for Explore Ideas, GA4 and Visitor Studio V3.
+Updated 2026-12-21 (Asia/Bangkok) for Explore Ideas and the shared opening.
 Use this map to find current source and contracts. The repository's release log records
 exact source, deployment, and verification evidence.
 
 ## Current checkpoint
 
-At the November 29 checkpoint, GitHub `main` and Vercel Production matched at
-`40ab3d8` (`dpl_4N8WnH3rpsUHoPjveXD335U9Vu4u`). Content Studio publication 74
-added LINEVOLT HOME. A public read confirmed 62 enabled demos across eight
-categories. The prior release includes the shared cookie controls, GA4
-Dashboard design, and Visitor Studio V3. Commit `0b301c3` records the
-Realtime and signed-in reports in `docs/ANALYTICS.md`.
+Use the latest applicable entry in `docs/RELEASE.md` for the checked source
+revision and deployment. Recheck GitHub `main`, the canonical Vercel target
+and any relevant CMS publication separately for a live status question.
 
-The five follow-up CMS coverage fixes are local in
-`artifacts/linevolt-home-20261128/source`, including the
-`20261129130000_cms_editorial_coverage.sql` migration. Use the latest applicable
-entry of `docs/RELEASE.md` and compare `origin/main`, the canonical deployment
-source and publication evidence before reporting a newer state.
+The Explore Ideas hero shows the category and guide controls. Universal
+Website Builder opens at `/studio/website-builder`. The full opening plays
+in both directions between Home and Product Studio, with the destination
+theme and a moving orbit around the logo. The release record owns the dated
+checks for those changes. It also records the November 29 LINEVOLT HOME and
+GA4 milestones.
 
 | Work | Start in the selected repository |
 | --- | --- |
-| Closing-frame X, Studio Footer Dark and LINE OA export | `docs/BRAND_POSITIONING.md#shared-x-symbol`, `docs/LOADING.md`, `docs/ERRORS.md` |
+| Closing-frame X, Studio Footer Dark and LINE OA export | `docs/BRAND_POSITIONING.md#shared-x-symbol`, `docs/ERRORS.md` |
+| Home–Studio opening, glass plates, orbit and 5-second MP4s | `docs/LOADING.md#visual-and-motion-rules`, `docs/LOADING.md#fixed-duration-loading-mp4-exports` |
+| Universal Builder direct access and Ideas button | `docs/UNIVERSAL_STUDIO_V5.md`, `docs/CATALOGUE.md#universal-website-builder-access` |
 | Portfolio case ZIP, approved images, independent framing and saved revision | `docs/STUDIO.md#project-case-studies`, `docs/CMS.md#import-a-portfolio-zip`, `skills/deepx-portfolio-export/` |
 | Palette Kit across live demos | `docs/DEMO_NAVIGATION.md#colour-preview-on-explore-ideas-demos` |
 | LINEVOLT HOME, Studio navigation and shared footer credit | `docs/CATALOGUE.md`, `docs/CMS.md#home--local-services`, `docs/DEMO_NAVIGATION.md#shared-footer-credit` |
@@ -123,6 +123,7 @@ Do not invent client claims, partnerships or performance metrics.
 | Category listing | `/studio/ideas/:categorySlug` |
 | Shared Concept detail | `/studio/ideas/:categorySlug/:ideaSlug` |
 | Interactive website Concept | The valid item's `/demo` suffix, when enabled |
+| Universal Website Builder | `/studio/website-builder`, direct entry and browser drafts on the hosted site |
 | Visitor Studio V3 | `/studio/ideas/food-and-beverage/builder` and `/studio/ideas/hair-salons/builder`, guest drafts with version-specific storage |
 | V3 published preview | `/studio/website-builder/preview?public=…`, read-only temporary snapshot. Earlier links use their existing handlers. |
 | Content Studio | `/admin`, one guarded Home/Studio/Ideas draft/publication workspace |
@@ -193,11 +194,12 @@ metadata is generated at build time.
 | Studio and shared product UI | `src/studio/`, `src/components/ProductHeader.tsx`, `ProductCard.tsx`, `product-theme.css`; `docs/STUDIO.md` |
 | Ideas routing, search/filter and CMS schema | `src/catalogue/`, `docs/CATALOGUE.md` |
 | Ideas category directory | `src/catalogue/IdeasDirectory.tsx`, `ideas-directory.css`, `CatalogueWebsite.tsx`; `docs/IDEAS_HOME.md`, `docs/IDEAS_DIRECTORY_QA.md` |
+| Universal Builder workspace and public entry | `src/universal-studio/`, `src/catalogue/CatalogueWebsite.tsx`, `docs/UNIVERSAL_STUDIO_V5.md` |
 | Shared rails | `src/catalogue/IdeasRail.tsx`, `src/components/Rail.tsx`, `rail-model.ts`; reachable endpoint/dot behavior |
 | Shared Concept detail | `src/catalogue/ConceptDetail.tsx`, `ConceptSummary.tsx`, `detail-media.ts`, `concept-detail.css`; `docs/CONCEPT_DETAIL.md`, `docs/IDEAS_REFRESH_QA.md` |
 | Category-only demo navigation | `src/catalogue/DemoShowcase.tsx`, `demo-navigation.ts`, `demo-showcase.css`; `docs/DEMO_NAVIGATION.md` |
 | Eleven website demo renderers | `src/demos/`; relevant `docs/FITNESS_*DEMO.md` / `docs/BEAUTY_*DEMO.md` |
-| Initial HTML/React loading handoff | `scripts/boot-html.tsx`, `src/components/BootHandoff.tsx`, `LoadingScreen.tsx`, `loading-model.ts`; `docs/LOADING.md` |
+| Initial HTML/React loading handoff | `scripts/boot-html.tsx`, `scripts/boot-script.ts`, `src/components/loading-model.ts`, `loading-screen.css`; `docs/LOADING.md` |
 | Shared error UI and real HTTP status | `src/errors/`, `server/error-*.ts`, `api/error.mjs`; `docs/ERRORS.md` |
 | Fresh public HTML/SEO and sitemap | `scripts/catalogue-seo.ts`, `server/catalogue-handler.ts`, `server/sitemap-handler.ts`; `docs/SEO.md` |
 | Route assets and regression gate | `scripts/route-preloads.mjs`, `scripts/check-route-bundles.mjs`; `docs/PERFORMANCE.md` |

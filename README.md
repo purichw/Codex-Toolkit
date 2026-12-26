@@ -40,6 +40,8 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 - [Maintenance guide](docs/MAINTENANCE.md): how to refresh, add, review, and
   publish changes to this repository.
 - [Docs index](docs/README.md): quick map of the documentation set.
+- [Mockup to Product: Thai prompt](docs/MOCKUP_TO_PRODUCT_TH.md): a standalone
+  example for implementing a reference, even without installed skills.
 - [Reference workflow consolidation](docs/REFERENCE_PARITY_MIGRATION.md):
   mockup-to-product evidence, optional HTML tooling, retired names and compatibility.
 - [Design judgment and gates](docs/SKILL_JUDGMENT_AND_GATES.md): five UI/UX
@@ -50,7 +52,7 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 | Skill | Short description | Use when |
 | --- | --- | --- |
 | [`game-art-production`](skills/game-art-production/SKILL.md) | Creates and integrates character art, animation and playable environments. | Planning poses, building sprite sheets or rigs, or checking movement, contact and scenery in the game camera. |
-| [`elsewego-new-chat`](skills/elsewego-new-chat/SKILL.md) | Separates ThirdShore reviews from the ELSEWEGO collection and its local exports. | Resuming a handoff, checking review evidence or comparing Sailom and Lucerne routes with their source exports. |
+| [`elsewego-new-chat`](skills/elsewego-new-chat/SKILL.md) | Separates ThirdShore, ThirdShore-Refinement and the ELSEWEGO collection. | Checking phase records, comparing review builds or tracing Sailom and Lucerne routes to their source exports. |
 | [`lopburi-art-and-soul-new-chat`](skills/lopburi-art-and-soul-new-chat/SKILL.md) | Maps Lopburi Art & Soul's Art Toy, Realistic, First Light and Narai Palace experiences. | Resuming map, traffic, save or stamp-collection work and checking release evidence for the correct edition. |
 | [`deepx-resource-export`](skills/deepx-resource-export/SKILL.md) | Curates actively used code/assets into reviewed packets for the private DeepX Resource Library. | Shortlisting, local exports, explicitly authorized intake or reuse, with rights, deduplication, hashes and durable import receipts. |
 | [`kuti-cheewa-new-chat`](skills/kuti-cheewa-new-chat/SKILL.md) | Onboards Kuti Cheewa's preview website, shared UI and owner-scoped release workflow. | Maps, inventory, directory, organization charts, Admin, BRD/FRD review and UI Kit work; sample data is not production authorization or persistence. |

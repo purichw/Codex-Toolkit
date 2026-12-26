@@ -1,4 +1,4 @@
 interface:
   display_name: "ELSEWEGO · รับช่วงโปรเจกต์"
-  short_description: "ตรวจรุ่นหลัก รุ่นทดลอง และข้อค้างของ ThirdShore หรือ ELSEWEGO"
-  default_prompt: "ใช้ $elsewego-new-chat ตรวจงานล่าสุดจากไฟล์จริงของโครงการที่ผมระบุ แล้วสรุปว่ารุ่นไหนใช้ตรวจงาน อะไรยังค้าง และผมต้องตัดสินใจเรื่องใดบ้าง"
+  short_description: "รับช่วง ThirdShore, Refinement และ ELSEWEGO จากหลักฐานในเครื่อง"
+  default_prompt: "ใช้ $elsewego-new-chat ตรวจโครงการที่ระบุ แยก ThirdShore จาก Refinement สรุปรุ่นที่ใช้ตรวจ ข้อค้าง และขอบเขตที่ทำต่อได้ แยกหลักฐานในเครื่องจากสถานะเว็บจริง"

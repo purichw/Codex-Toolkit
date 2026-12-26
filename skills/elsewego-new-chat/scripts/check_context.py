@@ -311,8 +311,221 @@ def p2_info(root, world, rows):
     return info
 
 
+def report_section(body, letter, anchor, refs):
+    """P3.6 puts anchors below headings. Other reports put them above."""
+    tag = f'<a id="{anchor}"></a>'
+    heading = r"^## " + letter + r"\b[^\n]*"
+    adjacent = re.escape(tag) + r"\s*" + heading + "|" + heading + r"\s*" + re.escape(tag)
+    if body.count(f'id="{anchor}"') != 1 or not re.search(adjacent, body, re.M):
+        return False
+    section = re.search(heading + r".*?(?=^## [ABC]\b|\Z)", body, re.M | re.S)
+    # Runs can span sections (P31-GRAZE). At least one must identify this section.
+    runs = [re.compile(r"(?<![\w-])" + re.escape(ref) + r"(?![\w-])") for ref in refs]
+    return all(run.search(body) for run in runs) and any(run.search(section.group()) for run in runs)
+
+
+def report_phase(root, rows, phase, offset, total, previous, following):
+    """P3 and P4 cite report sections. They have no per-step run table."""
+    info = {"comparison": "INCOMPLETE", "ledger": f"planning/{phase}-handoffs.csv",
+            "observation_file": f"planning/{phase}-observations.csv"}
+    try:
+        steps = sorted(rows(info["ledger"]), key=lambda s: int(s["sequence"]))
+        if not steps or len(steps) > total or (phase == "P3" and len(steps) != total):
+            raise ValueError(f"Check {phase} step count")
+        for n, step in enumerate(steps, 1):
+            label = f"{phase}.{n}"
+            expected = {"sequence": str(offset+n), "phase": phase, "workId": "work."+label,
+                        "displayId": label, "card": f"{phase}/{n:02d}.en.md",
+                        "previous": previous if n == 1 else f"work.{phase}.{n-1}",
+                        "next": following if n == total else f"work.{phase}.{n+1}"}
+            if any(step[k] != v for k, v in expected.items()):
+                raise ValueError(f"Out of sequence or inconsistent handoff for {label}")
+            # Preserve the recorded stops. A link to the next card grants no scope.
+            gate = "TECHNICAL_EXIT" if n == total else "HANDOFF"
+            if step["atGate"] != gate or step["nextWithinScope"] != "STOP":
+                raise ValueError(f"Check recorded scope for {label}")
+            if (not re.fullmatch(r"cells-[0-9a-f]{12}", step["workRevision"])
+                    or not step["atGate"] or step["atGate"] != step["handoff"]
+                    or not step["nextWithinScope"] or not step["scopeRecord"]):
+                raise ValueError(f"Check revision, plan and gate for {label}")
+        last = steps[-1]
+        info.update(latest=last["workId"], sequence=int(last["sequence"]), steps=len(steps),
+                    revision=last["workRevision"], report=last["evidenceIndex"],
+                    prior_revision=last["priorRevision"], prior_report=last["priorEvidence"],
+                    plans=last["scopeRecord"].split(), gate=last["atGate"],
+                    nextWithinScope=last["nextWithinScope"], next_card=last["next"],
+                    open_issues=last["openIssues"], parent_tests=last["testRefs"].split())
+        items = rows(info["observation_file"])
+        local = {o["localRow"]: o for o in items}
+        keys = {s["displayId"]+"/"+letter for s in steps for letter in "ABC"}
+        if len(items) != len(local) or set(local) != keys:
+            raise ValueError(f"Missing or duplicate {phase} observation")
+        counts = Counter(o["result"] for o in items)
+        if set(counts) - {"PASS", "PARTIAL", "FAIL", "BLOCKED", "UNTESTED"}:
+            raise ValueError(f"Unknown {phase} observation state")
+        info.update(observations=dict(counts), open_rows=[o["localRow"] for o in items
+                                                         if o["result"] != "PASS"])
+        missing = set()
+        for step in steps:
+            for path in [step["priorEvidence"], *step["scopeRecord"].split()]:
+                try:
+                    regular(root, path)
+                except FileNotFoundError:
+                    missing.add(path)
+            report = step["evidenceIndex"]
+            try:
+                body = regular(root, report).read_text(encoding="utf-8")
+            except FileNotFoundError:
+                missing.add(report)
+                body = None
+            if body is not None and step["workRevision"][6:] not in body:
+                raise ValueError(f"Revision not found in {report}")
+            for letter in "ABC":
+                item = local[step["displayId"]+"/"+letter]
+                path, _, anchor = item["evidencePath"].partition("#")
+                refs = item["existingRunRef"].split()
+                if (item["workId"] != step["workId"] or item["revision"] != step["workRevision"]
+                        or item["stepTestContext"] != step["testRefs"]
+                        or item["ongoingChecks"] != step["ongoingChecks"]
+                        or not refs or len(set(refs)) != len(refs) or path != report or not anchor):
+                    raise ValueError(f"Conflicting observation {item['localRow']}")
+                if body is not None and not report_section(body, letter, anchor, refs):
+                    raise ValueError(f"Check section and run references for {item['localRow']}")
+        if missing:
+            info["missing"] = sorted(missing)
+        else:
+            info["comparison"] = "MATCH"
+    except OSError as fault:
+        info["issue"] = str(fault)
+    except (ValueError, KeyError, TypeError, AttributeError, csv.Error) as fault:
+        info.update(comparison="DIVERGED", issue=str(fault))
+    return info
+
+
+def phase_index(root, p4, path):
+    """Compare the captured P4 summary with the two independent ledgers by row ID."""
+    def rows(rel):
+        with regular(root, rel).open(encoding="utf-8-sig", newline="") as f:
+            return list(csv.DictReader(f, strict=True))
+
+    steps = {s["workId"]: s for s in rows(p4["ledger"])}
+    expected = {}
+    for o in rows(p4["observation_file"]):
+        step = steps[o["workId"]]
+        expected[o["localRow"]] = dict(row=o["localRow"], step=step["sequence"],
+            revision=o["revision"], status=o["result"], run=o["existingRunRef"],
+            evidence=o["evidencePath"], issue=o["defectRef"], parent=o["regressionContext"],
+            gate=step["atGate"], nextWithinScope=step["nextWithinScope"])
+    captured = rows(path)
+    if (len(captured) != len(expected) or len(expected) != 3 * len(steps)
+            or {r["row"]: r for r in captured} != expected):
+        raise ValueError("Captured P4 rows differ from the handoff or observation ledger")
+    return len(captured)
+
+
+def review_builds(root, world, p3, p4):
+    """Check the local build and its comparisons without rebuilding or contacting production."""
+    info = {k: p4[k] for k in ("latest", "sequence", "gate", "nextWithinScope", "next_card",
+                              "ledger", "report", "revision", "open_issues") if k in p4}
+    info.update(comparison="INCOMPLETE", index="planning/review-builds.json")
+    if "latest" not in p4 or "latest" not in p3:
+        info.update(issue="Inspect the P3 and P4 ledgers. No older phase was substituted.")
+        return info
+
+    def record(rel):
+        return json.loads(regular(root, rel).read_text(encoding="utf-8"))
+
+    def check_site(build, refs, archived=False):
+        site, cells = record(refs["site"]), record(refs["cells"])
+        if (site["out"] != "dist/site/index.html" or site["sha256"] != build["siteSHA256"]
+                or cells["id"] != build["manifestSHA256"] or cells["html"] != build["htmlSHA256"]):
+            raise ValueError(f"Site or cell metadata mismatch in {refs['site']}")
+        path = Path(refs["site"]).parent / site["out"] if archived else site["out"]
+        file = regular(root, path)
+        if file.stat().st_size != site["bytes"] or digest(file) != site["sha256"]:
+            raise ValueError(f"Site bytes differ from the pinned review in {path}")
+
+    try:
+        index = record(info["index"])
+        if index["world"] != {k: world[k] for k in ("worldId", "schemaVersion", "revision", "seed")}:
+            raise ValueError("Review index refers to another world")
+        builds = {key: index[key] for key in ("baseline", "first", "current")}
+        current = builds["current"]
+        if p4["latest"] == "work.P4.1":
+            prior = "site-" + builds["baseline"]["siteSHA256"][:12] + " / " + p3["revision"]
+            if p4["prior_report"] != p3["report"] or p4["prior_revision"] != prior:
+                raise ValueError("P4.1 does not refer to the audited P3.10 baseline")
+        for role, build in builds.items():
+            source = p3 if role == "baseline" else p4
+            if (build["workId"] != source["latest"]
+                    or any(not re.fullmatch("[0-9a-f]{64}", build[k])
+                           for k in ("siteSHA256", "manifestSHA256", "htmlSHA256"))
+                    or (role != "first" and (build["report"] != source["report"] or
+                        "cells-"+build["manifestSHA256"][:12] != source["revision"]))):
+                raise ValueError(f"Check {role} against the phase ledger")
+            body = regular(root, build["report"]).read_text(encoding="utf-8")
+            if not all(build[k][:12] in body for k in ("siteSHA256", "manifestSHA256")):
+                raise ValueError(f"Build identity missing in {build['report']}")
+        refs = index["evidence"]
+        info.update(builds=builds, evidence=refs)
+        if p4["latest"] == "work.P4.8":
+            previous = index["previous"]
+            handoff = record(previous["index"])
+            prior = "site-" + previous["siteSHA256"][:12] + " / cells-" + previous["manifestSHA256"][:12]
+            hashes = ("siteSHA256", "manifestSHA256", "htmlSHA256")
+            if (previous["workId"] != p4["latest"] or previous["report"] != p4["prior_report"]
+                    or prior != p4["prior_revision"] or handoff["world"] != index["world"]
+                    or any(handoff[k] != builds[k] for k in ("baseline", "first"))
+                    or any(previous[k] != handoff["current"][k] for k in ("workId", "report", *hashes))
+                    or any(previous[k] != handoff["evidence"][k] for k in ("site", "cells"))
+                    or any(builds["first"][k] != handoff["previous"][k] for k in hashes)):
+                raise ValueError("P4.8 control or previous build differs from the original handoff")
+            builds["previous"] = previous
+            info["phase_rows"] = phase_index(root, p4, refs["phase"])
+            check_site(previous, previous, archived=True)
+            check_site(current, refs, archived=True)
+        if len({b["manifestSHA256"] for b in builds.values()}) != len(builds):
+            raise ValueError("Distinct review manifests expected")
+        for build in builds.values():
+            cell_archive(root, world, build["manifestSHA256"], build["htmlSHA256"])
+        check_site(current, refs)
+        if p4["latest"] == "work.P4.1":
+            check_section_evidence(record, refs, builds, world)
+        info["comparison"] = "MATCH"
+    except OSError as fault:
+        info["issue"] = str(fault)
+    except (ValueError, KeyError, TypeError, AttributeError, csv.Error) as fault:
+        info.update(comparison="DIVERGED", issue=str(fault))
+    return info
+
+
+def check_section_evidence(record, refs, builds, world):
+    """Match the two P4.1 comparison indexes, without claiming a visual replay."""
+    expected = {(tier, view) for tier in ("d", "m")
+                for view in ("bend", "beyond", "vault", "underside", "cape", "return")}
+    pairs = []
+    for key, before in (("frames", "first"), ("fromBaseline", "baseline")):
+        frames = record(refs[key])
+        hashes = {(f["tier"], f["name"]): f["sha256"] for f in frames}
+        if (len(frames) != len(expected) or set(hashes) != expected
+                or any(f["prior"] != builds[before]["manifestSHA256"]
+                       or f["current"] != builds["current"]["manifestSHA256"]
+                       or not re.fullmatch("[0-9a-f]{64}", f["sha256"]) for f in frames)):
+            raise ValueError(f"Check capture pairs in {refs[key]}")
+        pairs.append(hashes)
+    if pairs[0] != pairs[1]:
+        raise ValueError("Two comparison indexes refer to different current frames")
+    survey = record(refs["survey"])
+    turn = survey["turnBack"]
+    if ((survey["world"], survey["revision"], survey["seed"]) !=
+            (world["worldId"], world["revision"], world["seed"])
+            or [len(survey["path"]), len(turn["path"]), len(turn["outward"]), len(turn["home"])]
+            != [41, 41, 36, 36]):
+        raise ValueError("Check P4.1 survey revision and trace counts")
+
+
 def thirdshore_info(projects):
-    """Keep the P2 review, P1 flight and P0.6 reader independently inspectable."""
+    """Keep the current review and all historical phases independently inspectable."""
     root = projects / "ThirdShore"
 
     def read(rel):
@@ -345,7 +558,17 @@ def thirdshore_info(projects):
     guides = ["AGENTS.md", "HANDOFF.md", "README.md", "planning/P0-steps.csv",
               "planning/P0.6-audit-results.th.md", "planning/P0.6-owner.csv",
               "planning/P0.6-evidence.csv", "qa/Creative.md"]
+    p3 = report_phase(root, rows, "P3", 14, 10, "work.P2.8", "work.P4.1")
+    p4 = report_phase(root, rows, "P4", 24, 8, "work.P3.10", "work.P5.1")
+    current = review_builds(root, world, p3, p4)
+    if p4["comparison"] != "MATCH":
+        current["ledger_issue"] = p4.get("issue") or p4.get("missing")
+    if "DIVERGED" in (p4["comparison"], current["comparison"]):
+        current["comparison"] = "DIVERGED"
+    elif p4["comparison"] != "MATCH":
+        current["comparison"] = "INCOMPLETE"
     output = {"project": str(root), "world": world["revision"],
+              "current": current, "p4": p4, "p3": p3,
               "p2": p2_info(root, world, rows),
               "p1": p1_info(root, world, rows),
               "guides": [str(regular(root, p)) for p in guides],
@@ -387,6 +610,75 @@ def thirdshore_info(projects):
     return output
 
 
+def refinement_info(projects):
+    """Read only the nominated local checkpoint. Never infer a winner by sort order."""
+    root = projects / "ThirdShore-Refinement"
+    missing, changed, checked = [], [], []
+
+    def check(rel, expected):
+        try:
+            file = regular(root, rel)
+            value = digest(file)
+        except (OSError, ValueError) as fault:
+            missing.append(f"{rel} ({fault})")
+            return False
+        if not expected or value != expected:
+            changed.append(rel)
+            return False
+        checked.append(rel)
+        return True
+
+    def register(rel, expected):
+        if not check(rel, expected):
+            return {}
+        lines = regular(root, rel).read_text(encoding="utf-8").splitlines()
+        return {name: sha for sha, name in (line.split("  ", 1) for line in lines)}
+
+    docs = register("planning/handoff/current.sha256",
+                    "d31491c158c7ce4de338a95431c5f20cc02f58d60c6c8a2651d2865347406169")
+    for name, sha in docs.items():
+        check(name, sha)
+    history = register("planning/handoff/history.sha256",
+                       "81e7095c64e0e2be814b72d3f47aac7d2ff502ca3f9412f5a33818ef1eac0b09")
+    groups = {
+        "candidate": ("R2-fix", "R2-fix/build-03", "planning/R2-repair-results.th.md"),
+        "control": ("R2.7", "R2.7/build-04", "planning/R2.7-results.th.md"),
+        "earlier": ("R1.8/fix-summary-07", "R1.8/fix-build-07", "planning/R1.8-fix-results.th.md"),
+    }
+    builds = {}
+    for role, (group, folder, report) in groups.items():
+        ledger = f"evidence/{group}/files.sha256"
+        entries = register(ledger, history[ledger]) if history else {}
+        if not entries:
+            continue
+        page = f"evidence/{folder}/index.html"
+        paths = [page, report]
+        if role == "candidate":
+            paths += ["evidence/R2-fix/lock-03.sha256", "evidence/R2-fix/results/checks.json",
+                      "planning/R2-repair.th.md"]
+            paths += [f"evidence/{folder}/{part}" for part in ("build.json", "recipe.json", "placements.json")]
+        verified = [check(name, entries.get(name)) for name in paths]
+        builds[role] = {"folder": folder, "page": str(root / page), "report": str(root / report),
+                        "expected_sha256": entries.get(page), "verified": all(verified)}
+
+    # New plans are a cue to read the handoff again, never permission to advance.
+    plans = root / "planning"
+    known = {f"R{r}.{i}" for r, count in [(1, 8), (2, 7)] for i in range(1, count + 1)}
+    known.update(("R1.8-fix", "R1.8-fix-replay", "R1.8-review", "R2-review", "R2-repair", "R2-handoff"))
+    extra = []
+    if not root.is_symlink() and not plans.is_symlink() and plans.is_dir():
+        for file in plans.glob("R*.th.md"):
+            stem = re.sub(r"-(?:results|scope|plan|findings)$", "", file.name[:-6])
+            if stem not in known:
+                extra.append(file.name)
+    return {"root": str(root), "handoff": str(root / "HANDOFF.md"),
+            "checkpoint": "R2 Repair (west-recess)", "builds": builds,
+            "unregistered_plans": sorted(extra), "files_checked": len(checked),
+            "missing_or_unreadable": missing, "different": changed,
+            "comparison": "DIVERGED" if changed else "INCOMPLETE" if missing or extra else "MATCH",
+            "scope": "Local handoff and selected evidence only. No release, device or owner verdict."}
+
+
 def planning_info(root):
     edition = root / "Blueprint-v2"
     pack = "Blueprint-v2/Third-Shore-V2/"
@@ -419,7 +711,7 @@ def planning_info(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scope", choices=("thirdshore", "plan", "collection", *ROUTES))
+    parser.add_argument("scope", choices=("thirdshore", "refinement", "plan", "collection", *ROUTES))
     parser.add_argument("--plans", type=Path, default=PLANS, help="Known Third-Shore-Planning root")
     parser.add_argument("--projects", type=Path, default=HOME / "Projects", help="Known parent of the projects")
     opts = parser.parse_args()
@@ -428,6 +720,8 @@ def main():
     try:
         if opts.scope == "thirdshore":
             output = thirdshore_info(opts.projects)
+        elif opts.scope == "refinement":
+            output = refinement_info(opts.projects)
         elif opts.scope == "plan":
             output = planning_info(opts.plans)
         elif opts.scope == "collection":
@@ -435,8 +729,9 @@ def main():
         else:
             output = route_info(opts.projects, opts.scope)
         print(json.dumps(output, ensure_ascii=False, indent=2))
-        checks = {output.get("comparison"), output.get("p1", {}).get("comparison"),
-                  output.get("p2", {}).get("comparison")}
+        checks = {output.get("comparison")}
+        if opts.scope == "thirdshore":
+            checks.update(output[k]["comparison"] for k in ("current", "p4", "p3", "p2", "p1"))
         return 1 if "DIVERGED" in checks else 2 if "INCOMPLETE" in checks else 0
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as fault:
         print(f"Cannot establish local context: {fault}", file=sys.stderr)

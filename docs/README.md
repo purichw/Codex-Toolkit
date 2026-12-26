@@ -16,6 +16,8 @@ This directory documents how to use and maintain the Codex Toolkit repository.
   add a new skill, review privacy risk, and verify docs before pushing.
 - [Reference parity migration](REFERENCE_PARITY_MIGRATION.md): generic image,
   HTML, and mixed modes; legacy aliases, helper compatibility, and checks.
+- [Mockup to Product: Thai prompt](MOCKUP_TO_PRODUCT_TH.md): a copy-ready
+  implementation prompt with examples for full pages and narrow fixes.
 - [Design judgment and gates](SKILL_JUDGMENT_AND_GATES.md): UI/UX decision
   methods, evaluation limits, complete-deliverable gates, and rollback risk tiers.
 
@@ -29,6 +31,7 @@ This directory documents how to use and maintain the Codex Toolkit repository.
 │   ├── GLOBAL_SKILLS.md
 │   ├── INSTALLATION.md
 │   ├── MAINTENANCE.md
+│   ├── MOCKUP_TO_PRODUCT_TH.md
 │   ├── README.md
 │   ├── REFERENCE_PARITY_MIGRATION.md
 │   ├── SKILL_CATALOG.md

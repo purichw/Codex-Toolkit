@@ -350,6 +350,7 @@ Skill/source-documentation changes alone do not require an unrelated app capture
 ### mockup-to-product
 
 - Skill file: [../skills/mockup-to-product/SKILL.md](../skills/mockup-to-product/SKILL.md)
+- Without installed skills, use the [standalone Thai prompt](MOCKUP_TO_PRODUCT_TH.md).
 - Description: Implements approved mockups as the visual target while preserving
   real product behavior, artwork, typography, materials and component anatomy.
 - Use when: Reference-led product work needs faithful implementation with
@@ -1136,6 +1137,9 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   Supabase, domain, regional infrastructure or staged release
   work. The [reading map](../skills/deepx-new-chat/references/new-chat-context.md)
   identifies source owners and separates historical release notes from live proof.
+- For Universal Website Builder, distinguish direct access from category links
+  on Explore Ideas. Check the destination theme and shared opening in both
+  directions between Home and Product Studio, including history navigation.
 - Boundaries: Content Studio, Coach, LUMA, F&B and Salon publish separate
   workspaces; public IndexedDB playgrounds have no real write access. Preserve each manager's theme,
   data/role/media boundaries and unconnected integration limits. The live skill
@@ -1394,8 +1398,11 @@ release evidence is not a new production check.
 ### elsewego-new-chat
 
 - Skill file: [SKILL.md](../skills/elsewego-new-chat/SKILL.md)
-- Use when: Resuming ThirdShore, reviewing an earlier plan or checking the
-  ELSEWEGO collection, Sailom Island, Lucerne bridge or illustrated city.
+- Use when: Resuming ThirdShore or ThirdShore-Refinement, reviewing an earlier
+  plan or checking the ELSEWEGO collection, Sailom Island or Lucerne routes.
+- Use `thirdshore` for P-series ledgers and review builds. Use `refinement`
+  for the separate R-series repair checkpoint, its control and earlier build.
+  Check unregistered plans before treating a checkpoint as current.
 - The [local checker](../skills/elsewego-new-chat/scripts/check_context.py)
   compares handoff records and saved artifacts or checks a route's exported
   bytes against its local collection copy. A match does not establish owner
