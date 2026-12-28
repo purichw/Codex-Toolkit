@@ -1615,6 +1615,26 @@ Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup
 
 ## Image And Asset Work
 
+### mac-local-character-media
+
+- Skill file: [SKILL.md](../skills/mac-local-character-media/SKILL.md)
+- Use when: Planning offline media work for fictional adult characters on
+  Apple Silicon Macs. Account for shared memory and free disk space.
+- The [model and hardware guide](../skills/mac-local-character-media/references/models-mac.md)
+  helps scope a trial. The [continuity checks](../skills/mac-local-character-media/references/continuity-qa.md)
+  distinguish unchanged image regions, identity across views and stability
+  across video frames. Planning alone does not authorize setup or execution.
+
+### windows-local-character-media
+
+- Skill file: [SKILL.md](../skills/windows-local-character-media/SKILL.md)
+- Use when: Planning offline media work for fictional adult characters on
+  Windows. Check GPU support and distinguish VRAM from system RAM.
+- The [backend and memory guide](../skills/windows-local-character-media/references/models-windows.md)
+  helps scope a trial. The [continuity checks](../skills/windows-local-character-media/references/continuity-qa.md)
+  distinguish unchanged image regions, identity across views and stability
+  across video frames. Planning alone does not authorize setup or execution.
+
 ### open-game-assets
 
 - Skill file: [SKILL.md](../skills/open-game-assets/SKILL.md)

@@ -51,6 +51,8 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 
 | Skill | Short description | Use when |
 | --- | --- | --- |
+| [`mac-local-character-media`](skills/mac-local-character-media/SKILL.md) | Plans offline character image and video work on Apple Silicon Macs. | Estimating unified memory and storage or planning consistent edits and shots. |
+| [`windows-local-character-media`](skills/windows-local-character-media/SKILL.md) | Plans offline character image and video work on Windows. | Checking GPU backend support, VRAM, system RAM and character continuity. |
 | [`deepx-release-qa`](skills/deepx-release-qa/SKILL.md) | Scopes QA for a change, a retest or a release. | Selecting required cases and presenting evidence to a PM before UAT. |
 | [`deepx-workspace-new-chat`](skills/deepx-workspace-new-chat/SKILL.md) | Onboards the employee portal and Quotation Generator. | Reviewing employee access, draft recovery, or multi-page PDF output. |
 | [`frontend-design`](skills/frontend-design/SKILL.md) | Guides visual direction and implementation for the web. | Choosing typography, layout and motion for a new interface and checking accessibility. |
@@ -184,5 +186,5 @@ selectively and preserve the archive's global layer.
 Verify the archive with:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 179
+python3 scripts/verify_skills.py --expected-count 183
 ```

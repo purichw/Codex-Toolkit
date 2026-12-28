@@ -153,6 +153,8 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`mac-local-character-media`](mac-local-character-media/SKILL.md) | Plans offline character image and video work on Apple Silicon Macs. | Estimating unified memory and storage or planning consistent edits and shots. |
+| [`windows-local-character-media`](windows-local-character-media/SKILL.md) | Plans offline character image and video work on Windows. | Checking GPU backend support, VRAM, system RAM and character continuity. |
 | [`open-game-assets`](open-game-assets/SKILL.md) | Evaluates third-party art for games and interactive 3D scenes. | Comparing reuse with custom art by licensing, visual fit, runtime cost and effort. |
 | [`game-art-production`](game-art-production/SKILL.md) | Produces game characters, motion and level art for the target engine. | Use for sprite sheets, rigs, tilesets, reference matching or diagnosing a mismatch between source art and gameplay. |
 | [`ai-video-creator`](ai-video-creator/SKILL.md) | Creates or revises videos with AI narration, synchronized actions/captions and export QC. | Use for demos, explainers, walkthroughs or localized timing/pronunciation fixes; global alias is available. |

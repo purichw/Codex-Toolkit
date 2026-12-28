@@ -30,6 +30,8 @@ version should run.
 
 | Global alias | Canonical skill | Context |
 | --- | --- | --- |
+| [`global-mac-local-character-media`](../skills/global-mac-local-character-media/SKILL.md) | [`mac-local-character-media`](../skills/mac-local-character-media/SKILL.md) | Estimating unified memory and storage or planning consistent edits and shots. |
+| [`global-windows-local-character-media`](../skills/global-windows-local-character-media/SKILL.md) | [`windows-local-character-media`](../skills/windows-local-character-media/SKILL.md) | Checking GPU backend support, VRAM, system RAM and character continuity. |
 | [`global-deepx-release-qa`](../skills/global-deepx-release-qa/SKILL.md) | [`deepx-release-qa`](../skills/deepx-release-qa/SKILL.md) | Selecting required cases and presenting evidence to a PM before UAT. |
 | [`global-frontend-design`](../skills/global-frontend-design/SKILL.md) | [`frontend-design`](../skills/frontend-design/SKILL.md) | Choosing typography, layout and motion for a new interface and checking accessibility. |
 | [`global-open-game-assets`](../skills/global-open-game-assets/SKILL.md) | [`open-game-assets`](../skills/open-game-assets/SKILL.md) | Comparing reuse with custom art by licensing, visual fit, runtime cost and effort. |
