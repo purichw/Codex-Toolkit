@@ -51,6 +51,12 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 
 | Skill | Short description | Use when |
 | --- | --- | --- |
+| [`deepx-release-qa`](skills/deepx-release-qa/SKILL.md) | Scopes QA for a change, a retest or a release. | Selecting required cases and presenting evidence to a PM before UAT. |
+| [`deepx-workspace-new-chat`](skills/deepx-workspace-new-chat/SKILL.md) | Onboards the employee portal and Quotation Generator. | Reviewing employee access, draft recovery, or multi-page PDF output. |
+| [`frontend-design`](skills/frontend-design/SKILL.md) | Guides visual direction and implementation for the web. | Choosing typography, layout and motion for a new interface and checking accessibility. |
+| [`life-strong-fitness-new-chat`](skills/life-strong-fitness-new-chat/SKILL.md) | Separates LIFE STRONG Admin and storefront work from the original KK Fitness store. | Resuming checkout, navigation or shared UI work without changing the wrong storefront. |
+| [`open-game-assets`](skills/open-game-assets/SKILL.md) | Evaluates third-party art for games and interactive 3D scenes. | Comparing reuse with custom art by licensing, visual fit, runtime cost and effort. |
+| [`stop-slop`](skills/stop-slop/SKILL.md) | Edits prose for directness and specificity. | Removing filler and repetitive writing patterns from a draft. |
 | [`game-art-production`](skills/game-art-production/SKILL.md) | Creates and integrates character art, animation and playable environments. | Planning poses, building sprite sheets or rigs, or checking movement, contact and scenery in the game camera. |
 | [`elsewego-new-chat`](skills/elsewego-new-chat/SKILL.md) | Separates ThirdShore, ThirdShore-Refinement and the ELSEWEGO collection. | Checking phase records, comparing review builds or tracing Sailom and Lucerne routes to their source exports. |
 | [`lopburi-art-and-soul-new-chat`](skills/lopburi-art-and-soul-new-chat/SKILL.md) | Maps Lopburi Art & Soul's Art Toy, Realistic, First Light and Narai Palace experiences. | Resuming map, traffic, save or stamp-collection work and checking release evidence for the correct edition. |
@@ -178,5 +184,5 @@ selectively and preserve the archive's global layer.
 Verify the archive with:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 169
+python3 scripts/verify_skills.py --expected-count 179
 ```

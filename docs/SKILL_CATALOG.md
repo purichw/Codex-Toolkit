@@ -33,6 +33,26 @@ that intentionally remain project-specific or specialized.
 
 ## General Workflow
 
+### deepx-release-qa
+
+- Skill file: [SKILL.md](../skills/deepx-release-qa/SKILL.md)
+- Use when: Selecting required cases and presenting evidence to a PM before UAT.
+- Use CHANGE for scoped edits, RETEST for a previously reported issue and
+  RELEASE for a recommendation to the PM. The [guide](../skills/deepx-release-qa/references/DeepX-Release-QA.md)
+  and [results template](../skills/deepx-release-qa/assets/QA-Results-Template.csv)
+  distinguish required checks from advisory findings. The [hit-target example](../skills/deepx-release-qa/examples/p0-form-hit-target/READ-ME.md)
+  uses simulated data. Its browser scripts launch a separate browser; do not
+  run them where only an existing session is permitted. Release authorization
+  and deployment checks remain separate.
+
+### stop-slop
+
+- Skill file: [SKILL.md](../skills/stop-slop/SKILL.md)
+- Use when: Removing filler and repetitive writing patterns from a draft.
+- Compare [worked examples](../skills/stop-slop/references/examples.md) and patterns
+  against the author's intended voice. Preserve meaning and technical terms.
+  Includes the [original license](../skills/stop-slop/LICENSE) from Hardik Pandya.
+
 ### brd-frd-test-cases
 
 - Skill file: [SKILL.md](../skills/brd-frd-test-cases/SKILL.md)
@@ -304,6 +324,16 @@ repair needs only its contextual region; whole-page claims need broader evidence
 Skill/source-documentation changes alone do not require an unrelated app capture.
 
 ## Design And Visual Parity
+
+### frontend-design
+
+- Skill file: [SKILL.md](../skills/frontend-design/SKILL.md)
+- Use when: Choosing typography, layout and motion for a new interface and checking accessibility.
+- Pair the [aesthetic playbook](../skills/frontend-design/references/aesthetic-playbook.md)
+  with implementation patterns and the optional vanilla starter. Follow
+  existing brand and snapshot requirements. For approved mockups, use
+  `mockup-to-product` rather than inventing a direction.
+  Includes the [original license](../skills/frontend-design/LICENSE) from Vipul Gupta.
 
 ### claude-design-md-request
 
@@ -1128,6 +1158,14 @@ Skill/source-documentation changes alone do not require an unrelated app capture
 
 ## DeepX
 
+### deepx-workspace-new-chat
+
+- Skill file: [SKILL.md](../skills/deepx-workspace-new-chat/SKILL.md)
+- Use when: Reviewing employee access, draft recovery, or multi-page PDF output.
+- Covers employee portal and Quotation Generator handoffs. Consult the
+  authorized checkout for private implementation details. Check access
+  boundaries with fixtures and keep employee and CMS roles distinct.
+
 ### deepx-new-chat
 
 - Skill file: [SKILL.md](../skills/deepx-new-chat/SKILL.md)
@@ -1418,7 +1456,9 @@ release evidence is not a new production check.
 - Use when: Resuming this web game's Art Toy map, 14 locations, camera,
   traffic, Lavo activities, Realistic city, First Light or Narai Palace.
 - For [Narai Palace](../skills/lopburi-art-and-soul-new-chat/references/narai-palace.md),
-  distinguish the local stamp demo from the public guide. Neither proves
+  check entry from Home pin 04, direct entry, camera and focus restoration
+  on return, and street continuity in the [shared layout](../skills/lopburi-art-and-soul-new-chat/references/art-toy-map.md#palace-04).
+  Distinguish the local stamp demo from the public guide. Neither proves
   that on-site check-in works.
 - Start with the selected checkout's project map and edition-specific owners.
   For map repairs or expansion, use the
@@ -1432,6 +1472,14 @@ release evidence is not a new production check.
   does not authorize changing another edition or publishing a release.
 
 ## KK Fitness
+
+### life-strong-fitness-new-chat
+
+- Skill file: [SKILL.md](../skills/life-strong-fitness-new-chat/SKILL.md)
+- Use when: Resuming checkout, navigation or shared UI work without changing the wrong storefront.
+- Choose LIFE STRONG Admin, the main visitor store or the original KK Fitness
+  storefront first. Review affected shared consumers and confirm release
+  targets using the private runbook. Do not use real orders for testing.
 
 ### kk-fitness-new-chat
 
@@ -1566,6 +1614,15 @@ event sync, unlocked Quiz/Fill/Listen, optional Typing order/checking, and the
 Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup.
 
 ## Image And Asset Work
+
+### open-game-assets
+
+- Skill file: [SKILL.md](../skills/open-game-assets/SKILL.md)
+- Use when: Comparing reuse with custom art by licensing, visual fit, runtime cost and effort.
+- Review [source and distribution terms](../skills/open-game-assets/references/sources.md)
+  for the actual deliverable. Assess [art direction](../skills/open-game-assets/references/art-direction.md)
+  and [measured effort](../skills/open-game-assets/references/comparison.md) separately.
+  The skill contains guidance, not asset packs or automatic permission to use them.
 
 ### game-art-production
 

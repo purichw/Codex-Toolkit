@@ -53,7 +53,7 @@ The owner also approved a live user-level installation at
 backup, compare both copies and sync reviewed live updates into the repo; do not
 overwrite live work or reinstall it. Do not copy the external evaluation kit/tests,
 duplicate this skill under `skills/`, or replace the web skill. The archive
-verifier count is 169; check this additional installation with its own validator:
+verifier count is 179; check this additional installation with its own validator:
 
 ```sh
 python3 .agents/skills/ui-ux-expert-mobile-native/scripts/validate_package.py
@@ -78,6 +78,14 @@ requirement and matching skill instructions when syncing. An extracted
 `Skill-backup` can still use its adjacent plan. Keep the script's source mode
 and check it with `python3 -B skills/elsewego-new-chat/scripts/check_context.py --help`.
 
+Keep the public versions of `deepx-workspace-new-chat` and
+`life-strong-fitness-new-chat` free of local checkout paths, internal access
+details, deployment identifiers and client file locations. Preserve the
+generic case studies in `deepx-release-qa` and `open-game-assets` rather than
+copying private project criteria back into the archive. Check upstream-only
+changes (including the public website SEO gate) before replacing any skill.
+Keep the original LICENSE files with `frontend-design` and `stop-slop`.
+
 This repository is public, with publication of the reviewed skill update
 confirmed by the user on 2026-10-13. Do not change visibility implicitly, and do
 not treat that confirmation as permission to publish secrets or private customer
@@ -101,7 +109,7 @@ False positives are normal. Read the matches before deciding.
 For most changes, run the toolkit verifier:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 169
+python3 scripts/verify_skills.py --expected-count 179
 ```
 
 It checks skill frontmatter, folder/name consistency, local Markdown links,

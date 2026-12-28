@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepX Workspace New Chat"
+  short_description: "Resume the employee portal and Quotation Generator"
+  default_prompt: "ใช้ $deepx-workspace-new-chat อ่านบริบท DeepX Workspace แล้วทำงานต่อในแชตนี้"

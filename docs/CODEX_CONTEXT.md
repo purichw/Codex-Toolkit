@@ -13,13 +13,13 @@ user's intent.
   the reviewed skills and project context to the public repository. This archive
   pass did not change visibility. Continue reviewing future diffs for sensitive data.
 - Purpose: archive and document the user's personal Codex skills
-- Current skill count: 169 `SKILL.md` files under `skills/`
-- Breakdown: 103 personal skill folders (including compatibility routers),
-  64 `global-*` alias skills for reusable non-project-specific workflows, and
+- Current skill count: 179 `SKILL.md` files under `skills/`
+- Breakdown: 109 personal skill folders (including compatibility routers),
+  68 `global-*` alias skills for reusable non-project-specific workflows, and
   2 standalone global design-spec skills.
 - Separate repo-scoped installation: one skill,
-  `ui-ux-expert-mobile-native`, under `.agents/skills/` (170 skill entrypoints
-  across both maintained roots). It is not part of the 169-folder archive count.
+  `ui-ux-expert-mobile-native`, under `.agents/skills/` (180 skill entrypoints
+  across both maintained roots). It is not part of the 179-folder archive count.
 
 The first import copied personal skills from:
 
@@ -129,7 +129,9 @@ Expected current skill folders:
 - `data-dense-ux`
 - `deepx-new-chat`
 - `deepx-portfolio-export`
+- `deepx-release-qa`
 - `deepx-resource-export`
+- `deepx-workspace-new-chat`
 - `design-direction`
 - `design-quality-review`
 - `design-system-architect`
@@ -144,6 +146,7 @@ Expected current skill folders:
 - `firebase-security-rules`
 - `form-flow-ux`
 - `frontend-copy-deterrence`
+- `frontend-design`
 - `frontend-source-protection`
 - `game-art-production`
 - `github-actions-repair`
@@ -169,6 +172,7 @@ Expected current skill folders:
 - `korat-tan-phai-shared-components`
 - `kuti-cheewa-new-chat`
 - `ledger-logic`
+- `life-strong-fitness-new-chat`
 - `lopburi-art-and-soul-new-chat`
 - `mobile-native-feel`
 - `mobile-web-qa`
@@ -180,6 +184,7 @@ Expected current skill folders:
 - `notenwert-design-direction`
 - `notenwert-maintainer`
 - `numchok-fitness-new-chat`
+- `open-game-assets`
 - `placeholder-image`
 - `prod-smoke-harness`
 - `product-ux-contracts`
@@ -198,6 +203,7 @@ Expected current skill folders:
 - `shared-component-architecture`
 - `site-maintainer`
 - `snapshot`
+- `stop-slop`
 - `taste-calibration`
 - `thai-palliative-nurse-new-chat`
 - `tpna2569-new-chat`
@@ -302,7 +308,7 @@ updates, enough verification is usually:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 169
+python3 scripts/verify_skills.py --expected-count 179
 ```
 
 For skill script changes, run the script's smoke-test or help path when one

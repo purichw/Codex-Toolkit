@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><html lang="th"><title>QA fixture</title>
+<style>body{font:16px Arial;margin:32px auto;max-width:540px;color:#193257}main{margin:12px}header{padding:18px;background:#184b89;color:white}input,button{font:inherit;border:1px solid #aabbcc;padding:10px;border-radius:6px}input{display:block;margin:6px 0 18px;width:90%}footer{position:relative;padding:12px;background:#eff5fd}#submit{background:#195fcd;color:white;width:100%}#help{position:absolute;right:18px;top:14px;background:#008171;color:white}@media(max-width:450px){.broken #help{right:50%;transform:translateX(50%)}}</style>
+<main><header>TPNA　 •　 Test registration</header><form>
+<p>ข้อมูลจำลองในเครื่อง</p>
+<label>ชื่อผู้สมัคร<input required id="person"></label>
+<label>อีเมล<input required type="email" id="email"></label>
+<footer><button id="submit">ยืนยันการสมัคร</button><button type="button" id="help">ติดต่อ</button></footer>
+</form><output></output></main>
+<script>
+let records=new Set();const out=document.querySelector('output');
+async function save(){const id=document.querySelector('#email').value;const r=await fetch('/register',{method:'POST',body:JSON.stringify({id})});if(r.ok){records.add(id);out.textContent='Saved '+records.size}}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();save()};
+document.querySelector('#help').onclick=()=>out.textContent='Help';
+</script>

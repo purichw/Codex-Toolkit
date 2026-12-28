@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepX Release QA"
+  short_description: "Scope QA, retest defects, and review UAT readiness"
+  default_prompt: "ใช้ $deepx-release-qa เลือกโหมดและเคสตามขอบเขตงาน แล้วตรวจและสรุปผลพร้อมหลักฐาน"

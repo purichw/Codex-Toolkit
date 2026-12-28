@@ -1,0 +1,13 @@
+﻿case,fixture,action,expected,cleanup
+F01,fresh form,open registration,form visible,close context
+F02,missing inputs,check required constraints,invalid and zero submissions,close context
+F03,new synthetic email,click actual center of confirm,one request and one record,discard isolated form
+F04,separate fixture-04,read status independently,existing record found,clear record
+V01,stable header,compare header,within threshold,discard screenshot
+V02,stable footer,compare footer,review if over 0.30%,discard screenshot
+N01,valid input,post registration to mock,success and one record,clear record
+N02,page load,collect console and JS errors,zero errors,remove listener
+P01,local fixture,check DOMContentLoaded proxy,under 3000ms in fixture only,close context
+A01,no focus,press tab four times,person email submit help,close context
+A02,form fields,resolve associated labels,both inputs uniquely identified,close context
+B01,same email,call submit twice,one stored record in fixture,clear record

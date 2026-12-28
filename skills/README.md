@@ -22,6 +22,8 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`deepx-release-qa`](deepx-release-qa/SKILL.md) | Scopes QA for a change, a retest or a release. | Selecting required cases and presenting evidence to a PM before UAT. |
+| [`stop-slop`](stop-slop/SKILL.md) | Edits prose for directness and specificity. | Removing filler and repetitive writing patterns from a draft. |
 | [`brd-frd-test-cases`](brd-frd-test-cases/SKILL.md) | Links BRD/FRD requirements, Test Cases, change control and execution evidence. | Use for requirements packs, traceability, coordinated changes and UAT results; Google-native deliverables use Google Sans only. |
 | [`project-onboarding`](project-onboarding/SKILL.md) | Maps project docs, owners, commands and git state, including explicit regional infrastructure choices. | Use for unfamiliar/returning repos and Thailand-first new infrastructure planning while preserving approved existing topology. |
 | [`docs-cartographer`](docs-cartographer/SKILL.md) | Produces living documentation for routes, modules, data flow, interactions, deployment paths, and ownership boundaries. | Use when a codebase needs better maps, handoff notes, or future-maintainer context. |
@@ -43,6 +45,7 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`frontend-design`](frontend-design/SKILL.md) | Guides visual direction and implementation for the web. | Choosing typography, layout and motion for a new interface and checking accessibility. |
 | [`mockup-to-product`](mockup-to-product/SKILL.md) | Implements image/HTML/mixed references with design judgment, calibrated evidence and preserved product behavior. | Reference-led implementation with desktop/tablet/mobile review and automatic fidelity repair for material in-scope mismatches; optional HTML inventory helper included. |
 | [`mockup-fidelity-repair`](mockup-fidelity-repair/SKILL.md) | Repairs existing UI that misses its approved reference at one or more views. | Use for repeated corrections, responsive or language/state gaps; protect matching views and obtain independent visual verdicts. |
 | [`claude-design-md-request`](claude-design-md-request/SKILL.md) | Drafts Claude Design prompts for implementation-ready Markdown handoffs/specs. | Use when Claude should produce component maps, visual geometry, state matrices, product-decision reviews, and acceptance checks from screenshots, HTML, or design references. |
@@ -98,6 +101,8 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`deepx-workspace-new-chat`](deepx-workspace-new-chat/SKILL.md) | Onboards the employee portal and Quotation Generator. | Reviewing employee access, draft recovery, or multi-page PDF output. |
+| [`life-strong-fitness-new-chat`](life-strong-fitness-new-chat/SKILL.md) | Separates LIFE STRONG Admin and storefront work from the original KK Fitness store. | Resuming checkout, navigation or shared UI work without changing the wrong storefront. |
 | [`admin-ops`](admin-ops/SKILL.md) | Defines reusable admin-operation rules for privileged actions, lifecycle flows, audit logs, and CMS/admin UX. | Use for admin portals across projects before applying a project-specific admin skill. |
 | [`admin-prototype-reconciliation`](admin-prototype-reconciliation/SKILL.md) | Compares admin/CMS/dashboard prototypes against live production admin contracts. | Use before implementing a prototype into a real admin system with existing fields, workflows, auth, APIs, drafts, publish, or revisions. |
 | [`coin-quest-admin-ops`](coin-quest-admin-ops/SKILL.md) | Defines safe behavior for the Coin Quest Ledger Admin Portal. | Use for Super Admin auth, users, boards, lifecycle actions, delete/reset flows, revisions, and Firebase-backed admin operations. |
@@ -148,6 +153,7 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`open-game-assets`](open-game-assets/SKILL.md) | Evaluates third-party art for games and interactive 3D scenes. | Comparing reuse with custom art by licensing, visual fit, runtime cost and effort. |
 | [`game-art-production`](game-art-production/SKILL.md) | Produces game characters, motion and level art for the target engine. | Use for sprite sheets, rigs, tilesets, reference matching or diagnosing a mismatch between source art and gameplay. |
 | [`ai-video-creator`](ai-video-creator/SKILL.md) | Creates or revises videos with AI narration, synchronized actions/captions and export QC. | Use for demos, explainers, walkthroughs or localized timing/pronunciation fixes; global alias is available. |
 | [`course-image-assets`](course-image-assets/SKILL.md) | Manages educational course image generation, reuse, mapping, crop fixes, and QA. | Use for vocabulary images, lesson card art, visual hints, badges, and semantic educational image mapping. |
