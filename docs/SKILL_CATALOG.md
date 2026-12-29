@@ -1438,12 +1438,14 @@ release evidence is not a new production check.
 - Skill file: [SKILL.md](../skills/elsewego-new-chat/SKILL.md)
 - Use when: Resuming ThirdShore or ThirdShore-Refinement, reviewing an earlier
   plan or checking the ELSEWEGO collection, Sailom Island or Lucerne routes.
-- Use `thirdshore` for P-series ledgers and review builds. Use `refinement`
-  for the separate R-series repair checkpoint, its control and earlier build.
-  Check unregistered plans before treating a checkpoint as current.
+- Use `thirdshore` or `meridian` for the active ThirdShore-Meridian island.
+  Use `p-series` for the old coast and `refinement` for the R2 checkpoint.
+  See [history notes](../skills/elsewego-new-chat/references/history.md)
+  for `refinement-web`, `reborn` and `blender-poc`. Never fall back to an archive
+  when the active project is missing.
 - The [local checker](../skills/elsewego-new-chat/scripts/check_context.py)
-  compares handoff records and saved artifacts or checks a route's exported
-  bytes against its local collection copy. A match does not establish owner
+  checks compressed and expanded island assets, compares historical records
+  or checks route exports against local copies. A match does not establish owner
   approval, visual quality or a live deployment.
 - Choose one scope. Use `--projects PATH` for relocated projects and supply
   `--plans PATH` for historical planning files outside an extracted backup.
@@ -1642,18 +1644,21 @@ Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup
 - Review [source and distribution terms](../skills/open-game-assets/references/sources.md)
   for the actual deliverable. Assess [art direction](../skills/open-game-assets/references/art-direction.md)
   and [measured effort](../skills/open-game-assets/references/comparison.md) separately.
+  For 3D scenes, check material channels, seams across camera angles and
+  runtime costs at the intended zoom levels.
   The skill contains guidance, not asset packs or automatic permission to use them.
 
 ### game-art-production
 
 - Skill file: [SKILL.md](../skills/game-art-production/SKILL.md)
 - Use when: Creating or repairing character poses, sprite atlases, skeletal
-  animation, tilesets or playable scenes across projects.
+  animation, tilesets or explorable 3D environments across projects.
 - [Art direction](../skills/game-art-production/references/prompts-and-art-direction.md)
   covers identity, action sequences, contact and scenery. The
   [integration guide](../skills/game-art-production/references/toolchain-and-integration.md)
   separates source-art defects from packing, timing, camera and collision issues.
-- Inspect motion in the target game at play speed. For asset-only work, verify
+- Inspect motion at play speed and orbit scenes through a full turn at the
+  supported zoom levels in the target game. For asset-only work, verify
   the package and preview at game scale without claiming a playable test.
   The archive alias is [global-game-art-production](../skills/global-game-art-production/SKILL.md).
 

@@ -77,6 +77,8 @@ ID out of the public helper. Preserve the archive's explicit `--plans PATH`
 requirement and matching skill instructions when syncing. An extracted
 `Skill-backup` can still use its adjacent plan. Keep the script's source mode
 and check it with `python3 -B skills/elsewego-new-chat/scripts/check_context.py --help`.
+Keep private release records and local QA details out of the history notes.
+Check that `thirdshore` targets Meridian and only `p-series` selects the old coast.
 
 Keep the public versions of `deepx-workspace-new-chat` and
 `life-strong-fitness-new-chat` free of local checkout paths, internal access

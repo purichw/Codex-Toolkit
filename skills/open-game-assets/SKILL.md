@@ -12,7 +12,7 @@ Start with the smallest part worth borrowing. Preserve what makes the world reco
 - For a shortlist or rights review, inspect the actual source pages and return decisions. Keep research and planning free of downloads of asset packs, scene edits, installations, purchases and uploads.
 - For an implementation request, inspect the actual renderer or export pipeline, the target camera and existing assets before adding anything. Keep a reversible path to the original. A skill invocation grants no new permissions.
 - For a time-saving or tooling question, use [the comparison method](references/comparison.md). Distinguish estimates, creator claims and measured results. Never infer an entire production workflow from a demo or infer quality from the presence of MCP.
-- For consistency across an orbitable scene or an illustrated map, consult [the project examples](references/art-direction.md). Recheck current decisions. Use the examples only where they fit.
+- For an orbitable scene or illustrated map, check the active project's art guide, asset manifest and importer before using [the worked examples](references/art-direction.md). Separate current inputs from historical studies. A past experiment does not establish the current camera, delivery budget or visual direction.
 
 ## Decide what to borrow
 

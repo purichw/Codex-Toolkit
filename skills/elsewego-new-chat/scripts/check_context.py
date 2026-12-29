@@ -1,12 +1,14 @@
 """Read a named ELSEWEGO handoff locally. Never execute a project or fetch a remote."""
 import argparse
 import csv
+import gzip
 import hashlib
 import io
 import json
 import re
 import stat
 import sys
+import zlib
 from collections import Counter
 from pathlib import Path
 
@@ -524,8 +526,119 @@ def check_section_evidence(record, refs, builds, world):
         raise ValueError("Check P4.1 survey revision and trace counts")
 
 
-def thirdshore_info(projects):
-    """Keep the current review and all historical phases independently inspectable."""
+# The coast and the island share a repository name. Never pick a sibling
+# from its remote URL or use an archive as a fallback for a missing checkout.
+ARCHIVES = {
+    "reborn": ("ThirdShore-Reborn", "README.md", "sky-island/review/HERON-RESULTS.md",
+               "sky-island/review/target-front.png", "sky-island/review/target-west.png"),
+    "refinement-web": ("ThirdShore-Refinement-Web", "AGENTS.md", "README.md",
+                       "planning/release-r4.th.md", "planning/recovery.th.md"),
+    "blender-poc": ("ThirdShore-Blender-POC", "README.th.md", "REALISM.th.md"),
+}
+
+
+def archive_info(projects, scope):
+    folder, *paths = ARCHIVES[scope]
+    root = projects / folder
+    return {"root": str(root), "guides": [str(regular(root, p)) for p in paths],
+            "scope": "Historical R&D paths only. Linked media may have been retired."}
+
+
+def verified_bytes(path, expected, packed):
+    """Read bounded chunks, never expand gzip files onto the owner's disk."""
+    length, checksum = expected["bytes"], expected["sha256"]
+    if type(length) is not int or length <= 0 or not re.fullmatch("[a-f0-9]{64}", str(checksum)):
+        raise ValueError(f"Invalid manifest entry for {path.name}")
+    h = hashlib.sha256()
+    try:
+        with (gzip.open(path, "rb") if packed else path.open("rb")) as stream:
+            remaining = length
+            while remaining:
+                block = stream.read(min(remaining, 256 * 1024))
+                if not block:
+                    return False
+                remaining -= len(block)
+                h.update(block)
+            return not stream.read(1) and h.hexdigest() == checksum
+    except (gzip.BadGzipFile, EOFError, zlib.error):
+        return False
+
+
+def meridian_info(projects):
+    """Check only the active island, even when old projects are still present."""
+    root = projects / "ThirdShore-Meridian"
+    result = {"role": "active-island", "name": "The Meridian", "root": str(root),
+              "project": str(root), "comparison": "INCOMPLETE",
+              "scope": "Local guides, package identity, delivery settings and input checksums only. "
+                       "Verify Git, build, visual review and production separately.",
+              "archive_scope": "p-series reads the retired coast and its historical ledgers."}
+    guides = ("AGENTS.md", "HANDOFF.md", "README.md", "planning/launch.th.md",
+              "source/ART.md", "source/SKY.md")
+    packed = {"shore.glb", "drift.rg.bin"}
+    names = packed | {"rill.json", "rock_face_disp_1k.jpg", "cliff_side_disp_1k.jpg",
+                      "cliff_side_diff_1k.jpg", "vesper.png", "aerial.png",
+                      "firmament.png", "afterglow.png"}
+    missing, different, expanded = [], [], []
+
+    def read_json(name):
+        data = json.loads(regular(root, name).read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError(f"Expected a JSON object at {name}")
+        return data
+
+    def locate(name, optional=False):
+        try:
+            return regular(root, name)
+        except FileNotFoundError:
+            if not optional:
+                missing.append(name)
+            return None
+
+    try:
+        if any(parent.is_symlink() for parent in (projects, *projects.parents)):
+            raise ValueError(f"Linked projects path requires review: {projects}")
+        package = read_json("package.json")
+        if package.get("name") != "third-shore-sky-island" or package.get("private") is not True:
+            return dict(result, comparison="DIVERGED", different=["package.json identity"])
+        result["guides"] = [str(p) for name in guides if (p := locate(name))]
+        for name in ("web/main.js", "web/index.html", "tools/assets.mjs", "tools/build.mjs",
+                     "tools/serve.mjs", "tools/live.mjs", "checks/site.mjs", "package-lock.json"):
+            locate(name)
+        config = read_json("vercel.json")
+        for field, expected in (("buildCommand", "npm run verify"), ("outputDirectory", "dist/site")):
+            if config.get(field) != expected:
+                different.append(f"vercel.json {field}")
+        manifest = read_json("source/heron.json")
+        assets = manifest.get("assets")
+        if not isinstance(assets, dict) or set(assets) != names:
+            return dict(result, comparison="DIVERGED", different=["source/heron.json asset names"])
+        matched = 0
+        for name in sorted(names):
+            path = "web/assets/" + name
+            source = locate(path + ".gz" if name in packed else path)
+            if source:
+                if verified_bytes(source, assets[name], name in packed):
+                    matched += 1
+                else:
+                    different.append(str(source.relative_to(root)))
+            if name in packed and (raw := locate(path, optional=True)):
+                expanded.append(name)
+                if not verified_bytes(raw, assets[name], False):
+                    different.append(path)
+        still = locate("web/fallback.png")
+        if still and digest(still) != manifest["fallback"]:
+            different.append("web/fallback.png")
+        master = locate("source/shore.blend", optional=True)
+        result.update(assets_matching=matched, expanded_present=expanded,
+                      master_sha256=digest(master) if master else None)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        missing.append(str(exc))
+    return dict(result, different=different, missing_or_unreadable=missing,
+                comparison="DIVERGED" if different else "INCOMPLETE" if missing else "MATCH")
+
+
+def p_series_info(projects):
+    """Inspect historical coast records only when selected explicitly."""
     root = projects / "ThirdShore"
 
     def read(rel):
@@ -711,26 +824,37 @@ def planning_info(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scope", choices=("thirdshore", "refinement", "plan", "collection", *ROUTES))
+    parser.add_argument("scope", choices=("thirdshore", "meridian", "p-series", "refinement",
+                                          *ARCHIVES, "plan", "collection", *ROUTES),
+                        help="thirdshore and meridian select the active island. p-series selects the old coast.")
     parser.add_argument("--plans", type=Path, default=PLANS, help="Known Third-Shore-Planning root")
     parser.add_argument("--projects", type=Path, default=HOME / "Projects", help="Known parent of the projects")
     opts = parser.parse_args()
     if opts.scope == "plan" and opts.plans is None:
         parser.error("plan requires --plans PATH to the Third-Shore-Planning folder")
     try:
-        if opts.scope == "thirdshore":
-            output = thirdshore_info(opts.projects)
+        if opts.scope in ("thirdshore", "meridian"):
+            output = meridian_info(opts.projects)
+        elif opts.scope == "p-series":
+            output = p_series_info(opts.projects)
+            output["root"] = output["project"]
+            output["scope"] = "Historical P-series only. Missing retired QA is not a Meridian failure."
+        elif opts.scope in ARCHIVES:
+            output = archive_info(opts.projects, opts.scope)
         elif opts.scope == "refinement":
             output = refinement_info(opts.projects)
+            output["scope"] = "Historical R2 checkpoint only. Read R4 records separately for later findings."
         elif opts.scope == "plan":
             output = planning_info(opts.plans)
         elif opts.scope == "collection":
             output = collection_info(opts.projects)
         else:
             output = route_info(opts.projects, opts.scope)
+        if opts.scope in ("p-series", "refinement", *ARCHIVES):
+            output = {"role": "historical-research", "archive": opts.scope, **output}
         print(json.dumps(output, ensure_ascii=False, indent=2))
         checks = {output.get("comparison")}
-        if opts.scope == "thirdshore":
+        if opts.scope == "p-series":
             checks.update(output[k]["comparison"] for k in ("current", "p4", "p3", "p2", "p1"))
         return 1 if "DIVERGED" in checks else 2 if "INCOMPLETE" in checks else 0
     except (OSError, ValueError, KeyError, TypeError, csv.Error) as fault:

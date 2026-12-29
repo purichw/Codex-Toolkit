@@ -1,3 +1,4 @@
 interface:
   display_name: "Game Art Production"
-  short_description: "Create game characters, animation, and levels"
+  short_description: "สร้างตัวละคร แอนิเมชัน ด่าน และฉาก 3D ที่สำรวจได้"
+  default_prompt: "ใช้ $game-art-production วางแนวทางงานภาพตามกล้องและการควบคุมจริง แล้วตรวจจุดที่ยากที่สุดของฉากหรือตัวละครเทียบกับภาพอ้างอิง"

@@ -1,6 +1,6 @@
 # Preserve identity while reusing material
 
-Use these as worked examples. Latest project instructions and the actual camera take precedence. None of these candidates has passed a new scene test.
+Use these as worked examples. Follow the current project's handoff and inspect the running camera. Keep shipped inputs, untested candidates and historical studies separate.
 
 ## Example: floating island
 
@@ -8,7 +8,9 @@ Use these as worked examples. Latest project instructions and the actual camera 
 
 **Cheapest discriminating trial** — choose one secondary face beside the waterfall that can be seen at the closest allowed zoom. If the silhouette collapses with plain shading, fix the planes, undercuts, light or contact. If it reads well but looks uniformly plastic, try a single band of scanned roughness. Preserve the authored mineral tint, geometry, splash mask and light. Compare at the opening distance before committing a map. Skip detail that disappears in every supported view.
 
-**Orbit checks**: inspect the opening, back, underside and edge-on views. Keep lighting in world space. Check foreground contact and mist against different backgrounds. Return to the opening with time frozen, then run time with the camera fixed to distinguish parallax from animation. Test portrait framing separately.
+**Orbit checks**: inspect the opening, back, underside and edge-on views. Cross the wraparound in both directions and drag immediately after zooming to the closest point. Keep lighting in world space. Check foreground contact, reflections and mist against different backgrounds. Return to the opening with time frozen, then run time with the camera fixed to distinguish parallax from animation. Inspect the weakest view and portrait framing separately.
+
+**Material and export checks**: trace each shipped texture to the shader that reads it. A height map and linear luminance can occupy different channels in one texture. Preserve the packing, credits and original inputs. Verify that the exporter provides the attributes the shader needs, such as UVs or vertex colours. A separate build output directory may not isolate the editable master or expanded mesh. Work on an authorized copy, verify all output paths and compare the result in the actual renderer.
 
 ## Candidates from the earlier review
 

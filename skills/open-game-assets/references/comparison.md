@@ -28,6 +28,12 @@ For one rock surface keep shape, material channels, wetness, shader, texture res
 - For positive Δ, the first count covering setup is ceil(S / Δ). The first strictly positive saving occurs at floor(S / Δ) + 1.
 - Example with invented numbers, 90 minutes spent on setup and 15 saved per accepted item cost 15 extra minutes at five, break even at six, and save 15 minutes at seven. If 90 is only a budget, five items save time when actual setup is under 75 minutes. Do not use earlier 30–50% projections as measured savings.
 
+## Comparing an orbitable scene
+
+Start from the current verified build, not an earlier study. Hold camera path, aim and lighting constant through still and moving views. Record both viewport and drawing buffer size. Separate quality modes so a resolution change is not credited to an asset. Measure frame times over the same motion instead of relying on a single FPS reading.
+
+Read the current build budget and identify what it excludes. Compare transfer bytes, expanded asset size and runtime memory separately. Check the weakest view and recovery from a failed load. A successful build or a shipped asset does not prove visual acceptance or time saved.
+
 ## Setting trial criteria
 
 Use project-approved limits. Set the following criteria before running a comparison.
