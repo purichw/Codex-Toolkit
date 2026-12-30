@@ -32,6 +32,9 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 - [Global Codex instructions](global/AGENTS.md): a backup of `~/.codex/AGENTS.md`.
   Review machine-specific paths before reuse. The [repository instructions](AGENTS.md)
   are separate and apply to work on this toolkit.
+- [Third Shore: The Meridian](projects/ThirdShore-Meridian/AGENTS.md): project
+  instructions for matching Blender Cycles renders to references and checking
+  the Three.js viewer. Private deployment targets are omitted.
 - [Codex context](docs/CODEX_CONTEXT.md): future-agent orientation, source of
   truth, and safe update workflow.
 - [Skill catalog](docs/SKILL_CATALOG.md): fuller descriptions and usage context
