@@ -43,6 +43,8 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
   and their `global-*` aliases.
 - [Installation and usage](docs/INSTALLATION.md): how to install skills locally
   and use the toolkit from another machine.
+- [Plugins and MCP](docs/PLUGINS_AND_MCP.md): install Superpowers and Codex
+  Security, connect Valyu and verify each integration in a new session.
 - [Maintenance guide](docs/MAINTENANCE.md): how to refresh, add, review, and
   publish changes to this repository.
 - [Docs index](docs/README.md): quick map of the documentation set.

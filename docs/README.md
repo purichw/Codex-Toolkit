@@ -12,6 +12,8 @@ This directory documents how to use and maintain the Codex Toolkit repository.
   their `global-*` aliases.
 - [Installation and usage](INSTALLATION.md): how to install one skill, install
   all skills, or use symlinks during active development.
+- [Plugins and MCP](PLUGINS_AND_MCP.md): restore Superpowers, Codex Security
+  and Valyu separately from the archived skills and test each one.
 - [Maintenance guide](MAINTENANCE.md): how to sync local skills into this repo,
   add a new skill, review privacy risk, and verify docs before pushing.
 - [Reference parity migration](REFERENCE_PARITY_MIGRATION.md): generic image,
@@ -32,6 +34,7 @@ This directory documents how to use and maintain the Codex Toolkit repository.
 │   ├── INSTALLATION.md
 │   ├── MAINTENANCE.md
 │   ├── MOCKUP_TO_PRODUCT_TH.md
+│   ├── PLUGINS_AND_MCP.md
 │   ├── README.md
 │   ├── REFERENCE_PARITY_MIGRATION.md
 │   ├── SKILL_CATALOG.md

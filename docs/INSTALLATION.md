@@ -7,6 +7,10 @@ runtime location for personal skills is:
 ~/.codex/skills
 ```
 
+For Superpowers, Codex Security and Valyu, follow the separate
+[plugin and MCP setup guide](PLUGINS_AND_MCP.md). The copy and symlink
+commands below only cover the archived skills.
+
 ## Install One Skill
 
 From the repository root:
