@@ -1,0 +1,66 @@
+{
+  "Hero.png": {
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "b61883ad81be157468bd16748ed515a4fa88be6bbab223c2bab3c97ee9ae540d",
+    "role": "artwork"
+  },
+  "B-Experiment.png": {
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "507a7c192ac1623e1ec65cd4c886dfa2155c777ff4b1210fb89b2ef70ca71c26",
+    "role": "artwork"
+  },
+  "Sheet-V1-grid0.jpg": {
+    "size": [
+      1227,
+      742
+    ],
+    "sha256": "f5a6173348a63b62787f830f41cab46fa18cc659913827e88824162e1252b8f9",
+    "role": "development"
+  },
+  "Sheet-V7-grid0.jpg": {
+    "size": [
+      1296,
+      784
+    ],
+    "sha256": "a39b9d66f785106b7b0d3f67e47132990358a9e85990bcbbaf821d6afd1809f0",
+    "role": "development"
+  },
+  "Act-V11-665.png": {
+    "size": [
+      1536,
+      864
+    ],
+    "sha256": "026a75079d2670b6f952bc86be2cefe3b0afdc7f6540fba41a953ffb4b2332d3",
+    "role": "development"
+  },
+  "Act-V11-763.png": {
+    "size": [
+      1536,
+      864
+    ],
+    "sha256": "9dedc80de61dfae43249bd9a40113fbeb0750cea36e8435e82259a6c5181aa6e",
+    "role": "development"
+  },
+  "Act-V11-824.png": {
+    "size": [
+      1536,
+      864
+    ],
+    "sha256": "9cb33cfc5e1d5b29035167dddf74e9d81d2b7a72a58e4e0b4e08373c82279ba3",
+    "role": "development"
+  },
+  "Act-V11-1438.png": {
+    "size": [
+      1536,
+      864
+    ],
+    "sha256": "b39fcdaa374decd0c65ee9e4c1c2e849066b145038d8a19dccde3941752626f1",
+    "role": "development"
+  }
+}

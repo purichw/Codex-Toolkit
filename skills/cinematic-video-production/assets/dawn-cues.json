@@ -1,0 +1,23 @@
+{
+  "fps": 30,
+  "frames": 150,
+  "seed": 442,
+  "trim_db": 8,
+  "events": [
+    {"name":"Night air", "kind":"air", "frame":0, "length":150, "db":-33, "pan":-0.1},
+    {"name":"Wind the mainspring", "kind":"drive", "frame":6, "length":41, "db":-24, "pan":0.06},
+    {"name":"Pawl", "kind":"catch", "frame":15.7, "length":3.4, "db":-24, "pan":-0.12},
+    {"name":"Release", "kind":"catch", "frame":25.9, "length":5, "db":-12, "pan":0.06},
+    {"name":"First ripple", "kind":"water", "frame":26.3, "length":38, "db":-21, "pan":0.15},
+    {"name":"Leaf on left", "kind":"fold", "frame":28, "length":19, "db":-26, "pan":-0.51},
+    {"name":"Leaf on right", "kind":"fold", "frame":33.6, "length":21, "db":-26.4, "pan":0.49},
+    {"name":"Inner shell", "kind":"fold", "frame":45, "length":22, "db":-25, "pan":-0.13},
+    {"name":"Joint stop", "kind":"catch", "frame":54.4, "length":4.6, "db":-18, "pan":-0.3},
+    {"name":"Core drive", "kind":"drive", "frame":62, "length":40, "db":-22, "pan":0.15},
+    {"name":"Second ripple", "kind":"water", "frame":66, "length":45, "db":-22.4, "pan":-0.16},
+    {"name":"Warm convection", "kind":"air", "frame":68, "length":79, "db":-26, "pan":0.11},
+    {"name":"Lift stop", "kind":"catch", "frame":101.8, "length":6, "db":-26, "pan":0.09},
+    {"name":"Rebound", "kind":"catch", "frame":104.3, "length":4, "db":-27, "pan":0.19},
+    {"name":"Quiet settling", "kind":"water", "frame":102, "length":45, "db":-29, "pan":-0.21}
+  ]
+}

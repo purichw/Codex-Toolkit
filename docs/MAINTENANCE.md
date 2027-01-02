@@ -53,7 +53,7 @@ The owner also approved a live user-level installation at
 backup, compare both copies and sync reviewed live updates into the repo; do not
 overwrite live work or reinstall it. Do not copy the external evaluation kit/tests,
 duplicate this skill under `skills/`, or replace the web skill. The archive
-verifier count is 183; check this additional installation with its own validator:
+verifier count is 185; check this additional installation with its own validator:
 
 ```sh
 python3 .agents/skills/ui-ux-expert-mobile-native/scripts/validate_package.py
@@ -114,12 +114,26 @@ False positives are normal. Read the matches before deciding.
 For most changes, run the toolkit verifier:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 183
+python3 scripts/verify_skills.py --expected-count 185
 ```
 
 It checks skill frontmatter, folder/name consistency, local Markdown links,
 helper script syntax, accidental bundled/system paths, and high-confidence secret
 patterns.
+
+For `cinematic-video-production`, keep the bundled film chapters, character
+stills, sample clips, editable sources and manifests together. The owner
+approved publication of this set, not unrelated footage or local research
+logs. Run this check from the repository root with Python 3 and `ffprobe`
+on PATH after copying the package:
+
+```sh
+python3 -B skills/cinematic-video-production/scripts/benchmark.py check --decode
+```
+
+This checks media hashes, chapter continuity and stream properties. It does
+not establish artistic quality, approval of development images or rights to
+reuse them in a different production.
 
 Markdown link checks exclude root `exports/`, which contains local evidence and
 recovery copies, but still cover maintained docs, both skill roots and nested

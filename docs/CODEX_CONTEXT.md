@@ -13,13 +13,13 @@ user's intent.
   the reviewed skills and project context to the public repository. This archive
   pass did not change visibility. Continue reviewing future diffs for sensitive data.
 - Purpose: archive and document the user's personal Codex skills
-- Current skill count: 183 `SKILL.md` files under `skills/`
-- Breakdown: 111 personal skill folders (including compatibility routers),
-  70 `global-*` alias skills for reusable non-project-specific workflows, and
+- Current skill count: 185 `SKILL.md` files under `skills/`
+- Breakdown: 112 personal skill folders (including compatibility routers),
+  71 `global-*` alias skills for reusable non-project-specific workflows, and
   2 standalone global design-spec skills.
 - Separate repo-scoped installation: one skill,
-  `ui-ux-expert-mobile-native`, under `.agents/skills/` (184 skill entrypoints
-  across both maintained roots). It is not part of the 183-folder archive count.
+  `ui-ux-expert-mobile-native`, under `.agents/skills/` (186 skill entrypoints
+  across both maintained roots). It is not part of the 185-folder archive count.
 
 The first import copied personal skills from:
 
@@ -114,6 +114,7 @@ Expected current skill folders:
 - `ai-video-creator`
 - `art-direction-imagery`
 - `brd-frd-test-cases`
+- `cinematic-video-production`
 - `claude-design-md-request`
 - `claude-design-reference-bundle`
 - `claude-to-a-tee`
@@ -310,7 +311,7 @@ updates, enough verification is usually:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 183
+python3 scripts/verify_skills.py --expected-count 185
 ```
 
 For skill script changes, run the script's smoke-test or help path when one

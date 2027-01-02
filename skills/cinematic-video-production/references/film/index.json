@@ -1,0 +1,177 @@
+{
+  "title": "Before It Falls / Classroom",
+  "source_video": "9cf87baacdbdd98d08c2cbb992706ac12a167d64080f6ea7278146d48598f804",
+  "fps": 30,
+  "frames": 3000,
+  "chapters": {
+    "arrival": [
+      0,
+      570
+    ],
+    "city": [
+      570,
+      990
+    ],
+    "service": [
+      990,
+      1365
+    ],
+    "response": [
+      1365,
+      1740
+    ],
+    "passage": [
+      1740,
+      2535
+    ],
+    "return": [
+      2535,
+      3000
+    ]
+  },
+  "studies": {
+    "door": {
+      "clip": "arrival",
+      "frame": 235,
+      "sheet": "overview",
+      "frames": [
+        18,
+        133,
+        235,
+        395,
+        549
+      ],
+      "question": "Track one visual through a change of scale."
+    },
+    "impact": {
+      "clip": "city",
+      "frame": 650,
+      "sheet": "momentum",
+      "frames": [
+        599,
+        600,
+        650,
+        666,
+        700
+      ],
+      "question": "Where does the force enter the medium? What keeps moving?"
+    },
+    "traffic": {
+      "clip": "city",
+      "frame": 829,
+      "sheet": "momentum",
+      "frames": [
+        773,
+        790,
+        829,
+        885,
+        943,
+        965
+      ],
+      "question": "Keep a grounded vehicle, a pour and the camera on different clocks."
+    },
+    "state": {
+      "clip": "service",
+      "frame": 1120,
+      "sheet": "interaction",
+      "frames": [
+        1030,
+        1100,
+        1151,
+        1322
+      ],
+      "question": "Identify the decision, the physical result and the changed quantity."
+    },
+    "choice": {
+      "clip": "response",
+      "frame": 1506,
+      "sheet": "interaction",
+      "frames": [
+        1468,
+        1506,
+        1537,
+        1565,
+        1600,
+        1698
+      ],
+      "question": "Let the viewer read, confirm, then look away."
+    },
+    "threshold": {
+      "clip": "passage",
+      "frame": 1740,
+      "sheet": "interaction",
+      "frames": [
+        1739,
+        1740
+      ],
+      "question": "Match position and silhouette across the cut, even as depth changes."
+    },
+    "scale": {
+      "clip": "passage",
+      "frame": 2030,
+      "sheet": "depth",
+      "frames": [
+        1950,
+        1990,
+        2030,
+        2070,
+        2110
+      ],
+      "question": "Test distance, opposing motion and body-to-tail phase."
+    },
+    "surface": {
+      "clip": "passage",
+      "frame": 2252,
+      "sheet": "depth",
+      "frames": [
+        2178,
+        2208,
+        2252,
+        2277,
+        2350,
+        2500
+      ],
+      "question": "Find both habitats in the same water."
+    },
+    "loop": {
+      "clip": "return",
+      "frame": 2750,
+      "sheet": "closing",
+      "frames": [
+        2618,
+        2668,
+        2705,
+        2750,
+        2780,
+        2820,
+        2860,
+        2999,
+        0
+      ],
+      "question": "Check the last and first frames together."
+    }
+  },
+  "sha256": {
+    "F0018.png": "37f2bdda4224f56efe5a425c57bd46a2c201d1104c6ac0a3db9614264f4f97d6",
+    "F0235.png": "c1b87afc931885a2a11a7df72a4fa121d52422640333028bdca5751816334c14",
+    "F0549.png": "b48d2453e9cb55dcb489b7372c6821a8cd46efafe7488428adcd8f12f7e3326b",
+    "F0666.png": "b415569c4e84b591c69f8a0776190c01fe6b46cd3cf78684af0ec370e5243958",
+    "F0790.png": "2b9a4f4b8020820ac366f5fb4167a219a910692795e68c26ef33bae1610286f8",
+    "F0829.png": "d8ee094f1089b041711a936d973a4d353737a4491364574a2cb5cc203d6a5651",
+    "F1506.png": "5ae6f999b1957287e407e50dee8dcb252063bd28f7e2a83684cffaa229383ae8",
+    "F2030.png": "199261db13623d4664d594334b36fe3188170e922e91930b3ae6c59b66311d52",
+    "F2500.png": "d6c1196ce46342acf5d8d713c6a4d085b4de08ba0c7562395924c12f7ffa94e7",
+    "arrival.mp4": "a08c3a1e77ae0e1b8cb6f30583e89bc0f57caa71d0b7e2718256a39b94a380bc",
+    "city.mp4": "7d5dff43e786c3174f4444de61e19db5ce4b8715d166620146db78dc0e3c9952",
+    "closing.jpg": "e82f1bfc9a176a4815addc9cebdb9fb264e7b161b46656a0f11daad42216d4da",
+    "depth.jpg": "6a0cfce8bc4ba57f44ebc7f2c325bd4e16f3d385aa5e1c075d08a8a1d869c76d",
+    "edit.jpg": "4b839ddbd4f8735f6c9c5362b4a1ff9573f0918445dca284acf3d602eeadb026",
+    "interaction.jpg": "ebdb8979a0e55faef941552f0aae19e316de138b299b85c498ee13cf85e866ef",
+    "momentum.jpg": "bed0e78dbfabb428d042ef3f41701102dd4a5c717e9ce6113050777600179b17",
+    "overview.jpg": "51bfe10d877d70d6c19d3c12c82b7bea07aab53328049785b2f2700aabb3ed27",
+    "passage.mp4": "fb3a07172012148288ea1f4c3afdd27dfabc4499189e3ef9921a089669b42ea5",
+    "response.mp4": "38e70d6e59be396479571a4dfbe01f88891a3ac82ca0c4ac6838c5851304251a",
+    "return.mp4": "4476ec7d5820ccbfd6ebde694b26a80a5aa645d6c6c3096f02197695adead43e",
+    "service.mp4": "366ac55f5ad3dca0d59887f40811f32640a5df96b426e4ab7fda486a7380f552"
+  }
+}

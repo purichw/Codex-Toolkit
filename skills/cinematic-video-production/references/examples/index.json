@@ -1,0 +1,38 @@
+{
+  "first-light.mp4": {
+    "size": [
+      640,
+      360
+    ],
+    "frames": 150,
+    "audio": true,
+    "sha256": "6ce0c0e18d9fac322f9b79762ec38c1099d6405ced67139c9793e1701d5071a1"
+  },
+  "underwater.mp4": {
+    "size": [
+      960,
+      540
+    ],
+    "frames": 48,
+    "audio": false,
+    "sha256": "3cb20ab526faa96179bd5627be2e6444fdd5e82c7a3da885e706ab7300437d3c"
+  },
+  "ripple-pair.mp4": {
+    "size": [
+      640,
+      180
+    ],
+    "frames": 20,
+    "audio": false,
+    "sha256": "1fdc0e03ce8aae43c1ccd21d345a73aa5228dd2eb94f47aac69a26caa2bc0962"
+  },
+  "still-air.mp4": {
+    "size": [
+      512,
+      288
+    ],
+    "frames": 150,
+    "audio": false,
+    "sha256": "650caf9c402d20304d65a7cac933c812a24d910b27247b949ad555fe22aeaf5b"
+  }
+}

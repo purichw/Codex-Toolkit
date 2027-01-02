@@ -67,6 +67,7 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 | [`life-strong-fitness-new-chat`](skills/life-strong-fitness-new-chat/SKILL.md) | Separates LIFE STRONG Admin and storefront work from the original KK Fitness store. | Resuming checkout, navigation or shared UI work without changing the wrong storefront. |
 | [`open-game-assets`](skills/open-game-assets/SKILL.md) | Evaluates third-party art for games and interactive 3D scenes. | Comparing character bases, facial rigs or scenery with custom art by rights, visual fit and runtime cost. |
 | [`stop-slop`](skills/stop-slop/SKILL.md) | Edits prose for directness and specificity. | Removing filler and repetitive writing patterns from a draft. |
+| [`cinematic-video-production`](skills/cinematic-video-production/SKILL.md) | Plans, produces and reviews films, animation and mixed footage. | Testing a difficult shot, preserving character likeness in motion or checking an edit against reference footage. |
 | [`game-art-production`](skills/game-art-production/SKILL.md) | Creates and integrates character art, animation and explorable worlds. | Checking character turnarounds, likeness in motion and 3D scenery across camera angles and zoom levels. |
 | [`elsewego-new-chat`](skills/elsewego-new-chat/SKILL.md) | Separates the active ThirdShore-Meridian island from historical builds and the ELSEWEGO collection. | Checking current island assets, researching earlier builds or tracing Sailom and Lucerne exports. |
 | [`lopburi-art-and-soul-new-chat`](skills/lopburi-art-and-soul-new-chat/SKILL.md) | Maps Lopburi Art & Soul's Art Toy, Realistic, First Light and Narai Palace experiences. | Resuming map, traffic, save or stamp-collection work and checking release evidence for the correct edition. |
@@ -194,5 +195,5 @@ selectively and preserve the archive's global layer.
 Verify the archive with:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 183
+python3 scripts/verify_skills.py --expected-count 185
 ```

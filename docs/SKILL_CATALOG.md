@@ -1653,6 +1653,24 @@ Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup
   runtime costs at the intended zoom levels.
   The skill contains guidance, not asset packs or automatic permission to use them.
 
+### cinematic-video-production
+
+- Skill file: [SKILL.md](../skills/cinematic-video-production/SKILL.md)
+- Use when: Planning or directing a film, testing a difficult shot, revising
+  a specific sequence or checking the final cut. Start with the intended
+  viewer response and the approved artwork.
+- Compare [production methods](../skills/cinematic-video-production/references/capability.md)
+  before scaling up. Check [character continuity](../skills/cinematic-video-production/references/characters.md)
+  and review [motion at normal speed](../skills/cinematic-video-production/references/self-review.md).
+- The [benchmark guide](../skills/cinematic-video-production/references/benchmark.md)
+  maps six chapters of *Before It Falls* to 3,000 frames at 30 fps. The
+  [Observatory studies](../skills/cinematic-video-production/references/observatory/)
+  distinguish artwork from development stills. Use these materials for
+  comparison, not as approved assets for other projects.
+- Install the entire folder, including `assets/`, `references/` and `scripts/`.
+  The [global alias](../skills/global-cinematic-video-production/SKILL.md)
+  requires the canonical skill. See [verification](MAINTENANCE.md#verification-before-push).
+
 ### game-art-production
 
 - Skill file: [SKILL.md](../skills/game-art-production/SKILL.md)

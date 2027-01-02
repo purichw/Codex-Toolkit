@@ -1,0 +1,90 @@
+{
+  "basin.jpg": {
+    "sha256": "ce3bc38134fcb2dd187d7f2d0c9277bc0902387fc3a2e2ee41e7861735940b27",
+    "size": [
+      1296,
+      1084
+    ],
+    "frames": 1
+  },
+  "glass.jpg": {
+    "sha256": "0277e6ef3d671151bafe9ff7e521edba9965473e634c92d791ed8b76cc0da293",
+    "size": [
+      896,
+      1236
+    ],
+    "frames": 1
+  },
+  "locked.mp4": {
+    "sha256": "86d7cb7cc197d1d02b8d1161fd0edc262769c55036c788cb2fa00f4d65cec6b7",
+    "size": [
+      1200,
+      500
+    ],
+    "frames": 70
+  },
+  "motion.mp4": {
+    "sha256": "fedab97b511a01dbdf8392a17c6318f6d1866955aefa1844599d862af47def1e",
+    "size": [
+      1200,
+      1004
+    ],
+    "frames": 300
+  },
+  "passes.jpg": {
+    "sha256": "b3cd26cadea4434c254c6dfe97a69cbeb03de632e4321694dd0dcf1b70eb7856",
+    "size": [
+      960,
+      1208
+    ],
+    "frames": 1
+  },
+  "village.jpg": {
+    "sha256": "885861430912f14c129d796ec85f562ad41400387b7ee455e1f43819ad0ba50a",
+    "size": [
+      768,
+      884
+    ],
+    "frames": 1
+  },
+  "workshop-pair.jpg": {
+    "sha256": "14be80ebff70def643a88953ef4c5a2fb3729d225e7e3fe3d15a240962bb35d4",
+    "size": [
+      772,
+      436
+    ],
+    "frames": 1
+  },
+  "workshop.mp4": {
+    "sha256": "8e559f44325af7ed274d9ecb90fa0f9808b5bf4a4e48cd4500841d8c2cb60091",
+    "size": [
+      896,
+      504
+    ],
+    "frames": 60
+  },
+  "wet-contact.jpg": {
+    "sha256": "a5ba61f41edef828f683849496278795e141915e87247eeefddf4f708396a69e",
+    "size": [
+      886,
+      748
+    ],
+    "frames": 1
+  },
+  "alpine.mp4": {
+    "sha256": "f5052d1d31df2788c198cb7c5a1f3d21ae17666fc7fb09c7c0ff3f23b82ccfa2",
+    "size": [
+      768,
+      868
+    ],
+    "frames": 60
+  },
+  "alpine.jpg": {
+    "sha256": "6d3da41bcc092085ebf680fb60ad2ccfe550cda205050251353047c37ce76901",
+    "size": [
+      768,
+      868
+    ],
+    "frames": 1
+  }
+}

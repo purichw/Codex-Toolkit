@@ -131,7 +131,7 @@ For most changes, run:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 183
+python3 scripts/verify_skills.py --expected-count 185
 ```
 
 The verifier checks skill frontmatter, folder/name consistency, Markdown links,

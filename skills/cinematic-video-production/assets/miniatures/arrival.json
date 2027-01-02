@@ -1,0 +1,196 @@
+{
+ "assets": [
+  {
+   "asset": "kinetic_bronze_facade",
+   "units": "scene",
+   "axis": "Z_UP",
+   "front": "-Y",
+   "panel": {
+    "center": [
+     -0.07,
+     -0.312,
+     0.282
+    ],
+    "size": [
+     0.248,
+     0.006,
+     0.247
+    ]
+   },
+   "warm_glass": {
+    "center": [
+     -0.07,
+     -0.316,
+     0.37
+    ],
+    "size": [
+     0.235,
+     0.002,
+     0.058
+    ]
+   },
+   "fins": {
+    "count": 13,
+    "first_center": [
+     -0.184,
+     -0.33,
+     0.37
+    ],
+    "pitch_x": 0.019,
+    "size": [
+     0.0185,
+     0.002,
+     0.067
+    ],
+    "pivot": "center_Z",
+    "trigger_index": 4,
+    "start_frame": 36,
+    "delay_per_fin": 1.35,
+    "duration": 12,
+    "max_angle_rad": 1.325
+   }
+  },
+  {
+   "asset": "metered_coffee_dispenser",
+   "head": {
+    "center": [
+     -0.02,
+     -0.337,
+     0.325
+    ],
+    "size": [
+     0.052,
+     0.049,
+     0.021
+    ]
+   },
+   "valve": {
+    "axis": [
+     -0.02,
+     -0.342
+    ],
+    "outlet_z": 0.306,
+    "travel_z": 0.004,
+    "open": [
+     50,
+     53
+    ],
+    "close": [
+     67,
+     70
+    ]
+   },
+   "jet": {
+    "segments": 6,
+    "start_frame": 53,
+    "duration_frames": 14,
+    "initial_speed": 0.95,
+    "gravity": 9.81,
+    "cup_inside_radius": 0.022,
+    "cup_floor_z": 0.181,
+    "final_fill_height": 0.045
+   }
+  },
+  {
+   "asset": "ceramic_receiver",
+   "segments": 40,
+   "profile": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.024,
+     0.004
+    ],
+    [
+     0.026,
+     0.059
+    ],
+    [
+     0.025,
+     0.061
+    ],
+    [
+     0.022,
+     0.061
+    ],
+    [
+     0.022,
+     0.006
+    ]
+   ],
+   "start": [
+    -0.02,
+    -0.342,
+    0.175
+   ],
+   "end": [
+    -0.102229,
+    -0.342,
+    0.175
+   ],
+   "slide_frames": [
+    70,
+    83
+   ],
+   "rail": {
+    "center": [
+     -0.066,
+     -0.336,
+     0.164
+    ],
+    "size": [
+     0.173,
+     0.043,
+     0.009
+    ]
+   },
+   "sled_profile": [
+    [
+     0.027,
+     0
+    ],
+    [
+     0.0295,
+     0.002
+    ],
+    [
+     0.0295,
+     0.0065
+    ]
+   ]
+  },
+  {
+   "asset": "bronze_rim_inlay",
+   "count": 25,
+   "index": [
+    -12,
+    12
+   ],
+   "radius": 1.043,
+   "z": 0.0504,
+   "angle_center": -0.055959,
+   "angle_step": 0.027,
+   "tile_size": [
+    0.024,
+    0.009,
+    0.0011
+   ],
+   "glint_size": [
+    0.021,
+    0.007,
+    0.0006
+   ],
+   "glint_sigma": 0.032,
+   "activation": [
+    52,
+    58
+   ],
+   "fade": [
+    96,
+    104
+   ]
+  }
+ ]
+}

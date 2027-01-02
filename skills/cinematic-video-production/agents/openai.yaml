@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cinematic Video Production"
+  short_description: "กำกับ ผลิต ตัดต่อวิดีโอ พร้อมค้นคว้าและทดสอบช็อตยาก"
+  default_prompt: "ใช้ $cinematic-video-production ทำงานตามบรีฟ ใช้บทเรียนเดิม ค้นคว้าและทดสอบจุดที่ยังไม่รู้ตามขอบเขต เก็บผลที่ใช้ซ้ำได้"
