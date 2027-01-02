@@ -1,8 +1,33 @@
 # Korat Tan Phai Continuation Context
 
-Resolve every repo-relative path below against the current authorized worktree.
-The usual root is `/Users/point/korattanphai`; do not silently switch from an
-isolated worktree. This is routing guidance, not a frozen release inventory.
+## Find the application and verify status
+
+Use the verified owner repository for GitHub state. An older `origin`
+may still name a previous owner.
+Compare repository IDs after redirects. Leave remotes and accounts alone
+unless the user requests a change.
+
+1. Run `git worktree list`, then check status, branch, HEAD and recent commits
+   in the relevant checkout. The usual root `~/korattanphai` and worktrees
+   under `.tools/` may hold different branches. Match live GitHub refs
+   before relying on either.
+   Keep the user's selected worktree. Never silently switch, reset or pull.
+2. For current status, distinguish the application branch from the default
+   branch and the last push. Inspect the checkout ref in a candidate workflow
+   on a smoke-test branch. Compare the application commit with local HEAD
+   and read its `docs/HANDOFF.md`. A local receipt can be absent from GitHub.
+3. For CI, check the latest exact-SHA Quality Gate attempt and required jobs.
+   For each smoke run, verify the checkout and URL in the log. A skipped
+   Preview run gives no production result. A manual run can target either host.
+4. For deployed status, inspect the Vercel project and production alias.
+   Compare the deployment URL and entry script with the verified candidate,
+   then read the public backend markers. If deployment metadata omits the SHA,
+   explain how the candidate was matched. Date authenticated smoke, public
+   checks and device evidence separately. Report missing evidence explicitly.
+
+Status checks do not authorize mutation. Before an authorized write, verify
+the active account and target separately for GitHub, Vercel and Supabase as
+applicable. Check Git author identity separately from GitHub authentication.
 
 ## Read By Task
 
@@ -108,6 +133,19 @@ itself until finer data exists. Tambon pages do not mount aggregate bar charts.
 Map touch preserves horizontal one-finger pan, vertical-first page scroll and
 pinch. Keep clipping/preview stacking, label readability and centered controls.
 
+- The Visitor toolbar uses `WorkspaceSearchTrigger`. The map tools open the
+  same `WorkspaceSearch` dialog using `WorkspaceSearchContext`.
+  In-scope results focus the map. Clearing the initial area filter restores
+  province-wide search. Preserve `mapLabels.ts` measurements and the local
+  map's SVG scaling when adjusting Thai text or polygon placement.
+- Use `forecastHorizonLabel` for lead-time copy such as `ล่วงหน้า 1 เดือน`.
+  The forecast headers omit the redundant archive badge. Keep target and
+  origin visible and preserve forecast provenance. This does not change URL,
+  saved filter or workbook keys.
+- Excel covers all six horizons for the chosen scope. The preview counts
+  one tambon per target month and separates forecasts, out-of-scope cells
+  and missing values. Map horizon and risk filters do not truncate the report.
+
 The web palette uses Navy / Powder / Amber with visible gold rice and authentic
 logo; it does not authorize layout changes. Google Sans remains shared identity.
 Keep semantic risk colors separate from decorative accents.
@@ -171,11 +209,14 @@ push, deploy, migrate or mutate production based on an earlier task's approval.
 ## Copy-Ready Continuation Prompt
 
 ```text
-Work in the existing Korat Tan Phai / โคราชทันภัย project, keeping the current
-authorized checkout/worktree (usual root /Users/point/korattanphai).
-Use $korat-tan-phai-new-chat, check Git status, then read AGENTS.md, README.md,
-PROJECT_MAP.md and the newest docs/HANDOFF.md checkpoint. Follow the focused
-reading index for this task; use current code over superseded historical notes.
+Use $korat-tan-phai-new-chat for Korat Tan Phai / โคราชทันภัย.
+Keep the authorized checkout. Check Git status, HEAD and git worktree list
+under ~/korattanphai. Match the intended application source to the verified
+owner repository on GitHub. The default branch, local root and last
+workflow push may differ. Read AGENTS.md, README.md, PROJECT_MAP.md and the
+current docs/HANDOFF.md checkpoint in the relevant tree. Report mismatches.
+For release status, distinguish exact-SHA CI, candidate, production alias
+and dated authenticated smoke. Use current code over older notes.
 
 Preserve forecast-only source-T/horizon routing, rev03 semantics, code-based
 geographic joins, Supabase/CMS revision validation without static fallback,

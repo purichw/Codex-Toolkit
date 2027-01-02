@@ -87,6 +87,9 @@ generic case studies in `deepx-release-qa` and `open-game-assets` rather than
 copying private project criteria back into the archive. Check upstream-only
 changes (including the public website SEO gate) before replacing any skill.
 Keep the original LICENSE files with `frontend-design` and `stop-slop`.
+For `korat-tan-phai-new-chat`, keep the public checkout and smoke-test
+instructions generic. Resolve private repository identifiers and worktree
+names in the authorized project, not in this archive.
 
 This repository is public, with publication of the reviewed skill update
 confirmed by the user on 2026-10-13. Do not change visibility implicitly, and do

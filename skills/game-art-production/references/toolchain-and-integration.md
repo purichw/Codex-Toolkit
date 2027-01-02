@@ -20,6 +20,15 @@ Check current upstream docs for the exact tool and version when adding a depende
 - **Rigs** need an approved rest pose, deliberate pivots and skin overlap, correct near/far draw order, and animation limits for each joint as appropriate. Test the deepest bend, widest reach, and a loop seam. Inspect the deforming outline at the neck, shoulder, elbow, hip, and knee. Use constraints or replacement art where a joint visibly collapses.
 - **Levels** need a shared unit scale and origin across artwork, collision, markers, and moving props. Check the first import for layer order, seam padding, real surface coverage, and player visibility at the camera bounds.
 
+## Character playback
+
+Match the source, exported asset and running game at the same pose, camera and on-screen size. Find the first stage where the character changes. If the exported pose looks right in isolation, reproduce the actual state transition with the game's normal input and playback speed.
+
+- **Drawings and 2D rigs** — Step through the turn or blink. Check replacements, masks, layer swaps and the anchors of trimmed frames. Watch for flipped emblems, jumping pupils or a missing in-between.
+- **3D characters** — Compare rest and the difficult combined pose. Inspect the relevant joint weights, morph targets, corrective drivers or baked animation, eye targets, hair attachments and shading normals after import. Check which controls the runtime actually evaluates. Where detail levels switch, cross the boundary both ways during the action.
+
+Retest at the closest supported view and ordinary play distance when they differ. Judge the outline and intended action at gameplay scale even when only the close-up exposes a facial defect.
+
 ## Explorable 3D scenes
 
 1. Identify the editable master, the exporter, the packaged input and the loader. Protect unique masters and use a separate working copy for tools that overwrite files. Check where each script writes. An isolated build directory may still share source inputs.

@@ -1,11 +1,13 @@
 ---
 name: open-game-assets
-description: "Select, license-check and adapt free, CC0, open-source or third-party visual assets for games and interactive 3D websites. Use for finding game assets, checking redistribution of GLB/PBR/rigs or sprites, matching art direction, and testing reuse vs custom art or Blender CLI vs MCP. ใช้เมื่อหาแอสเซ็ตฟรี ตรวจสิทธิ์ ดัดแปลงโมเดลให้เข้ากับโลก หรือวัดว่าทุ่นแรงจริงไหม"
+description: "Select, license-check and adapt free, CC0, open-source or third-party visual assets for games and interactive 3D websites. Use for finding game assets, evaluating character bases and facial rigs against approved art, checking redistribution of GLB/PBR/rigs or sprites, matching art direction, and testing reuse vs custom art or Blender CLI vs MCP. ใช้เมื่อหาแอสเซ็ตฟรี ตรวจสิทธิ์ คัดโมเดลและริกให้ตรงตัวละคร ดัดแปลงโมเดลให้เข้ากับโลก หรือวัดว่าทุ่นแรงจริงไหม"
 ---
 
 # Open Game Assets
 
-Start with the smallest part worth borrowing. Preserve what makes the world recognizable. Work in the user's language and stay within the requested phase.
+Start with the smallest part worth borrowing. Preserve what makes the world recognizable. Stay within the requested phase.
+
+Search catalogs, documentation and local libraries in English first. Combine the asset type with format, rig or license terms. Add Thai or the original language for local subjects, exact listings or gaps. Verify the terms on the original source. Summarize in Thai by default, preserving asset names, license identifiers and useful English terms.
 
 ## Choose the work
 
@@ -15,6 +17,8 @@ Start with the smallest part worth borrowing. Preserve what makes the world reco
 - For an orbitable scene or illustrated map, check the active project's art guide, asset manifest and importer before using [the worked examples](references/art-direction.md). Separate current inputs from historical studies. A past experiment does not establish the current camera, delivery budget or visual direction.
 
 ## Decide what to borrow
+
+For a character, use [character models and rigs](references/art-direction.md#character-models-and-rigs) to decide separately about the face, body, rig, motion and accessories. A useful rig may still need a custom head.
 
 1. **Identify the shot and the deliverable.** Capture what viewers can reach, nearest and typical on-screen size, lighting, motion, neighbors, device and whether they receive rendered pixels, embedded data, a web bundle, editable sources or a public repository. Different outputs can require different rights.
 2. **Diagnose the defect.** Inspect the silhouette, contact, scale and shadow with plain material first when a scene exists. If the defect survives, investigate shape, placement, light or camera. If it follows the screen, check projection and sampling. If it jumps at a distance, check LOD transitions. A texture is a useful candidate when the missing cue is surface detail at the actual viewing distance. Without a build, label this a hypothesis.

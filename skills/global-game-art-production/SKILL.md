@@ -1,6 +1,6 @@
 ---
 name: global-game-art-production
-description: Global alias for game-art-production. Use for character art, sprite sheets, rigs, gameplay animation, level artwork, explorable 3D environments and orbit viewer review.
+description: Global alias for game-art-production. Use for character turnarounds, likeness during gameplay, sprite sheets, rigs, animation, level artwork, explorable 3D environments and orbit viewer review.
 ---
 
 # Global Game Art Production

@@ -1,6 +1,6 @@
 ---
 name: global-open-game-assets
-description: Global alias for open-game-assets. Evaluates third-party art for games and interactive 3D scenes. Use for comparing reuse with custom art by licensing, visual fit, runtime cost and effort.
+description: Global alias for open-game-assets. Evaluate third-party art, character bases and facial rigs for games and interactive 3D scenes by licensing, visual fit, runtime cost and effort.
 ---
 
 # Global Open Game Assets

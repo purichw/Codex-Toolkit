@@ -2,6 +2,19 @@
 
 Use these as worked examples. Follow the current project's handoff and inspect the running camera. Keep shipped inputs, untested candidates and historical studies separate.
 
+## Character models and rigs
+
+Start with the approved design, the closest required view and the hardest visible action. Compare the candidate's actual silhouette, apparent age, proportions, facial structure and movement range. Mark missing views and unshown controls as unknown. A marketplace beauty render or the label “rigged” leaves the quality of a blink, smile or head turn unverified.
+
+For a multi-view role, compare the candidate's turnaround or turntable against the design in front, three-quarter, profile and back views as relevant. Check silhouette, depth, clothing layers, left/right attachments and scale beside the cast. During research use published or user-provided evidence. During authorized implementation reproduce the required views from the same imported model or sprite set before adapting a whole family.
+
+- **Make** the distinctive part when the candidate would change the character's identity. A body, skeleton or motion clip may still be worth adapting independently.
+- **Adapt** a base when its topology, joints or layered drawings support the required changes. Include resculpting, fitting, new expressions, reweighting, retargeting, export and review in the estimate. Compare with authoring the same part from scratch.
+- **Reuse** the part as delivered only when it fits the intended role. Label a stand-in used for blocking and keep it out of final art until it qualifies for that use.
+- **Hold** any use with unresolved rights or missing evidence that affects the decision. Check modification, component reuse and the intended distribution using [the source record](sources.md). Distinguish rendered output from shipping editable or extractable files.
+
+For research, report what the source demonstrates and the smallest test still needed. For authorized implementation, sample the actual imported asset in a hard pose and its transition. Inspect eyelids, mouth, attachments and corrective shapes or replacement drawings where relevant. Compare alongside the existing cast in the target camera. Record the result per part so that a successful body test never clears an unrelated face.
+
 ## Example: floating island
 
 **Camera test**: orbit an island at different heights and zoom levels. Use the opening reference to guide composition, then design the unseen sides and underside. Keep the defining landmarks, silhouette, water path and lighting original. A material sample can supply grain without dictating the landscape.

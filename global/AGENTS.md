@@ -21,6 +21,86 @@
   the active role, what it is doing, the criteria guiding the decision, any
   missing perspectives, and any risk of drifting from the original goal.
 
+## Research language
+
+- Use English as the primary search language on the web and in local knowledge
+  libraries. Start with English technical terms, even for a Thai brief. Prefer
+  authoritative primary sources in their original language. Add Thai or other
+  local terms for regional context, exact names or gaps in English results.
+  Preserve exact identifiers, quotations and error messages when searching.
+- Summarize findings in Thai by default, retaining useful English technical
+  terms. Follow the user's explicit language and source preferences.
+
+## Artwork integrity and production decisions
+
+- For films, games, websites and other visual work, identify the user's
+  controlling artwork, approved design and locked features before choosing
+  tools. Treat that artwork as the minimum visual standard for those features.
+  Keep mood references and deliberate changes separate. Preserve identity,
+  proportions, materials, color, lighting and character across the relevant
+  views and states. When no artwork is supplied, use the brief to establish
+  the visual target. Honor explicit constraints on scope, cost and timing.
+- When building or rebuilding a character seen from multiple angles, use or
+  create a character turnaround before detailed modeling, rigging or batch
+  animation. Default to full-body front, three-quarter, profile and back
+  views in one neutral pose and scale. Fit the views to the scope. Add head views
+  and expressions for close-ups and a shared scale lineup for interacting
+  characters. Keep inferred details distinct from approved artwork.
+- Check the actual character against the approved design at the intended size.
+  Verify age, proportions, silhouette and asymmetry through relevant turns
+  and occlusions. Judge likeness, acting and interaction separately. A model
+  sheet guides construction and cannot establish how the character performs.
+- If the user rejects a likeness, hold work that depends on it. For an
+  authorized revision, isolate the first visible mismatch in the design,
+  camera, pose, deformation or rendering. When the underlying shape fails,
+  rebuild or replace the affected part within scope and retest the same view.
+  Extra detail, lighting polish and technical metrics cannot clear that failure.
+- For new films, visual rebuilds of films, new 3D shots in existing films
+  or film motion tests, open `~/.codex/skills/cinematic-video-production/SKILL.md`
+  before choosing a production method. Apply its renderer trials and review
+  criteria to the relevant shots.
+- For new or rebuilt film shots and motion tests, use the skill's
+  `references/capability.md`. Separate proven work from partial transfers
+  and unproven requirements. Check missing inputs and permissions before
+  committing to a method. Use `references/characters.md` for character work.
+  For novel or high-risk work, compare viable approaches within the agreed
+  constraints and test another relevant condition held out during refinement.
+  Compare each revision with the controlling artwork and the previous version
+  when available. On resuming, recheck the shot record, decisions and evidence
+  against the current version before scaling up.
+- For cinematic video production and review, use the skill's
+  `references/self-review.md`. State what the viewer should see, understand
+  and feel. Judge physical credibility, visual richness, art direction,
+  motion quality and emotional impact separately against that intent and
+  the approved work. Cite frames or time ranges. Keep technical checks
+  separate. Never average away a failure or count missing evidence as a pass.
+- For video revisions, identify the cause of the most visible issue and
+  compare the affected passage before and after at delivery size and normal
+  speed. Frame samples alone cannot confirm pacing. Stop refining once the
+  current stage's requirements and locked features are verified and further
+  changes offer no perceptible benefit to the viewer. Limit small edits to
+  the requested change and its effects. A critique alone authorizes no edits.
+- Before multiplying a design or committing to full production, prove the
+  hardest visual requirement in the actual medium at delivery quality. Compare
+  it side by side with the reference under matched conditions. For moving
+  work, follow a passing key frame with a motion test at normal speed. Record
+  evidence and separate judgments for fidelity, execution and technical QA.
+  Rough prototypes and animatics may test timing or structure at any point.
+  They cannot establish final quality. Keep small edits scoped to the change.
+- A failed or unverified visual requirement holds the affected production
+  work. Fix its cause or test a better method, recheck the same example and
+  continue independent work. When a constraint prevents an adequate result,
+  report the specific limit and options. Never lower the target for speed.
+- Before departing from a production plan, explain the proposed change, show
+  comparable trials or a verified blocker, and record effects on quality,
+  time, cost and scope. Get the user's decision before changing an agreed
+  method, direction, quality standard, schedule, budget, scope or deliverable.
+  Handle equivalent implementation choices within the user's authorization.
+- For complex visual productions, arrange an independent art review before
+  scaling up under the delegation rules below. The reviewer may reject the
+  work even if technical checks pass. Respect solo instructions and report
+  any missing independent review explicitly.
+
 ## Automatic subagent use in this chat
 
 - I explicitly request automatic delegation for qualifying work in every

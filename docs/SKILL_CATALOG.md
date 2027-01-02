@@ -1310,6 +1310,9 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   app while preserving current worktree ownership and release boundaries.
 - Use when: Preparing starter prompts or continuing forecast/data, CMS import
   and recovery, shared UI/loading, native parity or release work.
+- Match the application checkout to the verified GitHub source. Separate
+  the code a workflow checked out from its trigger branch and the live alias.
+  Check map search scope independently of the six-month Excel export.
 - Typical context: Current HANDOFF, forecast-only restoration, data/CMS lifecycle,
   loading, shared components and mobile README/NATIVE_PARITY. Production uses
   published Supabase/CMS revisions without static fallback; Visitor/Admin sessions
@@ -1641,6 +1644,8 @@ Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup
 
 - Skill file: [SKILL.md](../skills/open-game-assets/SKILL.md)
 - Use when: Comparing reuse with custom art by licensing, visual fit, runtime cost and effort.
+- For characters, judge each part separately. Compare the turnaround and
+  hardest expression before accepting a head, body, rig or animation.
 - Review [source and distribution terms](../skills/open-game-assets/references/sources.md)
   for the actual deliverable. Assess [art direction](../skills/open-game-assets/references/art-direction.md)
   and [measured effort](../skills/open-game-assets/references/comparison.md) separately.
@@ -1651,12 +1656,14 @@ Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup
 ### game-art-production
 
 - Skill file: [SKILL.md](../skills/game-art-production/SKILL.md)
-- Use when: Creating or repairing character poses, sprite atlases, skeletal
+- Use when: Creating or repairing character turnarounds, sprite atlases, skeletal
   animation, tilesets or explorable 3D environments across projects.
 - [Art direction](../skills/game-art-production/references/prompts-and-art-direction.md)
   covers identity, action sequences, contact and scenery. The
   [integration guide](../skills/game-art-production/references/toolchain-and-integration.md)
   separates source-art defects from packing, timing, camera and collision issues.
+- Check likeness in motion at gameplay scale. Compare the same pose in the
+  source, exported asset and running game before changing the character model.
 - Inspect motion at play speed and orbit scenes through a full turn at the
   supported zoom levels in the target game. For asset-only work, verify
   the package and preview at game scale without claiming a playable test.

@@ -1,6 +1,6 @@
 ---
 name: game-art-production
-description: "Design, produce and integrate characters, gameplay animation, level art and interactive 3D environments. Use for character sheets, sprite atlases, rigs, tilesets, explorable worlds, 360° orbit scenes or matching artwork and motion in the running game or 3D viewer. ใช้กับงานภาพเกมและฉากสามมิติที่สำรวจได้ แม้ไม่มีตัวละคร"
+description: "Design, produce and integrate characters, gameplay animation, level art and interactive 3D environments. Use for character sheets, turnarounds, stylized faces, likeness across poses, sprite atlases, rigs, tilesets, explorable worlds, 360° orbit scenes or matching artwork and motion in the running game or 3D viewer. ใช้กับงานภาพเกม แผ่นแบบตัวละครหลายมุม ปั้นตัวละครให้ตรงต้นแบบ รักษาหน้าตาตอนขยับ และฉากสามมิติที่สำรวจได้แม้ไม่มีตัวละคร"
 ---
 
 # Game Art Production
@@ -17,6 +17,8 @@ For commissioned artwork that benefits from generation, write and run the prompt
 
 ## Choose the production method
 
+When researching techniques, search the web and local references in English first. Use the artist's or engine's terms, such as `character turnaround`, `corrective blend shapes` or `sprite atlas trimming`. Add Thai or another source language for local subjects, exact names or gaps. Summarize in Thai by default and keep useful English terms.
+
 Choose drawn frames, a 2D rig, a combination of the two, or 3D based on the poses, camera, number of variants, and target runtime. Use existing project tools and asset contracts when they can achieve the result. When choosing tools or changing an export path, read [Toolchain and integration](references/toolchain-and-integration.md). Distinguish flaws present in the source art from flaws introduced by packing, playback, animation state, camera, or physics before proposing an engine change.
 
 For a new or uncertain pipeline, prove one representative case in the target runtime first. Use a character performing its hardest interaction, a route crossing a tricky level join, or a camera sweep around a focal landmark with its nearest surface and moving effects. Finish the requested scope after that check. For a focused correction, patch the affected frames, transition, or scene section and check the places that use it.
@@ -29,6 +31,7 @@ For a new or uncertain pipeline, prove one representative case in the target run
 
 ## Author for gameplay
 
+- When building a character seen from multiple angles, [check or build the turnaround](references/prompts-and-art-direction.md#character-turnaround) before detailed art, rigging or batch production. [Preserve the design across poses](references/prompts-and-art-direction.md#preserve-character-identity). When a face changes only in play, [check the exported character](references/toolchain-and-integration.md#character-playback) before resculpting or redrawing.
 - Keep identity and proportions consistent across views and between consecutive poses. Map each relevant action to its anticipation, contact, weight transfer, recovery, and exit. Set timing from when the action actually fires in play.
 - Use a stable root, scale, and facing. For actions that touch the world, align the relevant sole, hand, or prop socket to the actual contact. Make motion states, collider clearance, and visual poses agree.
 - Design the level around the path, hazards, and player decisions. Give traversable surfaces, entrances, and interactables readable edges in the real camera. Keep decorative art behind or clear of those cues.
