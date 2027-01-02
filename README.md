@@ -1,6 +1,6 @@
 # Codex Toolkit
 
-A personal collection of custom Codex skills for project onboarding, release
+A personal collection of Codex skills and subagents for project onboarding, release
 checks, Firebase work, visual parity, QA, and project-specific operating
 playbooks.
 
@@ -29,6 +29,8 @@ missing historical evidence honestly. Skill/docs-only updates need no app captur
 
 ## Documentation
 
+- [Global subagents](global/README.md): 14 personal profiles by role, automatic
+  delegation rules and installation steps.
 - [Global Codex instructions](global/AGENTS.md): a backup of `~/.codex/AGENTS.md`.
   Review machine-specific paths before reuse. The [repository instructions](AGENTS.md)
   are separate and apply to work on this toolkit.

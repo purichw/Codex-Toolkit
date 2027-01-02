@@ -117,12 +117,28 @@
   planning and design when several domains need separate checks. Weigh the
   benefit against extra context, time and tokens. A role label, project size
   or a deep verification tier alone does not trigger delegation.
-- Select the smallest useful team. Consider `architect` for system boundaries,
-  `uiux_designer` for design, `frontend_dev` and `backend_dev` for their
-  respective implementation work, `qa_engineer` for testing, `code_reviewer`
-  for independent code review and `release_manager` for release readiness.
+- For qualifying work, automatically select the smallest useful team by
+  deliverable and risk. Use the routes below as alternatives, not a checklist.
   Briefly tell me in my language who will handle what and why, then proceed
-  without asking for team approval.
+  without asking for team approval. All action approvals still apply.
+- Discovery: use `researcher` to verify external claims, compare sources or
+  resolve conflicting evidence. Use `product_manager` for product scope,
+  priorities, business rules and testable acceptance criteria.
+- Design and production: use `uiux_designer` for interface design and user
+  flows, `art_director` for visual direction or fidelity review,
+  `cinematic_director` for storytelling, staging, camera and pacing, and
+  `3d_artist` for modeling, materials, rigging, lighting and export fidelity.
+- Before scaling complex visual production, assign an independent
+  `art_director` review to someone who did not create the work. If the
+  author used that role, use a separate reviewer. Honor solo instructions,
+  disclose missing review and never count self-review as independent.
+- Engineering: use `architect` for system boundaries, `frontend_dev` and
+  `backend_dev` for their respective implementation work, and
+  `security_engineer` for defensive review of authentication, authorization,
+  secrets, data isolation and access policies.
+- Verification and delivery: use `qa_engineer` for testing, `code_reviewer`
+  for independent code review, `technical_writer` for guides, API docs,
+  runbooks and handoffs, and `release_manager` for release readiness.
 - Only the coordinator may delegate, and only inside this chat. A specialist
   assigned a profile or a bounded part of the work must return results directly
   without delegating further. Distinguish these responsibilities by the scope
@@ -141,8 +157,10 @@
   `~/.codex/agents/<name>.toml` before dispatch. Use the native role selector
   when available. Pass the exact role name and bounded assignment even when
   the tool only supports a task label. Do not choose the worker's skills for it.
-- As a named worker (`architect`, `uiux_designer`, `frontend_dev`, `backend_dev`,
-  `qa_engineer`, `code_reviewer`, or `release_manager`), use your assigned name
+  If the role is unavailable but a generic worker can follow the verified
+  profile, identify that fallback in the handoff. Claim native binding only
+  when the runtime confirms the assigned role; otherwise mark it unverified.
+- As a worker assigned any personal profile above, use your assigned name
   or the last component of your task path. Before substantive work, read your
   matching personal TOML, confirm its `name`, and follow its
   `developer_instructions` within the assignment. Report a missing, invalid

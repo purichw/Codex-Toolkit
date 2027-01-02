@@ -12,7 +12,12 @@ user's intent.
 - Visibility checked on 2026-10-13: public; the user explicitly confirmed pushing
   the reviewed skills and project context to the public repository. This archive
   pass did not change visibility. Continue reviewing future diffs for sensitive data.
-- Purpose: archive and document the user's personal Codex skills
+- Purpose: archive and document personal Codex skills, instructions and subagents
+- [Global settings](../global/README.md): archive `~/.codex/AGENTS.md` as
+  `global/AGENTS.md` and personal `~/.codex/agents/*.toml` under `global/agents/`.
+  Keep the repository's root instructions separate. Review changes for privacy,
+  match each TOML name to its filename and routing rule, and update the role
+  index when roles change. Profiles do not count as skills.
 - Current skill count: 185 `SKILL.md` files under `skills/`
 - Breakdown: 112 personal skill folders (including compatibility routers),
   71 `global-*` alias skills for reusable non-project-specific workflows, and
