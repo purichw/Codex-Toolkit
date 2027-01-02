@@ -10,17 +10,19 @@ deployment or changes to the mobile app/admin system.
 
 ## Start with the current contract
 
-Default repository: `/Users/point/Projects/Glenonchy`.
+Use the selected Glenonchy worktree or the current checkout. Resolve its root
+with `git rev-parse --show-toplevel` and verify the repository is
+`Glenonchy/Glenonchy`. Project paths below are relative to that root.
 For a fresh website context, start with
 [`glenonchy-website-new-chat`](../glenonchy-website-new-chat/SKILL.md) and
-`docs/website/NEW_CHAT.md`; the [website index](/Users/point/Projects/Glenonchy/docs/website/README.md)
+`docs/website/NEW_CHAT.md`; the website index `docs/website/README.md`
 routes page-specific references and dated release evidence.
-Read its `AGENTS.md` and
-[`docs/website/DESIGN_CONTRACT.md`](/Users/point/Projects/Glenonchy/docs/website/DESIGN_CONTRACT.md),
+Read the project's `AGENTS.md` and `docs/website/DESIGN_CONTRACT.md`,
 then only the owner files and references needed for the requested change.
-If the repository moved, ask for its location rather than selecting another copy.
+If the checkout or required guides are missing, ask for their location
+instead of choosing another copy.
 Run `git status --short --branch` before edits; preserve unrelated changes.
-Load `/Users/point/.codex/skills/ui-ux-expert/SKILL.md` for UI work. Reuse the
+Load the installed `$ui-ux-expert` skill for UI work. Reuse the
 existing brand and tokens; do not install a generic design system.
 
 The repo design contract is the canonical decision record. Explicit user product
@@ -87,7 +89,7 @@ needed, not placeholder/fallback layouts. Preserve meaningful image edges.
 
 ## Verify proportionately
 
-Apply `/Users/point/.codex/skills/snapshot/SKILL.md`. Inspect a current rendered
+Apply the installed `$snapshot` skill. Inspect a current rendered
 screenshot with eyes before handoff. Compare composition, margins, type, artwork,
 required content and empty space, then exercise the affected interaction.
 For shared sizing, check representative desktop/tablet/mobile and affected

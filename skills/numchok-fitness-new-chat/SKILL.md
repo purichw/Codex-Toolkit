@@ -7,8 +7,9 @@ description: Onboard or refresh context for the Numchok Fitness storefront, Neon
 
 ## Start here
 
-- Open `/Users/point/Website Projects/Numchok Fitness`. Run `git status --short --branch`, read project instructions if present, and preserve existing changes.
-- Read the project's [README](</Users/point/Website Projects/Numchok Fitness/README.md>) for the route map, module owners and dated verification checkpoint. Inspect the active branch and relevant source before relying on the checkpoint.
+- Use the selected Numchok Fitness worktree or current checkout. Run `git rev-parse --show-toplevel` and verify the repository against the identity under Release. Resolve project paths from that root. Ask for the correct checkout or required document if missing.
+- Run `git status --short --branch`, read project instructions if present, and preserve existing changes.
+- Read the project's `README.md` for the route map, module owners and dated verification checkpoint. Inspect the active branch and relevant source before relying on the checkpoint.
 - Keep onboarding in the current chat. Continue the requested work if one is included. For onboarding alone, summarize the verified project state and any open work.
 
 ## Preserve these contracts
@@ -26,5 +27,5 @@ description: Onboard or refresh context for the Numchok Fitness storefront, Neon
 ## Release
 
 - Use `numchokfitness.com` and `www.numchokfitness.com` as the main site addresses and `numchokfitness.vercel.app` as the Vercel alias. The GitHub source is `purichw/Numchok-Fitness` on `main`.
-- For an authorized release, use `release-gate`, the Vercel deploy skill and the [production runbook](</Users/point/Website Projects/Numchok Fitness/docs/release.md>). Confirm the current Git integration and Production environment. A Ready build can still serve a CMS error if runtime settings are missing. Check the exact build and exercise `/api/cms` and the changed route after promotion.
+- For an authorized release, use `release-gate`, the Vercel deploy skill and the production runbook `docs/release.md`. Confirm the current Git integration and Production environment. A Ready build can still serve a CMS error if runtime settings are missing. Check the exact build and exercise `/api/cms` and the changed route after promotion.
 - Keep credentials and domain transfer codes out of the repository, skill and handoff. Treat custom-domain changes and production data writes as separate actions.

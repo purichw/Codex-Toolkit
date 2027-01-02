@@ -1088,7 +1088,7 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   Admin shell, CMS history/media, responsive polish, design handoffs or poster
   page selection and print/image exports, including route metadata or public
   copy/image deterrence that must preserve the product experience.
-- Typical context: The active task checkout (default `/Users/point/CoverMate`),
+- Typical context: The selected CoverMate checkout,
   the recorded production domain `https://covermateinsurance.com`, current
   `docs/HANDOFF.md` and task-specific product docs, the bundled
   `references/current-design-spec.md`, and scoped `references/snapshot-suite.md`.
@@ -1279,7 +1279,7 @@ Skill/source-documentation changes alone do not require an unrelated app capture
   website guides, canonical design decisions, source owners and dated evidence.
 - Use when: Preparing a website-only handoff, finding required reading/setup or
   refreshing context before implementation or documentation maintenance.
-- Typical context: `/Users/point/Projects/Glenonchy`, `docs/website/NEW_CHAT.md`,
+- Typical context: The verified Glenonchy checkout, `docs/website/NEW_CHAT.md`,
   `DESIGN_CONTRACT.md` and the website index. The public source is under
   `apps/gm-console/src/website/`; the package name does not make this GM work.
 - Boundaries: Public entrance is not GM/member authentication. Preserve approved

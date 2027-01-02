@@ -127,6 +127,18 @@ It checks skill frontmatter, folder/name consistency, local Markdown links,
 helper script syntax, accidental bundled/system paths, and high-confidence secret
 patterns.
 
+Use relative Markdown links for files shipped in the toolkit. For documents
+owned by a separate project, identify the authorized checkout first and use
+code-formatted paths relative to its root. Preserve section anchors. If a
+required file is missing, ask for the correct checkout or document. The
+archive verifier cannot establish the contents of an external checkout.
+
+Python helpers intended for direct execution need a Python 3 shebang
+(prefer `#!/usr/bin/env python3`) and executable Git mode (`100755`).
+Helpers run only with `python3 path/to/tool.py`
+use no shebang and mode `100644`. The verifier compiles both kinds without
+running them and warns when the shebang and owner execute bit disagree.
+
 For `cinematic-video-production`, keep the bundled film chapters, character
 stills, sample clips, editable sources and manifests together. The owner
 approved publication of this set, not unrelated footage or local research
@@ -191,8 +203,7 @@ python3 skills/ai-video-creator/scripts/check_export.py /path/to/fixture.mp4 --r
 Also exercise duration rejection, missing-audio rejection and `--same-video-as`
 when those paths change. Keep generated fixtures outside the archive. Technical
 export checks do not prove narration naturalness, caption fit or semantic sync.
-Preserve the source helper's non-executable mode and invoke it through `python3`;
-the verifier's executable-bit warning is informational for this helper.
+Preserve the source helper's non-executable mode and invoke it through `python3`.
 
 For the consolidated mockup HTML helper and its legacy wrapper:
 
@@ -219,9 +230,8 @@ node --test skills/responsive-design/scripts/responsive-audit.test.mjs
 See its [verification reference](../skills/responsive-design/references/verification.md)
 for runtime overrides and evidence limits. Helper tests do not certify UI quality.
 
-The imported iOS inventory helper is invoked with `python3`, not executed
-directly. It retains the live source's non-executable file mode; the verifier's
-executable-bit warning is informational for this helper. Check its CLI with
+The iOS inventory helper is invoked with `python3`, not executed directly.
+Keep it non-executable and check its CLI with
 `python3 skills/ios-app-development/scripts/check-environment.py --help`.
 
 For `shared-component-architecture` example changes, follow its

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Read-only iOS toolchain inventory. No installs, builds, network fetches or device access.
 
 Exit 0 means an inventory was produced, not that the project can build.

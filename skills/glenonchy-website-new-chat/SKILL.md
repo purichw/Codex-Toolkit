@@ -10,17 +10,19 @@ delegate to other chats, and does not authorize a release or cloud changes.
 
 ## Locate and read
 
-Default repository: `/Users/point/Projects/Glenonchy`. Verify that location and
-its Git state; if missing, ask for the repository instead of selecting a Downloads
-starter or similarly named checkout. Preserve unrelated working-tree changes.
+Use the user's selected worktree or the current checkout. Resolve the project
+root with `git rev-parse --show-toplevel` and verify `Glenonchy/Glenonchy`
+before reading the paths below relative to that root. If the repository or
+required documents are missing, ask for their location instead of choosing
+a Downloads starter or similarly named checkout. Preserve unrelated changes.
 
 Read, in order:
 
 1. Repository `AGENTS.md`; run `git status --short --branch` before edits.
-2. [Website new-chat guide](/Users/point/Projects/Glenonchy/docs/website/NEW_CHAT.md).
-3. [Design contract](/Users/point/Projects/Glenonchy/docs/website/DESIGN_CONTRACT.md).
+2. Website new-chat guide: `docs/website/NEW_CHAT.md`.
+3. Design contract: `docs/website/DESIGN_CONTRACT.md`.
 4. The latest release and relevant feature/reference linked by the
-   [website index](/Users/point/Projects/Glenonchy/docs/website/README.md).
+   website index `docs/website/README.md`.
 5. Only the owner source/CSS/data needed for the actual task.
 
 Keep mutable release IDs, live URLs, source maps and verification results in the

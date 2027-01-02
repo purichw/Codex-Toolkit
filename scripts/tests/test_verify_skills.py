@@ -1,6 +1,8 @@
-"""Keep local recovery copies separate from maintained Markdown validation."""
+"""Regression tests for archive links, script launch modes and scan boundaries."""
 
+import os
 from pathlib import Path
+import re
 import runpy
 import tempfile
 import unittest
@@ -70,6 +72,81 @@ class MarkdownScopeTests(unittest.TestCase):
         VERIFIER["verify_no_bundled_skill_paths"](self.root, reporter)
         self.assertTrue(any("secret pattern" in error for error in reporter.errors))
         self.assertTrue(any("bundled/system" in error for error in reporter.errors))
+
+
+class ProjectReferenceTests(unittest.TestCase):
+    def test_project_paths_are_portable_and_retain_document_anchors(self):
+        skills = Path(__file__).resolve().parents[2] / "skills"
+        references = {
+            "covermate-design-spec/SKILL.md": ["docs/covermate-website-full-design-spec.md"],
+            "covermate-design-spec/references/current-design-spec.md": [
+                "docs/HANDOFF.md#latest-pickup",
+                "docs/CMS_CONTENT_OWNERSHIP.md#faq-collection-editing",
+                "exports/poster-v36/README.md",
+                "src/visitor/home.css", "src/visitor/runtime.js", "src/visitor/editor-history.js",
+            ],
+            "glenonchy-website-design/SKILL.md": [
+                "docs/website/DESIGN_CONTRACT.md", "docs/website/README.md",
+            ],
+            "glenonchy-website-new-chat/SKILL.md": [
+                "docs/website/NEW_CHAT.md", "docs/website/DESIGN_CONTRACT.md",
+                "docs/website/README.md",
+            ],
+            "numchok-fitness-new-chat/SKILL.md": ["README.md", "docs/release.md"],
+        }
+        for path, targets in references.items():
+            with self.subTest(path=path):
+                text = (skills / path).read_text(encoding="utf-8")
+                self.assertIsNone(re.search(r"/(?:Users|home)/[^/\s]+/", text))
+                for target in targets:
+                    self.assertTrue(f"`{target}`" in text, f"missing reference: {target}")
+
+
+@unittest.skipUnless(os.name == "posix", "requires POSIX executable bits")
+class PythonHelperTests(unittest.TestCase):
+    def verify(self, source, mode):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            script = root / "skills/example/scripts/tool.py"
+            script.parent.mkdir(parents=True)
+            script.write_text(source, encoding="utf-8")
+            script.chmod(mode)
+            reporter = VERIFIER["Reporter"]()
+            VERIFIER["verify_python_scripts"](root, reporter)
+            return reporter
+
+    def test_direct_and_interpreter_only_helpers(self):
+        for source, mode in [
+            ("#!/usr/bin/env python3\npass\n", 0o755),
+            ("#!/usr/bin/python3.12\npass\n", 0o755),
+            ("pass\n", 0o644),
+        ]:
+            with self.subTest(mode=mode):
+                result = self.verify(source, mode)
+                self.assertEqual(result.errors, [])
+                self.assertEqual(result.warnings, [])
+
+    def test_direct_helper_without_execute_permission(self):
+        result = self.verify("#!/usr/bin/env python3\npass\n", 0o644)
+        self.assertEqual(len(result.warnings), 1)
+        self.assertIn("not executable", result.warnings[0])
+
+    def test_empty_or_non_python_shebang(self):
+        for line in ("#!", "#!/bin/sh", "#!/usr/bin/env python2"):
+            with self.subTest(line=line):
+                result = self.verify(line + "\npass\n", 0o755)
+                self.assertEqual(len(result.warnings), 1)
+                self.assertIn("Python 3 shebang", result.warnings[0])
+
+    def test_executable_without_shebang(self):
+        result = self.verify("pass\n", 0o755)
+        self.assertEqual(len(result.warnings), 1)
+        self.assertIn("shebang", result.warnings[0])
+
+    def test_interpreter_only_helper_still_requires_valid_python(self):
+        result = self.verify("def broken(:\n", 0o644)
+        self.assertEqual(len(result.errors), 1)
+        self.assertIn("syntax check failed", result.errors[0])
 
 
 if __name__ == "__main__":

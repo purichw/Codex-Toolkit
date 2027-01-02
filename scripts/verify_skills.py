@@ -17,6 +17,7 @@ from urllib.parse import unquote
 
 MARKDOWN_LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^)\n]+)\)")
 FENCED_CODE = re.compile(r"```.*?```", re.DOTALL)
+PYTHON_SHEBANG = re.compile(r"#![ \t]*(?:/usr/bin/env[ \t]+|/(?:[^/\s]+/)*)python3(?:\.\d+)?[ \t]*")
 HIGH_CONFIDENCE_SECRET = re.compile(
     r"("
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----|"
@@ -177,8 +178,16 @@ def verify_python_scripts(root: Path, reporter: Reporter) -> None:
         except SyntaxError as exc:
             reporter.error(f"{script}: Python syntax check failed: {exc.msg}")
 
-        if not script.stat().st_mode & stat.S_IXUSR:
-            reporter.warning(f"{script}: helper script is not executable")
+        # A shebang declares direct invocation. Interpreter-only helpers need
+        # read access, not execute permission.
+        direct = source.startswith("#!")
+        executable = bool(script.stat().st_mode & stat.S_IXUSR)
+        if direct and not PYTHON_SHEBANG.fullmatch(source.partition("\n")[0]):
+            reporter.warning(f"{script}: expected a Python 3 shebang")
+        elif direct and not executable:
+            reporter.warning(f"{script}: helper with shebang is not executable")
+        elif executable and not direct:
+            reporter.warning(f"{script}: executable helper has no shebang")
 
 
 def verify_no_bundled_skill_paths(root: Path, reporter: Reporter) -> None:

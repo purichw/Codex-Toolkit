@@ -2,10 +2,16 @@
 
 Last updated: 2026-11-07
 
+Resolve project file paths from the selected CoverMate checkout root, not
+from this skill folder. Confirm the root with `git rev-parse --show-toplevel`
+in that checkout. For a path with `#`, open the file and find the named
+section. If the checkout or a required source is missing, ask for its
+location and distinguish this snapshot from current evidence.
+
 ## Current Authority And Release State
 
 This is a current source/product contract, not a claim of current production
-parity. [HANDOFF.md](/Users/point/CoverMate/docs/HANDOFF.md#latest-pickup) separates the latest verified
+parity. `docs/HANDOFF.md#latest-pickup` separates the latest verified
 release receipts, later read-only observations and local-only maintenance.
 Do not treat older uncommitted-work checkpoints as the current release state.
 This docs refresh did not recapture UI or recheck live CMS/deployment. Dated
@@ -13,33 +19,33 @@ snapshots below retain their original scope.
 
 Current task owners supplement the older detailed sections:
 
-- [ADMIN_CUSTOMERS.md](/Users/point/CoverMate/docs/ADMIN_CUSTOMERS.md): separate owner-only Customers,
+- `docs/ADMIN_CUSTOMERS.md`: separate owner-only Customers,
   manual data entry and entry/review/acknowledged-success journey. New Customer
   labels, text, dates, counters and hints align left; dropdown values/options
   remain centered. Do not apply that scoped exception to every editor. Private
   GCS documents and identity capability remain configuration-gated; no billing
   activation or public CMS-media fallback.
-- [ADMIN_CASES_WORKBENCH.md](/Users/point/CoverMate/docs/ADMIN_CASES_WORKBENCH.md): current Cases workflow,
+- `docs/ADMIN_CASES_WORKBENCH.md`: current Cases workflow,
   linked customer/activity, queues and saved views, on the existing permissions
   and data contract. An enquiry is not automatically a customer or policy sale.
-- [ARTICLE_EDITOR.md](/Users/point/CoverMate/docs/ARTICLE_EDITOR.md) and [ADMIN_ARTICLES.md](/Users/point/CoverMate/docs/ADMIN_ARTICLES.md):
+- `docs/ARTICLE_EDITOR.md` and `docs/ADMIN_ARTICLES.md`:
   shared article information panels above the writing area, focused expanded
   editor, publication readiness checklist and full-page preview. Keep TH/EN
   content/publication independent and media reuse explicit and confirmed.
-- [HOME_ARTICLES.md](/Users/point/CoverMate/docs/HOME_ARTICLES.md): up to twelve items, three cards per
+- `docs/HOME_ARTICLES.md`: up to twelve items, three cards per
   desktop page, one on tablet, three stacked mobile rows, arrows and page bars.
-- [ARTICLE_DETAIL.md](/Users/point/CoverMate/docs/ARTICLE_DETAIL.md): shared Home navbar, optional dates,
+- `docs/ARTICLE_DETAIL.md`: shared Home navbar, optional dates,
   local TOC motion/focus and cover/body/rail layout follow-ups. Their presence
   in source does not imply they have been deployed.
-- [CONTENT_PROTECTION.md](/Users/point/CoverMate/docs/CONTENT_PROTECTION.md): silent ordinary-copy/image
+- `docs/CONTENT_PROTECTION.md`: silent ordinary-copy/image
   deterrence on public routes; preserve form clipboard and explicit share-link
   controls, exclude owner/Preview modes, and do not promise DRM protection.
-- [SEO.md](/Users/point/CoverMate/docs/SEO.md): route/language metadata and the read-only search review.
+- `docs/SEO.md`: route/language metadata and the read-only search review.
   Distinct-page results are not a defect; Google controls Sitelinks/site names.
   Browser redirects do not establish Google's crawl or indexing state.
-- [Motor poster v36](/Users/point/CoverMate/exports/poster-v36/README.md): a separate three-page
+- Motor poster v36 `exports/poster-v36/README.md`: a separate three-page
   offline print artifact with approved blue/gold direction, not website chrome.
-- [ARTIFACT_RETENTION.md](/Users/point/CoverMate/docs/ARTIFACT_RETENTION.md): retain latest verified designs
+- `docs/ARTIFACT_RETENTION.md`: retain latest verified designs
   per surface/language/viewport/state, protecting original and editable sources.
 
 Current source includes the September visitor work and the source-boundary
@@ -49,7 +55,7 @@ shared policy. These changes preserve product behavior, content/schema and
 existing timing. Admin controls use Thai independently of public TH/EN content;
 editor Undo/Redo/Reset affect Draft, while the separate Publish rollback changes
 Live. The dated candidate and snapshot notes below retain their original evidence
-scope; they are not current deployment claims. `HANDOFF.md` and release records
+scope; they are not current deployment claims. `docs/HANDOFF.md` and release records
 own exact-SHA CI and hosted status.
 
 Public voice follows the owner's September 27 direction: a helpful companion,
@@ -57,13 +63,13 @@ not a marketer. Use plain, warm, serious Thai/English that answers the reader's
 question. Keep slogans occasional rather than repeating punchlines across
 sections; do not turn "companion" into another slogan. FAQ headings should be
 questions an ordinary customer would actually ask, with direct answers and
-necessary conditions. [COPY_VOICE_AUDIT_20260927.md](/Users/point/CoverMate/docs/COPY_VOICE_AUDIT_20260927.md)
+necessary conditions. `docs/COPY_VOICE_AUDIT_20260927.md`
 owns the reviewed examples, sources and local proposal workflow. Copywriting
 does not authorize new coverage promises or rewriting licence/consent facts.
 Source/default updates are not publication of existing Firestore copy.
 
 Articles source now includes `/articles`, `/articles/:slug`, and the owner-only
-`/admin#articles` list/editor. [ARTICLES_PUBLISHING.md](/Users/point/CoverMate/docs/ARTICLES_PUBLISHING.md)
+`/admin#articles` list/editor. `docs/ARTICLES_PUBLISHING.md`
 owns central persistence, draft/live publication, locale/date rules and the
 independent master/Home/navigation switches. Public routes depend on those
 switches and due published translations, not merely the presence of source
@@ -73,32 +79,32 @@ inventory; Settings/Role Preview are retired. Do not restore historical modules
 or reopen local-only article publishing.
 
 The September 23 Home contact submission candidate follows the owner's state
-mockup plus dedicated behavior spec. [CONTACT_SUBMISSION.md](/Users/point/CoverMate/docs/CONTACT_SUBMISSION.md)
+mockup plus dedicated behavior spec. `docs/CONTACT_SUBMISSION.md`
 owns its shared panel/controller, schema v14 copy, persisted receipt contract and
-local verification limits; current release status is recorded in `HANDOFF.md`.
+local verification limits; current release status is recorded in `docs/HANDOFF.md`.
 
 The owner-approved September Home redesign supersedes the older expanded-page
 geometry in this document. Its canonical implementation/acceptance record is
-[HOME_REDESIGN.md](/Users/point/CoverMate/docs/HOME_REDESIGN.md): compact desktop/mobile composition, integrated
+`docs/HOME_REDESIGN.md`: compact desktop/mobile composition, integrated
 illustrated background, ivory/sage/terracotta contrast, real enlarged insurer
 marks, per-tier illustrations, and desktop-like tablet layout with touch behavior.
 The target is roughly 3-4 viewports for the documented initial collapsed fixture,
 not mandatory whitespace, a hard page height or permission to hide product data.
 
-[HANDOFF.md](/Users/point/CoverMate/docs/HANDOFF.md) owns the exact release revision and current production
+`docs/HANDOFF.md` owns the exact release revision and current production
 evidence; do not infer live status from this design spec alone. The owner selected
 Cloudinary Free and authorized the Home/CMS v5/SEO/media release. Hosted UAT
 verified upload, recrop, draft isolation and Publish. The upload adapter replaces
-Firebase Storage while retaining Auth/Firestore. See [CMS_MEDIA.md](/Users/point/CoverMate/docs/CMS_MEDIA.md).
+Firebase Storage while retaining Auth/Firestore. See `docs/CMS_MEDIA.md`.
 
 CMS ownership update: real business data (licence numbers, provider logos, brand
 media) is editable in Admin and shared by Home/Motor/Footer. Optional blank
-contacts/media stay absent. [CMS_CONTENT_OWNERSHIP.md](/Users/point/CoverMate/docs/CMS_CONTENT_OWNERSHIP.md)
+contacts/media stay absent. `docs/CMS_CONTENT_OWNERSHIP.md`
 supersedes historical read-only compliance/default-image statements below.
 
 Production baseline: `https://covermateinsurance.com`
 
-September 23 Error page candidate: [ERROR_PAGES.md](/Users/point/CoverMate/docs/ERROR_PAGES.md) owns the
+September 23 Error page candidate: `docs/ERROR_PAGES.md` owns the
 shared responsive recovery screen and status/hosting matrix. It follows the
 owner's error mockups with Behavior SPEC corrections: real branding, neutral
 document art, selectable status, native Home, verified optional links/contact,
@@ -112,14 +118,14 @@ section list/order and local Hero/trust/coverage data. Its body and final licenc
 band show only the broker relationship; AIA is retained in Footer. Schema v11
 adds the card editor's `licenceRole`, preserving copy/media/order/visibility.
 Shared component ownership and retained compatibility names are documented in
-HOME_REDESIGN.md. This supersedes historical legacy Motor geometry below and is
-local until a matching release is recorded in HANDOFF.md.
+`docs/HOME_REDESIGN.md`. This supersedes historical legacy Motor geometry below and is
+local until a matching release is recorded in `docs/HANDOFF.md`.
 
 Cookie consent: retain GA4 behind explicit opt-in. A compact, nonmodal
 TH/EN bar offers equally accessible allow/decline choices above the existing
 touch LINE action. It is not a second PDPA popup or form consent. Footer settings
 allow withdrawal, with no additional floating button. CMS `cookieConsent.*`
-owns copy; [ANALYTICS.md](/Users/point/CoverMate/docs/ANALYTICS.md) owns data/consent behavior. The requested
+owns copy; `docs/ANALYTICS.md` owns data/consent behavior. The requested
 Thai heading "ช่วยให้ CoverMate ใช้งานง่ายขึ้นอีกนิด", explanation, details disclosure
 and "ไม่อนุญาต" / "อนุญาต" actions are in committed source `fe85a21`; customized
 CMS values remain preserved. Source migration is not blanket CMS publication.
@@ -140,8 +146,8 @@ This spec records the current product and visual contract so future updates are 
 
 Historical production snapshot suite (not current redesign acceptance):
 
-- Snapshot folder: `/Users/point/CoverMate/docs/snapshots/production-2026-07-31`
-- Manifest: `/Users/point/CoverMate/docs/snapshots/production-2026-07-31/manifest.json`
+- Snapshot folder: `docs/snapshots/production-2026-07-31`
+- Manifest: `docs/snapshots/production-2026-07-31/manifest.json`
 - Captured screenshots: 47
 - Intentionally missing states: contact and renewal success states, because this run did not submit real production lead data.
 - Signed-in admin and owner-hash captures use a mocked `covermate-admin-session`; the manifest labels these as `mock-admin-session`.
@@ -149,32 +155,32 @@ Historical production snapshot suite (not current redesign acceptance):
 Latest SPEC (5) release evidence is narrower than the complete production suite
 above and should be treated as targeted proof for the motor tier reconciliation:
 
-- Snapshot folder: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-spec5`
+- Snapshot folder: `docs/snapshots/local-2026-08-02-spec5`
 - Includes public home desktop, public tiers desktop/mobile, public `#motor`
   alias desktop, and admin Content tab tier editing.
-- Manifest: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-spec5/manifest.json`
+- Manifest: `docs/snapshots/local-2026-08-02-spec5/manifest.json`
 
 Latest local regression evidence for admin/public mode sync and legacy
 Firestore content normalization:
 
-- Snapshot folder: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-admin-sync`
-- Manifest: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-admin-sync/manifest.json`
+- Snapshot folder: `docs/snapshots/local-2026-08-02-admin-sync`
+- Manifest: `docs/snapshots/local-2026-08-02-admin-sync/manifest.json`
 - Includes public insurer section desktop/mobile, admin-to-visitor new-tab behavior,
   and the clean public view with owner chrome suppressed.
 
 Latest local regression evidence for admin actions and anchor-navigation
 stability:
 
-- Snapshot folder: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-admin-actions`
-- Manifest: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-admin-actions/manifest.json`
+- Snapshot folder: `docs/snapshots/local-2026-08-02-admin-actions`
+- Manifest: `docs/snapshots/local-2026-08-02-admin-actions/manifest.json`
 - Includes public `#how` anchor jump, custom `Save draft` confirmation,
   `Publish` success toast with 30-second `Undo`, and mobile admin drawer
   stacking/action-bar spacing.
 
 Latest local regression evidence for public/admin chrome separation:
 
-- Snapshot folder: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-public-chrome-guard`
-- Manifest: `/Users/point/CoverMate/docs/snapshots/local-2026-08-02-public-chrome-guard/manifest.json`
+- Snapshot folder: `docs/snapshots/local-2026-08-02-public-chrome-guard`
+- Manifest: `docs/snapshots/local-2026-08-02-public-chrome-guard/manifest.json`
 - Includes a clean public `/` route with a mocked admin session and stale owner
   marker, `/admin` return after closing `/#admin`, and the clean visitor popup
   after clicking `Public site`.
@@ -207,7 +213,7 @@ If this spec is being read from the bundled skill, follow `references/snapshot-s
 Latest local needs-calculator evidence:
 
 - Snapshot folder:
-  `/Users/point/CoverMate/docs/snapshots/2026-08-16-needs-calculator`
+  `docs/snapshots/2026-08-16-needs-calculator`
 - Scope: targeted local proof for the `#fit` section after migrating the
   calculator to the `covermate-reference-data-v0.1` methodology.
 - The screenshot may still show Firestore-live section heading copy because
@@ -257,9 +263,9 @@ missing prototype JavaScript is not a blocker to faithful implementation.
 
 Future external designs, local prototypes, or handoff updates must reflect the current product decisions:
 
-- First read `/Users/point/CoverMate/docs/ADMIN_CMS_REBUILD_DECISIONS.md`; it is the current Admin/CMS rebuild authority.
+- First read `docs/ADMIN_CMS_REBUILD_DECISIONS.md`; it is the current Admin/CMS rebuild authority.
 - The public product includes Home, dedicated service pages and published
-  Articles in the same site. [SITE_MAP.md](/Users/point/CoverMate/docs/SITE_MAP.md) owns the full route
+  Articles in the same site. `docs/SITE_MAP.md` owns the full route
   inventory and visibility rules; `/motor` is the motor campaign page.
 - `/#motor` is the public Home anchor that scrolls to the unchanged
   `insurers` DOM/CMS section; old `/#insurers` URLs normalize to it.
@@ -283,7 +289,7 @@ Future external designs, local prototypes, or handoff updates must reflect the c
   section order, visibility, brand, footer, preview, publish, backup, and
   restore.
 - Admin controls use natural Thai with familiar workflow terms; Customers page
-  and tab names may be English. Follow [ADMIN_LANGUAGE.md](/Users/point/CoverMate/docs/ADMIN_LANGUAGE.md)
+  and tab names may be English. Follow `docs/ADMIN_LANGUAGE.md`
   and the scoped Customers contract instead of enforcing English-only chrome.
 - Admin `Public site` actions must open the clean public route in a new browser
   tab without showing owner chrome. Legacy `/?view=public` may be consumed for
@@ -320,31 +326,31 @@ The product should feel personal, careful, and financially credible. It should n
 
 Primary source files (do not hand-edit generated visitor HTML):
 
-- Home: `/Users/point/CoverMate/src/visitor/home.html` and `home.css`
-- Shared/Motor/owner modes: `/Users/point/CoverMate/src/visitor/template.html` and `runtime.js`
-- CMS commands, autosave, Reset/Publish and media actions: `/Users/point/CoverMate/src/visitor/cms-controller.js`; local snapshot history: `editor-history.js`
-- Calculator/recommendation/submission contracts: `/Users/point/CoverMate/covermate-calculator.mjs`, `covermate-recommendations.mjs`, and `covermate-submission.mjs`
-- Published-content TTLs and client retry timing: `/Users/point/CoverMate/covermate-freshness.mjs`, consumed by `server/seo-page.mjs` and `covermate-public.mjs`
-- Generated deploy artifact: `/Users/point/CoverMate/index.html`
-- Admin Portal shell: `/Users/point/CoverMate/admin/index.html`
-- Admin login: `/Users/point/CoverMate/admin/login/index.html`
-- Admin analytics: `/Users/point/CoverMate/admin/analytics/index.html`
-- Cases UI: `/Users/point/CoverMate/admin/ops/cases.js`; backend router/service/repository and legacy Operations owners are mapped in `docs/ADMIN_CASES_V2.md`
-- Firebase helpers: `/Users/point/CoverMate/covermate-firebase.js`
-- GA4 helpers: `/Users/point/CoverMate/covermate-analytics.js`
-- Shared font files/CSS: `/Users/point/CoverMate/assets/fonts/covermate-fonts.css`
-- Vercel headers/routes: `/Users/point/CoverMate/vercel.json`
+- Home: `src/visitor/home.html` and `src/visitor/home.css`
+- Shared/Motor/owner modes: `src/visitor/template.html` and `src/visitor/runtime.js`
+- CMS commands, autosave, Reset/Publish and media actions: `src/visitor/cms-controller.js`; local snapshot history: `src/visitor/editor-history.js`
+- Calculator/recommendation/submission contracts: `covermate-calculator.mjs`, `covermate-recommendations.mjs`, and `covermate-submission.mjs`
+- Published-content TTLs and client retry timing: `covermate-freshness.mjs`, consumed by `server/seo-page.mjs` and `covermate-public.mjs`
+- Generated deploy artifact: `index.html`
+- Admin Portal shell: `admin/index.html`
+- Admin login: `admin/login/index.html`
+- Admin analytics: `admin/analytics/index.html`
+- Cases UI: `admin/ops/cases.js`; backend router/service/repository and legacy Operations owners are mapped in `docs/ADMIN_CASES_V2.md`
+- Firebase helpers: `covermate-firebase.js`
+- GA4 helpers: `covermate-analytics.js`
+- Shared font files/CSS: `assets/fonts/covermate-fonts.css`
+- Vercel headers/routes: `vercel.json`
 
 Supporting docs:
 
-- Architecture: `/Users/point/CoverMate/docs/ARCHITECTURE.md`
-- Data contract: `/Users/point/CoverMate/docs/DATA_CONTRACT.md`
-- Analytics: `/Users/point/CoverMate/docs/ANALYTICS.md`
-- SEO: `/Users/point/CoverMate/docs/SEO.md`
-- Interaction map: `/Users/point/CoverMate/docs/INTERACTION_MAP.md`
-- Needs calculator: `/Users/point/CoverMate/docs/NEEDS_CALCULATOR.md`
-- Assets: `/Users/point/CoverMate/docs/DESIGN_ASSETS.md`
-- NFRs: `/Users/point/CoverMate/docs/NON_FUNCTIONAL_REQUIREMENTS.md`
+- Architecture: `docs/ARCHITECTURE.md`
+- Data contract: `docs/DATA_CONTRACT.md`
+- Analytics: `docs/ANALYTICS.md`
+- SEO: `docs/SEO.md`
+- Interaction map: `docs/INTERACTION_MAP.md`
+- Needs calculator: `docs/NEEDS_CALCULATOR.md`
+- Assets: `docs/DESIGN_ASSETS.md`
+- NFRs: `docs/NON_FUNCTIONAL_REQUIREMENTS.md`
 
 ## Routes And Surfaces
 
@@ -352,7 +358,7 @@ Supporting docs:
 | --- | --- | --- | --- |
 | `/` | Public home page | Prospective customers | Indexable |
 | `/motor` | Dedicated motor-insurance campaign page | Prospective motor customers from motor-specific ads/search | Indexable |
-| `/health`, `/life` | Dedicated service pages; see `SERVICE_PAGES.md` | Public | Per route/CMS SEO contract |
+| `/health`, `/life` | Dedicated service pages; see `docs/SERVICE_PAGES.md` | Public | Per route/CMS SEO contract |
 | `/articles`, `/articles/{slug}` | Published article index/reader | Public | Selected-language publication and visibility gated |
 | `/#motor` | Public Home anchor into the `insurers` DOM/CMS section | Home navigation; accepts old `/#insurers` links | Same document as `/`; not sitemap |
 | `/#life` | Alias into public `#cover` section | Prospective life/health customers | Same page, no separate surface |
@@ -405,7 +411,7 @@ Rules:
 - Body copy should stay readable at 15-18px depending on context.
 - Compact cards and admin controls should not use oversized hero-scale headings.
 - Thai text must avoid awkward single-word orphaning where it affects polish.
-- Admin controls follow `ADMIN_LANGUAGE.md`; TH/EN is the edited public-content
+- Admin controls follow `docs/ADMIN_LANGUAGE.md`; TH/EN is the edited public-content
   language, not a toggle for Admin chrome.
 
 ## Color Tokens
@@ -495,7 +501,7 @@ adjacent About/Review/How into compact bands without rewriting their owners.
 `cover` is standalone and editable in Admin again. `guides` migrates into FAQ;
 `#guides` redirects there. Claim/Fit/Voices being disabled in the supplied local
 snapshot is not permission to fabricate them for a screenshot. See
-`HOME_REDESIGN.md` for the proposed arrangement and exact visibility rules.
+`docs/HOME_REDESIGN.md` for the proposed arrangement and exact visibility rules.
 
 The table below is the **historical pre-redesign structure**, retained only to
 explain legacy IDs/migration input. It is not a mandatory visible section order:
@@ -551,7 +557,7 @@ Page contract:
 
 ## Visitor Component Specs
 
-Use the current compact composition in `HOME_REDESIGN.md` over older component
+Use the current compact composition in `docs/HOME_REDESIGN.md` over older component
 dimensions below. Existing CMS strings, Google Sans, brand logos, controls and
 business semantics remain authoritative; no screenshot-only hard-coded copy.
 
@@ -631,7 +637,7 @@ Current refinements:
   debounce, comma formatting, soft limits, per-tab reset and inline methodology.
 - CTA scrolls to the existing contact form with a removable local summary.
   No data leaves until explicit consent and submit; the server recalculates.
-- The calculator follows `/Users/point/CoverMate/docs/NEEDS_CALCULATOR.md`.
+- The calculator follows `docs/NEEDS_CALCULATOR.md`.
   `calculatorDesign.*` owns current UI/media; `fit.calculator` retains dated
   health references and legacy data. Old scenarios/buffers are not active v1 UI.
   Home visibility is approved for the next deploy, not changed in production yet.
@@ -690,7 +696,7 @@ Structure:
 - Edit mode allows clicking a cell status to cycle it and editing a separate
   localized Remark for every state. Content tools also edit headings, class
   notes, cell states and remarks, and add/reorder/hide/duplicate topics/classes.
-- See [Motor comparison](/Users/point/CoverMate/docs/MOTOR_COMPARISON.md) for the durable-ID remark map,
+- See Motor comparison `docs/MOTOR_COMPARISON.md` for the durable-ID remark map,
   legacy migration, history and draft/publish contracts.
 
 Guardrails:
@@ -774,7 +780,7 @@ Structure:
   the question in a confirmation, removes both languages from Draft and supports
   editor Undo/Redo. Hide is separate and retains the content. Empty lists stay
   empty after reload; archived Guides are recovery data, not fallback questions.
-- See [CMS ownership](/Users/point/CoverMate/docs/CMS_CONTENT_OWNERSHIP.md#faq-collection-editing) for command
+- See CMS ownership `docs/CMS_CONTENT_OWNERSHIP.md#faq-collection-editing` for command
   owners and local regression coverage. Current rollout status belongs in HANDOFF.
 
 ### Fee Transparency
@@ -803,7 +809,7 @@ Structure:
 - Sage note and a real return-to-form link preserve unsent input. Native summary
   controls preserve keyboard open/close and existing hash navigation.
 - Layout changes do not revise retention periods, rights, claims or obligations.
-  Local candidate status and evidence are recorded in HANDOFF.md.
+  Local candidate status and evidence are recorded in `docs/HANDOFF.md`.
 
 ### Contact / Lead Form
 
@@ -888,7 +894,7 @@ Route: `/admin`
 
 Purpose: private owner starting point inside the single Admin Portal shell.
 
-`ADMIN_HOME_DESIGN.md` owns the current desktop/mobile composition and Home
+`docs/ADMIN_HOME_DESIGN.md` owns the current desktop/mobile composition and Home
 read lifecycle. Thai labels name the existing modules; the English module names
 below identify their stable product concepts, not an English-only chrome rule.
 
@@ -903,7 +909,7 @@ Required elements:
   Settings and Role Preview are retired. The account menu owns account details,
   notifications/preferences and confirmed logout; its expanded actions must
   remain reachable without scrolling the whole sidebar.
-  See `ADMIN_SHELL.md` for ownership and verification; this is not deployment evidence.
+  See `docs/ADMIN_SHELL.md` for ownership and verification; this is not deployment evidence.
 - OIC verify link.
 - H1: `Admin Portal`.
 - Three primary Home shortcut cards (not the whole sidebar inventory):
@@ -944,13 +950,13 @@ its data, privacy or permission contract.
 ## Operations / Cases v2
 
 The latest approved handoff replaces the Operations dashboard/leads/tasks/audit
-sub-tabs with one Cases page. See [ADMIN_CASES_V2.md](/Users/point/CoverMate/docs/ADMIN_CASES_V2.md) for the
+sub-tabs with one Cases page. See `docs/ADMIN_CASES_V2.md` for the
 implementation, API/data boundaries, legacy mapping, responsive layouts and
 verification evidence. This supersedes earlier Operations tab descriptions in
 this document; other Admin modules retain their existing routes.
 
 The original Cases v2 baseline used six explicit statuses. The current
-[workbench](/Users/point/CoverMate/docs/ADMIN_CASES_WORKBENCH.md) supersedes that editor vocabulary with
+workbench `docs/ADMIN_CASES_WORKBENCH.md` supersedes that editor vocabulary with
 five current statuses, closure reasons and compatibility handling for old
 records; do not restore legacy transitions. It retains global server summaries, filtered/paginated
 lists and an editor with explicit Save, version conflict handling and preserved
@@ -965,7 +971,7 @@ disabled; LINE integration is absent. Completed is not a policy-sale metric.
 List and global-summary requests have independent generations: a quick search
 must not discard the pending summary or let it replace the filtered list. Newer
 full refreshes and leaving the workspace invalidate older results. Local/hosted
-verification remains separately recorded in `ADMIN_CASES_V2.md` and `HANDOFF.md`.
+verification remains separately recorded in `docs/ADMIN_CASES_V2.md` and `docs/HANDOFF.md`.
 
 ## Owner Edit Mode
 
@@ -982,7 +988,7 @@ Behavior:
   type into it again.
 - Visible logos/images have click-to-edit crop/upload controls in the inline
   editor, using the same Cloudinary dialog and Draft/Publish semantics as the
-  panel. See `CMS_MEDIA.md` and `HANDOFF.md` for release status. The advisor logo
+  panel. See `docs/CMS_MEDIA.md` and `docs/HANDOFF.md` for release status. The advisor logo
   remains `brand.advisorLogo`/`brand.advisorLogoAlt`. Explicit per-image owners
   prevent edits to another slot that happens to use the same image file.
   Favicon, social metadata and absent images remain accessible in Images & crop.
@@ -1045,7 +1051,7 @@ Required capabilities:
   contact links, guarded SEO title/description, footer copy, and
   header/sticky visibility. The approved local Images & crop UI adds replace,
   ratio-lock, fit, source recrop, clear and cancel. Cloudinary Free is the signed
-  upload backend; see `CMS_MEDIA.md`. No base64/binary
+  upload backend; see `docs/CMS_MEDIA.md`. No base64/binary
   image data belongs in Firestore.
 - Theme & data tab: accent selection, import/export, reset/restore.
 - Draft save, preview, publish, status/success feedback.
@@ -1067,7 +1073,7 @@ Required capabilities:
   are not themselves historical Draft content. Explicit persistence blocks
   mutations while pending; generation checks and `cache:false` autosaves
   prevent older asynchronous work from replacing newer edits. See
-  `CMS_EDITOR_HISTORY.md` for the full contract and direct controller tests.
+  `docs/CMS_EDITOR_HISTORY.md` for the full contract and direct controller tests.
 - Closing the drawer from the direct `/admin/content` control-panel route returns to
   `/admin`.
 - Closing the drawer after it was opened from `/admin/edit` via `Tools → Panel`
@@ -1093,7 +1099,7 @@ Required capabilities:
 Admin panel labels use natural Thai in either website-content language. Retain
 familiar terms such as Publish, Preview, Save draft, Undo/Redo and service names;
 never translate stored field paths, enums or owner-entered copy. The display-only
-metadata dictionary lives in `src/visitor/admin-labels.js`; see `ADMIN_LANGUAGE.md`.
+metadata dictionary lives in `src/visitor/admin-labels.js`; see `docs/ADMIN_LANGUAGE.md`.
 
 ## Admin Analytics
 
@@ -1217,7 +1223,7 @@ Public visitor routes:
   except the exact public article sitemap endpoint.
 - Initial HTML and hydrated metadata share `covermate-seo.mjs` and published
   CMS fields via `api/page.js`; visual body rendering remains client-side.
-  See [SEO.md](/Users/point/CoverMate/docs/SEO.md) for the current contract and dated verification limits.
+  See `docs/SEO.md` for the current contract and dated verification limits.
 - Legacy `covermate.vercel.app` remains a permanent redirect, including root
   middleware before the Home rewrite. Do not remove distinct service/article
   results or collapse their canonicals into Home to force Sitelinks. Google's
@@ -1252,11 +1258,11 @@ Required:
 
 Core assets:
 
-- AIA logo: `/Users/point/CoverMate/assets/logos/aia-logo.png`
-- Insurer logos: `/Users/point/CoverMate/assets/ins/01-viriyah.png` through `/Users/point/CoverMate/assets/ins/14-sompo.png`
-- OG/social image: `/Users/point/CoverMate/assets/covermate-og.png`
-- Favicon: `/Users/point/CoverMate/favicon.svg`
-- Manifest icons: `/Users/point/CoverMate/assets/apple-touch-icon.png` and related app icons.
+- AIA logo: `assets/logos/aia-logo.png`
+- Insurer logos: `assets/ins/01-viriyah.png` through `assets/ins/14-sompo.png`
+- OG/social image: `assets/covermate-og.png`
+- Favicon: `favicon.svg`
+- Manifest icons: `assets/apple-touch-icon.png` and related app icons.
 
 Do not replace specific insurer logos with generic placeholders. If a design mock cannot embed the exact images, represent the logo grid with labeled logo tiles that preserve count, rhythm, and scale.
 

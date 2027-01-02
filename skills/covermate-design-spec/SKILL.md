@@ -18,12 +18,12 @@ For substantive website/Admin design, implementation, or handoff work, read:
 
 - `references/current-design-spec.md`
 
-Prefer `docs/covermate-website-full-design-spec.md` in the active CoverMate
-checkout. The primary repository is `/Users/point/CoverMate`, but an already
-selected task checkout takes precedence. Use the bundled reference only as a
-fallback snapshot. The active repository doc wins unless the user says otherwise.
-Resolve primary-repository links in that snapshot against the active checkout
-when working in a task checkout; do not switch to older primary-checkout docs.
+Use the user's selected CoverMate worktree or the current verified checkout.
+Find its root with `git rev-parse --show-toplevel` and confirm the project
+identity before resolving project paths. If unclear, ask for the checkout.
+Prefer its `docs/covermate-website-full-design-spec.md` unless the user says
+otherwise. The bundled reference is a fallback snapshot, not live evidence.
+Report missing project documents rather than switching to an older checkout.
 
 For standalone poster work, start with `exports/poster-v36/README.md` and its
 source fragments. Do not require reading the whole website spec or building the
