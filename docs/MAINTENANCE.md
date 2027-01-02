@@ -53,7 +53,7 @@ The owner also approved a live user-level installation at
 backup, compare both copies and sync reviewed live updates into the repo; do not
 overwrite live work or reinstall it. Do not copy the external evaluation kit/tests,
 duplicate this skill under `skills/`, or replace the web skill. The archive
-verifier count is 185; check this additional installation with its own validator:
+verifier count is 187; check this additional installation with its own validator:
 
 ```sh
 python3 .agents/skills/ui-ux-expert-mobile-native/scripts/validate_package.py
@@ -79,6 +79,12 @@ requirement and matching skill instructions when syncing. An extracted
 and check it with `python3 -B skills/elsewego-new-chat/scripts/check_context.py --help`.
 Keep private release records and local QA details out of the history notes.
 Check that `thirdshore` targets Meridian and only `p-series` selects the old coast.
+
+For `deepx-automation-new-chat`, retain the public checkpoint checklist instead
+of publishing owner decisions, delivery history, archive identifiers or local
+evidence. For `deepx-play-new-chat`, retain public game routes and gameplay
+checks but omit private repository and deployment identifiers. Neither copy
+should include local checkout paths.
 
 Keep the public versions of `deepx-workspace-new-chat` and
 `life-strong-fitness-new-chat` free of local checkout paths, internal access
@@ -114,7 +120,7 @@ False positives are normal. Read the matches before deciding.
 For most changes, run the toolkit verifier:
 
 ```sh
-python3 scripts/verify_skills.py --expected-count 185
+python3 scripts/verify_skills.py --expected-count 187
 ```
 
 It checks skill frontmatter, folder/name consistency, local Markdown links,

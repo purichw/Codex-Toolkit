@@ -109,7 +109,8 @@ These skills stay under their project or specialized names:
 - Coin Quest: `coin-quest-admin-ops`, `coin-quest-ledger-logic`,
   `coin-quest-native-parity`, `coin-quest-new-chat`
 - CoverMate: `covermate-design-spec`, `covermate-new-chat`
-- DeepX: `deepx-new-chat`, `deepx-portfolio-export`, `deepx-resource-export`,
+- DeepX: `deepx-automation-new-chat`, `deepx-new-chat`, `deepx-play-new-chat`,
+  `deepx-portfolio-export`, `deepx-resource-export`,
   `deepx-workspace-new-chat`. The DeepX release QA method applies across projects.
 - DOOTAA: `dootaa-new-chat`
 - ELSEWEGO and ThirdShore: `elsewego-new-chat`

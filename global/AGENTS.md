@@ -118,7 +118,8 @@
   benefit against extra context, time and tokens. A role label, project size
   or a deep verification tier alone does not trigger delegation.
 - For qualifying work, automatically select the smallest useful team by
-  deliverable and risk. Use the routes below as alternatives, not a checklist.
+  deliverable and risk. Meet the mandatory triggers below first; the other
+  routes are options, not a checklist.
   Briefly tell me in my language who will handle what and why, then proceed
   without asking for team approval. All action approvals still apply.
 - Discovery: use `researcher` to verify external claims, compare sources or
@@ -150,6 +151,32 @@
   and avoid concurrent edits to the same files. Keep the main task moving.
   The coordinator resolves conflicts, checks the integrated result and remains
   responsible for the final answer and any unresolved risks.
+
+## Mandatory specialist triggers
+
+These are minimum assignments for the coordinator, including substantial
+planning before implementation. Apply them to the requested deliverable,
+not incidental mentions. Respect explicit solo or team limits. Small,
+isolated fixes and simple questions still use the fast path. Do not replace
+a required worker by wearing that hat yourself or loading its skills.
+
+- Complex film work combining shot design, performance, camera, timing or
+  visual continuity: dispatch `cinematic_director` for staging and pacing
+  and a separate `art_director` to challenge visual fidelity and continuity.
+  Give the reviewer the proposed treatment or shot choices to evaluate.
+- Substantial 3D game work involving asset creation or integration: dispatch
+  `3d_artist` for the asset and engine constraints. Also dispatch an
+  independent `art_director` when visual quality is a decision, including
+  when defining how to judge character readability, silhouette or fidelity
+  in gameplay. Pure logic or performance work alone does not require art review.
+- New or substantially redesigned end-to-end UI/UX flows: dispatch
+  `uiux_designer` for an independent pass on hierarchy, navigation,
+  interaction states and recovery. A QA pass is not a design review.
+
+Use the smallest additional team needed for other risks. Check each
+handoff and reconcile it before concluding. Report unavailable or skipped
+reviews and the reason. A review of a plan cannot approve unseen visuals,
+motion or behavior; verify the actual work before scaling production.
 
 ## Named subagent profiles
 

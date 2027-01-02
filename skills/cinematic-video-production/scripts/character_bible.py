@@ -1,4 +1,4 @@
-"""Read selected DeepXWorks cards or compare S24 data with an independent edit plan.
+"""Locate the separate Character Bible reader, read selected cards or compare S24 to a cut.
 Read-only. Never runs kit code, renders, opens referenced media, or signs off.
 """
 import argparse
@@ -254,9 +254,31 @@ def compare(project, book, plan, cid, first):
             "media_verified": False, "approved": False}
 
 
+# Pin the approved standalone tools, never import or run code from a project or a brief.
+HANDOFF = {
+    "CharacterBible_ChatGPT.py": "d3e220d311040ad7e510ad632ed467a71cb733247be448bec106b73d92e88cf6",
+    "START-CODEX-TH.md": "79d9d6c2e28e753a28c74b12fb9b926c4e0a8fd47e371de921fb5f9f486a50c2",
+}
+
+
+def locate_reader():
+    root = Path.home() / "Projects" / LIBRARY / "Production"
+    result = {"release": "3.0.0", "folder": str(root), "files": {},
+              "scope": "Local handoff tools only. No project was read, imported or approved."}
+    for name, expected in HANDOFF.items():
+        f = root / name
+        require(f.is_file() and not f.is_symlink() and f.stat().st_size <= 1024 * 1024,
+                f"missing or changed local Character Bible tool: {f}")
+        actual = hashlib.sha256(f.read_bytes()).hexdigest()
+        require(actual == expected, f"unverified Character Bible version: {f}. Review it first.")
+        result["files"][name] = {"path": str(f), "sha256": actual}
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("reader", help="verify local Character Bible paths for REQUEST and STATE")
     c = sub.add_parser("cards", help="read selected sheets or panels")
     c.add_argument("codes", nargs="+", help="e.g. S03-10 S16 T12-09")
     c.add_argument("--kit", type=Path, help=f"{VERSION} root folder or ZIP (default: ~/{DEFAULT_KIT})")
@@ -268,7 +290,9 @@ def main():
     q.add_argument("--id", required=True, help="expected character ID")
     q.add_argument("--first", required=True, type=int, help="edit frame number at the start of this plan")
     args = parser.parse_args()
-    if args.action == "cards":
+    if args.action == "reader":
+        result = locate_reader()
+    elif args.action == "cards":
         result = select(catalog(args.kit), args.codes, read(args.project) if args.project else None)
     else:
         result = compare(read(args.project), read(args.records), read(args.cut), args.id, args.first)

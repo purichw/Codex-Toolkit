@@ -56,6 +56,10 @@ implementation or deployment proof.
   reads published Supabase revisions and CMS references, with no static fallback.
   Published metadata supplies current origins; original archive counts are
   baseline integrity facts, not permanent UI constants.
+- The 2002–2025 research summary and proposed V2.1 data specification
+  describe future work. Use `docs/API.md` for implemented V1 inputs and
+  `docs/DATA_CONTRACT.md` for active forecasts. Keep the full research text
+  and local audit receipts private.
 - Risk 0/1/2 means no detected forecast risk/moderate/high; workbook blank is
   out of study scope. Missing joined records and failed requests are separate.
   None may become a fabricated green zero. Readiness is not hazard severity,

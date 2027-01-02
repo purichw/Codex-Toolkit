@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepX Play New Chat"
+  short_description: "Start work on any DeepXWorks Play game"
+  default_prompt: "ใช้ $deepx-play-new-chat เพื่อเปิดบริบท DeepX Play และพาไปยังเกมที่ผมระบุ"

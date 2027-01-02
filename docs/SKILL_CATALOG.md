@@ -1158,6 +1158,21 @@ Skill/source-documentation changes alone do not require an unrelated app capture
 
 ## DeepX
 
+### deepx-automation-new-chat
+
+- Skill file: [SKILL.md](../skills/deepx-automation-new-chat/SKILL.md)
+- Use for Automation phase handoffs, not the marketing site or employee portal.
+  Follow the [checkpoint checklist](../skills/deepx-automation-new-chat/references/project-checkpoint.md)
+  to compare the worktree with the accepted package and separate synthetic Lab
+  evidence from Product verification. Private handoff records are not bundled.
+
+### deepx-play-new-chat
+
+- Skill file: [SKILL.md](../skills/deepx-play-new-chat/SKILL.md)
+- Use for Play hub cards, locale changes, game-specific regression checks and
+  authorized releases. The guide distinguishes games shipped in the hub package
+  from games with separate release packages.
+
 ### deepx-workspace-new-chat
 
 - Skill file: [SKILL.md](../skills/deepx-workspace-new-chat/SKILL.md)
@@ -1662,6 +1677,10 @@ Romanized Thai / Thai Word Bank surfaces. Recheck project evidence during pickup
 - Compare [production methods](../skills/cinematic-video-production/references/capability.md)
   before scaling up. Check [character continuity](../skills/cinematic-video-production/references/characters.md)
   and review [motion at normal speed](../skills/cinematic-video-production/references/self-review.md).
+- For REQUEST, STATE or RETURN handoffs, follow the
+  [Character Bible guide](../skills/cinematic-video-production/references/character-bible.md).
+  The `reader` command verifies the separate local tools, not the character data
+  or the quality of a shot.
 - The [benchmark guide](../skills/cinematic-video-production/references/benchmark.md)
   maps six chapters of *Before It Falls* to 3,000 frames at 30 fps. The
   [Observatory studies](../skills/cinematic-video-production/references/observatory/)

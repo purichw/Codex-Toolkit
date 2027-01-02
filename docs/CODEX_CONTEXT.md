@@ -18,13 +18,13 @@ user's intent.
   Keep the repository's root instructions separate. Review changes for privacy,
   match each TOML name to its filename and routing rule, and update the role
   index when roles change. Profiles do not count as skills.
-- Current skill count: 185 `SKILL.md` files under `skills/`
-- Breakdown: 112 personal skill folders (including compatibility routers),
+- Current skill count: 187 `SKILL.md` files under `skills/`
+- Breakdown: 114 personal skill folders (including compatibility routers),
   71 `global-*` alias skills for reusable non-project-specific workflows, and
   2 standalone global design-spec skills.
 - Separate repo-scoped installation: one skill,
-  `ui-ux-expert-mobile-native`, under `.agents/skills/` (186 skill entrypoints
-  across both maintained roots). It is not part of the 185-folder archive count.
+  `ui-ux-expert-mobile-native`, under `.agents/skills/` (188 skill entrypoints
+  across both maintained roots). It is not part of the 187-folder archive count.
 
 The first import copied personal skills from:
 
@@ -133,7 +133,9 @@ Expected current skill folders:
 - `covermate-design-spec`
 - `covermate-new-chat`
 - `data-dense-ux`
+- `deepx-automation-new-chat`
 - `deepx-new-chat`
+- `deepx-play-new-chat`
 - `deepx-portfolio-export`
 - `deepx-release-qa`
 - `deepx-resource-export`
@@ -316,7 +318,7 @@ updates, enough verification is usually:
 
 ```sh
 git diff --check
-python3 scripts/verify_skills.py --expected-count 185
+python3 scripts/verify_skills.py --expected-count 187
 ```
 
 For skill script changes, run the script's smoke-test or help path when one

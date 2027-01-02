@@ -22,6 +22,8 @@ updates do not require an app capture.
 
 | Skill | Description | Context |
 | --- | --- | --- |
+| [`deepx-automation-new-chat`](deepx-automation-new-chat/SKILL.md) | Resumes DeepX Automation work from the authorized phase and review package. | Checking a worktree, owner decision or Lab evidence before continuing a phase. |
+| [`deepx-play-new-chat`](deepx-play-new-chat/SKILL.md) | Maps the Play hub and five games to their guides and gameplay checks. | Updating game cards, Thai/English routing, mobile gameplay or release packages. |
 | [`deepx-release-qa`](deepx-release-qa/SKILL.md) | Scopes QA for a change, a retest or a release. | Selecting required cases and presenting evidence to a PM before UAT. |
 | [`stop-slop`](stop-slop/SKILL.md) | Edits prose for directness and specificity. | Removing filler and repetitive writing patterns from a draft. |
 | [`brd-frd-test-cases`](brd-frd-test-cases/SKILL.md) | Links BRD/FRD requirements, Test Cases, change control and execution evidence. | Use for requirements packs, traceability, coordinated changes and UAT results; Google-native deliverables use Google Sans only. |

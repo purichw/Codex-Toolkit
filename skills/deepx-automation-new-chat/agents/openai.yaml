@@ -1,0 +1,4 @@
+interface:
+  display_name: "DeepX Automation New Chat"
+  short_description: "รับช่วงงาน DeepX Automation จากหลักฐานล่าสุด"
+  default_prompt: "ใช้ $deepx-automation-new-chat ตรวจสถานะ DeepX Automation และสรุปงานถัดไปในแชตนี้"

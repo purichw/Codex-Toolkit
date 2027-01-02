@@ -9,6 +9,19 @@ The coordinator handles small tasks directly. For substantial work, it selects
 the smallest team that improves coverage, speed or independent review. A solo
 request takes priority. Delegation never grants permission to push or deploy.
 
+## Required specialists
+
+The [mandatory triggers](AGENTS.md#mandatory-specialist-triggers) apply to
+substantial planning as well as production. Small fixes and explicit solo
+requests remain exceptions.
+
+- Complex films: `cinematic_director` handles staging and timing, while a
+  separate `art_director` reviews fidelity and continuity.
+- 3D games: `3d_artist` handles asset creation and integration. Include an
+  independent `art_director` when assessing visual quality or readability.
+- New or substantially redesigned end-to-end flows: `uiux_designer` reviews
+  the design independently. QA does not replace that review.
+
 ## Roles
 
 | Product and research | When to use |
@@ -45,8 +58,9 @@ separate art director who did not create the work reviews the rendered result.
 
 1. Review [AGENTS.md](AGENTS.md) for machine-specific paths, preferences and
    permissions. Merge the rules you want into `~/.codex/AGENTS.md`. For automatic
-   routing, keep **Automatic subagent use in this chat** and **Named subagent
-   profiles** together and align the role list with the profiles you install.
+   routing, keep **Automatic subagent use in this chat**, **Mandatory specialist
+   triggers** and **Named subagent profiles** together. Align the role list with
+   the profiles you install.
 2. Compare existing files before updating. From the repository root on macOS
    or Linux, these commands add only missing profiles:
 
